@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://startuplife-site-325022281610.us-east1.run.app/sitemap.xml

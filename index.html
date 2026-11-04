@@ -4,13 +4,113 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Startup Life — O seu podcast sobre negócios, tecnologia e inovação</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Startup Life: O seu podcast sobre negócios, tecnologia e inovação. Conversas aprofundadas com fundadores e executivos conduzidas por Layon Lopes, Lucas Euzébio e Matheus Frozzi." />
+  <meta name="keywords" content="startup life, podcast, startups, negócios, tecnologia, inovação, venture capital, legal ops, silva lopes advogados, layon lopes, lucas euzébio, matheus frozzi" />
+  <meta name="author" content="Startup Life Podcast" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0A192F" />
+  <link rel="canonical" href="https://startuplife-site-325022281610.us-east1.run.app/" />
+  <link rel="icon" type="image/png" href="assets/logo-dark.png" />
+  <link rel="apple-touch-icon" href="assets/cover-startuplife.jpg" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Startup Life — O seu podcast sobre negócios, tecnologia e inovação" />
+  <meta property="og:description" content="Conversas aprofundadas com quem lidera negócios, tecnologia e inovação no Brasil. Conduzido por Layon Lopes, Lucas Euzébio e Matheus Frozzi." />
+  <meta property="og:url" content="https://startuplife-site-325022281610.us-east1.run.app/" />
+  <meta property="og:site_name" content="Startup Life Podcast" />
+  <meta property="og:image" content="https://startuplife-site-325022281610.us-east1.run.app/assets/cover-startuplife.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Capa Oficial do Startup Life Podcast" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Startup Life — O seu podcast sobre negócios, tecnologia e inovação" />
+  <meta name="twitter:description" content="Conversas aprofundadas com fundadores e executivos conduzidas por Layon Lopes, Lucas Euzébio e Matheus Frozzi." />
+  <meta name="twitter:image" content="https://startuplife-site-325022281610.us-east1.run.app/assets/cover-startuplife.jpg" />
+
+  <!-- Preconnect & DNS-Prefetch for Speed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://open.spotify.com">
+  <link rel="dns-prefetch" href="https://d3t3ozftmdmh3i.cloudfront.net">
+  <link rel="dns-prefetch" href="https://i.ytimg.com">
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-STARTUPLIFE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-STARTUPLIFE', { 'anonymize_ip': true });
+  </script>
+
+  <!-- Schema.org Structured Data (PodcastSeries, WebSite) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "PodcastSeries",
+        "@id": "https://startuplife-site-325022281610.us-east1.run.app/#podcast",
+        "name": "Startup Life",
+        "description": "O seu podcast sobre negócios, tecnologia e inovação. Uma iniciativa Silva Lopes Advogados.",
+        "url": "https://startuplife-site-325022281610.us-east1.run.app/",
+        "inLanguage": "pt-BR",
+        "webFeed": "https://anchor.fm/s/101392e3c/podcast/rss",
+        "image": "https://startuplife-site-325022281610.us-east1.run.app/assets/cover-startuplife.jpg",
+        "author": {
+          "@type": "Organization",
+          "name": "Silva Lopes Advogados",
+          "url": "https://silvalopes.adv.br"
+        },
+        "host": [
+          {
+            "@type": "Person",
+            "name": "Layon Lopes",
+            "jobTitle": "CEO",
+            "worksFor": { "@type": "Organization", "name": "Silva Lopes Advogados" }
+          },
+          {
+            "@type": "Person",
+            "name": "Lucas Euzébio",
+            "jobTitle": "Sócio Diretor Comercial",
+            "worksFor": { "@type": "Organization", "name": "Silva Lopes Advogados" }
+          },
+          {
+            "@type": "Person",
+            "name": "Matheus Frozzi",
+            "jobTitle": "CEO",
+            "worksFor": { "@type": "Organization", "name": "Tasklaw" }
+          }
+        ],
+        "sameAs": [
+          "https://open.spotify.com/show/1a13foC0FSy4dkoF7jWoPU",
+          "https://www.youtube.com/@StartupLifePodcast",
+          "https://www.instagram.com/startuplife_podcast/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://startuplife-site-325022281610.us-east1.run.app/#website",
+        "url": "https://startuplife-site-325022281610.us-east1.run.app/",
+        "name": "Startup Life",
+        "description": "Website Oficial do Podcast Startup Life",
+        "inLanguage": "pt-BR"
+      }
+    ]
+  }
+  </script>
   <!-- Local Fonts Loaded Directly from User Files (Geist, Google Sans, Plus Jakarta Sans, Rubik) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     @font-face {
       font-family: 'Geist Local';
@@ -86,6 +186,8 @@
   <script src="assets/feed-data.js"></script>
 </head>
 <body class="bg-white text-[#0A192F] selection:bg-[#0A192F] selection:text-white">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-xl focus:shadow-lg focus:outline-none">Pular para o conteúdo principal</a>
+
 
   <audio id="real-podcast-audio" preload="none"></audio>
   <div class="fixed -left-[9999px] -top-[9999px] w-px h-px overflow-hidden pointer-events-none opacity-0" aria-hidden="true">
@@ -98,11 +200,7 @@
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24 h-20 flex items-center justify-between">
       <div class="flex items-center gap-10 lg:gap-12">
         <a href="#" class="flex items-center">
-          <img 
-            src="assets/logo-dark.png" 
-            alt="Startup Life" 
-            class="h-8 sm:h-9 lg:h-10 w-auto object-contain"
-          />
+          <img src="assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
         </a>
 
         <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-xs lg:text-sm font-medium text-slate-500">
@@ -162,6 +260,8 @@
     </div>
   </header>
 
+  <main id="main-content">
+
   <!-- Seção Hero (Opção 5: Vitrine / Stack 3D de Capas dos Programas) -->
   <section id="hero" class="py-12 lg:py-16 bg-[#F8FAFC] border-b border-slate-200/80">
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
@@ -206,11 +306,7 @@
               title="Programa: Versão Final (2)"
               class="group absolute -left-2 sm:-left-8 top-6 sm:top-8 w-60 h-60 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] rounded-2xl overflow-hidden shadow-2xl -rotate-6 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20 cursor-pointer"
             >
-              <img 
-                src="assets/cover-versaofinal.jpg" 
-                alt="Versão Final (2)" 
-                class="w-full h-full object-cover" 
-              />
+              <img src="assets/cover-versaofinal.jpg" alt="Versão Final 2 Capa" width="320" height="320" loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
               <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                 <span class="px-2.5 py-1 rounded-md bg-[#0A192F]/90 text-white font-mono-geist text-[11px] font-medium backdrop-blur-xs shadow-xs">
@@ -226,11 +322,7 @@
               title="Programa: Trends SL"
               class="group absolute -right-2 sm:-right-8 top-6 sm:top-8 w-60 h-60 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] rounded-2xl overflow-hidden shadow-2xl rotate-6 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20 cursor-pointer"
             >
-              <img 
-                src="assets/cover-trendssl.png" 
-                alt="Trends SL" 
-                class="w-full h-full object-cover" 
-              />
+              <img src="assets/cover-trendssl.png" alt="Trends SL Capa" width="320" height="320" loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
               <div class="absolute bottom-3 left-3 right-3 flex items-center justify-end">
                 <span class="px-2.5 py-1 rounded-md bg-[#0A192F]/90 text-white font-mono-geist text-[11px] font-medium backdrop-blur-xs shadow-xs">
@@ -246,11 +338,7 @@
               title="Programa: Startup Life"
               class="relative z-10 w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer"
             >
-              <img 
-                src="assets/cover-startuplife.jpg" 
-                alt="Startup Life" 
-                class="w-full h-full object-cover" 
-              />
+              <img src="assets/cover-startuplife.jpg" alt="Startup Life Capa Principal" width="360" height="360" fetchpriority="high" decoding="async" class="w-full h-full object-cover" />
               <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between">
                 <span class="px-3 py-1.5 rounded-xl bg-[#0A192F]/90 text-white font-mono-geist text-xs font-semibold backdrop-blur-xs shadow-xs">
                   Startup Life
@@ -398,8 +486,9 @@
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
+            <label for="feed-search-input" class="sr-only">Buscar episódio</label>
             <input 
-              id="feed-search-input" 
+              id="feed-search-input" aria-label="Buscar episódio" 
               type="text" 
               oninput="handleSearch(this.value)" 
               placeholder="Buscar episódio..." 
@@ -408,10 +497,10 @@
           </div>
 
           <div class="inline-flex rounded-xl border border-slate-200 p-1 bg-[#F8FAFC]">
-            <button id="view-grid-btn" onclick="setFeedLayout('grid')" class="p-1.5 rounded-lg bg-white text-[#0A192F] shadow-2xs transition-colors cursor-pointer" title="Grade">
+            <button id="view-grid-btn" onclick="setFeedLayout('grid')" aria-label="Visualização em grade" class="p-1.5 rounded-lg bg-white text-[#0A192F] shadow-2xs transition-colors cursor-pointer" title="Grade">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
             </button>
-            <button id="view-list-btn" onclick="setFeedLayout('list')" class="p-1.5 rounded-lg text-slate-400 hover:text-[#0A192F] transition-colors cursor-pointer" title="Lista">
+            <button id="view-list-btn" onclick="setFeedLayout('list')" aria-label="Visualização em lista" class="p-1.5 rounded-lg text-slate-400 hover:text-[#0A192F] transition-colors cursor-pointer" title="Lista">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
           </div>
@@ -573,11 +662,7 @@
         <a href="hosts.html#layon-lopes" class="group p-7 lg:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col justify-between block">
           <div>
             <div class="flex items-center gap-5 mb-5">
-              <img 
-                src="assets/layon.jpg?v=2"
-                alt="Layon Lopes"
-                class="w-20 h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-top bg-[#0A192F] border border-slate-200 shadow-xs shrink-0 group-hover:scale-105 transition-transform"
-              />
+              <img src="assets/layon.jpg?v=2" alt="Layon Lopes" width="96" height="96" loading="lazy" decoding="async" class="w-20 h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-top bg-[#0A192F] border border-slate-200 shadow-xs shrink-0 group-hover:scale-105 transition-transform" />
               <div>
                 <h3 class="text-lg lg:text-xl font-semibold text-[#0A192F] tracking-tight-geist group-hover:text-blue-600 transition-colors">Layon Lopes</h3>
                 <div class="font-mono-geist text-xs lg:text-sm text-slate-400 mt-0.5">CEO • Silva Lopes Advogados</div>
@@ -597,11 +682,7 @@
         <a href="hosts.html#lucas-euzebio" class="group p-7 lg:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col justify-between block">
           <div>
             <div class="flex items-center gap-5 mb-5">
-              <img 
-                src="assets/lucas.jpg?v=2"
-                alt="Lucas Euzébio"
-                class="w-20 h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-top bg-[#0F2942] border border-slate-200 shadow-xs shrink-0 group-hover:scale-105 transition-transform"
-              />
+              <img src="assets/lucas.jpg?v=2" alt="Lucas Euzébio" width="96" height="96" loading="lazy" decoding="async" class="w-20 h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-top bg-[#0F2942] border border-slate-200 shadow-xs shrink-0 group-hover:scale-105 transition-transform" />
               <div>
                 <h3 class="text-lg lg:text-xl font-semibold text-[#0A192F] tracking-tight-geist group-hover:text-blue-600 transition-colors">Lucas Euzébio</h3>
                 <div class="font-mono-geist text-xs lg:text-sm text-slate-400 mt-0.5">Sócio • Silva Lopes Advogados</div>
@@ -621,11 +702,7 @@
         <a href="hosts.html#matheus-frozzi" class="group p-7 lg:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col justify-between block">
           <div>
             <div class="flex items-center gap-5 mb-5">
-              <img 
-                src="assets/matheus.jpg?v=2"
-                alt="Matheus Frozzi"
-                class="w-20 h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-top bg-[#173A5E] border border-slate-200 shadow-xs shrink-0 group-hover:scale-105 transition-transform"
-              />
+              <img src="assets/matheus.jpg?v=2" alt="Matheus Frozzi" width="96" height="96" loading="lazy" decoding="async" class="w-20 h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-top bg-[#173A5E] border border-slate-200 shadow-xs shrink-0 group-hover:scale-105 transition-transform" />
               <div>
                 <h3 class="text-lg lg:text-xl font-semibold text-[#0A192F] tracking-tight-geist group-hover:text-blue-600 transition-colors">Matheus Frozzi</h3>
                 <div class="font-mono-geist text-xs lg:text-sm text-slate-400 mt-0.5">CEO • Tasklaw</div>
@@ -703,11 +780,14 @@
   <!-- ========================================================================= -->
   <!-- NOVO RODAPÉ INSTITUCIONAL & REFINADO                                      -->
   <!-- ========================================================================= -->
+  </main>
+
+
   <footer class="pt-16 pb-12 bg-white text-slate-500 text-xs border-t border-slate-100">
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12 border-b border-slate-100">
         <div class="space-y-3">
-          <img src="assets/logo-dark.png" alt="Startup Life" class="h-8 w-auto object-contain" />
+          <img src="assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="h-8 w-auto object-contain" fetchpriority="high" />
           <p class="text-slate-400 max-w-md text-xs sm:text-sm">
             O seu podcast sobre negócios, tecnologia e inovação. Uma iniciativa Silva Lopes Advogados.
           </p>
@@ -1106,7 +1186,7 @@
             alt="${(ep.title || '').replace(/"/g, '&quot;')}" 
             referrerpolicy="no-referrer"
             onerror="this.onerror=null; this.src='${fallbackSvgUri}';"
-            class="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.02]" 
+            width="400" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.02]" 
           />
           <div class="absolute inset-0 bg-[#0A192F]/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
             <div class="w-11 h-11 rounded-full bg-white text-[#0A192F] flex items-center justify-center shadow-md">

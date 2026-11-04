@@ -2,6 +2,7 @@ const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const PORT = parseInt(process.env.PORT, 10) || 8080;
 
@@ -714,15 +715,92 @@ const MIME_TYPES = {
   '.woff': 'font/woff'
 };
 
+const GA_ID = process.env.GA_MEASUREMENT_ID || 'G-STARTUPLIFE';
+
+function sendCompressedResponse(req, res, statusCode, headers, body) {
+  headers['X-Content-Type-Options'] = 'nosniff';
+  headers['X-Frame-Options'] = 'SAMEORIGIN';
+  headers['Referrer-Policy'] = 'strict-origin-when-cross-origin';
+
+  let content = body;
+  if (typeof content === 'string' && GA_ID !== 'G-STARTUPLIFE' && headers['Content-Type']?.includes('text/html')) {
+    content = content.replace(/G-STARTUPLIFE/g, GA_ID);
+  }
+
+  const acceptEncoding = req.headers['accept-encoding'] || '';
+  const isCompressible = /text|javascript|json|xml|svg/i.test(headers['Content-Type'] || '');
+
+  if (isCompressible && acceptEncoding.includes('gzip')) {
+    zlib.gzip(content, (err, compressed) => {
+      if (err) {
+        res.writeHead(statusCode, headers);
+        return res.end(content);
+      }
+      headers['Content-Encoding'] = 'gzip';
+      headers['Content-Length'] = compressed.length;
+      res.writeHead(statusCode, headers);
+      res.end(compressed);
+    });
+  } else {
+    res.writeHead(statusCode, headers);
+    res.end(content);
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
 
-  // Cloud Run Health Check endpoint
+  // Cloud Run Health Check
   if (req.url === '/health' || req.url === '/_ah/health' || req.url === '/ping') {
-    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('OK');
+    return sendCompressedResponse(req, res, 200, { 'Content-Type': 'text/plain; charset=utf-8' }, 'OK');
   }
 
+  // Robots.txt
+  if (req.url === '/robots.txt') {
+    const robotsPath = path.join(__dirname, 'robots.txt');
+    return fs.readFile(robotsPath, (err, content) => {
+      if (err) {
+        res.writeHead(404);
+        return res.end('Not found');
+      }
+      sendCompressedResponse(req, res, 200, {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'public, max-age=86400'
+      }, content);
+    });
+  }
+
+  // Sitemap.xml
+  if (req.url === '/sitemap.xml') {
+    const sitemapPath = path.join(__dirname, 'sitemap.xml');
+    return fs.readFile(sitemapPath, (err, content) => {
+      if (err) {
+        res.writeHead(404);
+        return res.end('Not found');
+      }
+      sendCompressedResponse(req, res, 200, {
+        'Content-Type': 'application/xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=86400'
+      }, content);
+    });
+  }
+
+  // Favicon.ico
+  if (req.url === '/favicon.ico') {
+    const iconPath = path.join(__dirname, 'assets', 'logo-dark.png');
+    return fs.readFile(iconPath, (err, content) => {
+      if (err) {
+        res.writeHead(404);
+        return res.end();
+      }
+      sendCompressedResponse(req, res, 200, {
+        'Content-Type': 'image/png',
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }, content);
+    });
+  }
+
+  // Static Assets with immutable long-term caching
   if (req.url.startsWith('/assets/')) {
     const rawPath = req.url.split('?')[0].replace('/assets/', '');
     const safePath = path.normalize(rawPath).replace(/^(\.\.[\/\\])+/, '');
@@ -733,14 +811,14 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(404);
         return res.end('Asset not found');
       }
-      res.writeHead(200, { 
+      sendCompressedResponse(req, res, 200, { 
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-        'Cache-Control': 'public, max-age=86400'
-      });
-      res.end(content);
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }, content);
     });
   }
 
+  // Live Feed API
   if (req.url.startsWith('/api/feed')) {
     try {
       const forceRefresh = req.url.includes('refresh=1');
@@ -749,14 +827,18 @@ const server = http.createServer(async (req, res) => {
         cachedFeed = await getLiveFeedData();
         lastFetchTime = now;
       }
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      return res.end(JSON.stringify(cachedFeed));
+      return sendCompressedResponse(req, res, 200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=180, stale-while-revalidate=300'
+      }, JSON.stringify(cachedFeed));
     } catch (err) {
-      res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
-      return res.end(JSON.stringify({ error: err.message }));
+      return sendCompressedResponse(req, res, 500, {
+        'Content-Type': 'application/json; charset=utf-8'
+      }, JSON.stringify({ error: err.message }));
     }
   }
 
+  // Dark Mode Route
   if (req.url === '/dark' || req.url === '/dark.html' || req.url.startsWith('/dark?') || req.url.startsWith('/dark/')) {
     const darkPath = path.join(__dirname, 'dark.html');
     return fs.readFile(darkPath, (err, content) => {
@@ -764,11 +846,14 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(500);
         return res.end('Error loading dark.html');
       }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(content);
+      sendCompressedResponse(req, res, 200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400'
+      }, content);
     });
   }
 
+  // Hosts Route
   if (req.url === '/hosts' || req.url === '/hosts.html' || req.url.startsWith('/hosts?') || req.url.startsWith('/hosts/')) {
     const hostsPath = path.join(__dirname, 'hosts.html');
     return fs.readFile(hostsPath, (err, content) => {
@@ -776,69 +861,24 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(500);
         return res.end('Error loading hosts.html');
       }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(content);
+      sendCompressedResponse(req, res, 200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400'
+      }, content);
     });
   }
 
-  if (req.url === '/novo' || req.url === '/novo.html' || req.url.startsWith('/novo?') || req.url.startsWith('/propostas') || req.url.startsWith('/features')) {
-    const pPath = path.join(__dirname, 'features-lab.html');
-    return fs.readFile(pPath, (err, content) => {
-      if (err) {
-        res.writeHead(500);
-        return res.end('Error loading features-lab.html');
-      }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(content);
-    });
-  }
-
-  if (req.url.startsWith('/font-lab')) {
-    const labPath = path.join(__dirname, 'font-lab.html');
-    return fs.readFile(labPath, (err, content) => {
-      if (err) {
-        res.writeHead(500);
-        return res.end('Error loading font-lab.html');
-      }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(content);
-    });
-  }
-
-  if (req.url === '/pretendard' || req.url.startsWith('/pretendard')) {
-    const pPath = path.join(__dirname, 'index.html');
-    return fs.readFile(pPath, (err, content) => {
-      if (err) {
-        res.writeHead(500);
-        return res.end('Error loading index.html');
-      }
-      let html = content.toString('utf8');
-      html = html.replace('<body class="', '<body class="font-pretendard ');
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(html);
-    });
-  }
-
-  if (req.url.startsWith('/hero-lab')) {
-    const labPath = path.join(__dirname, 'hero-lab.html');
-    return fs.readFile(labPath, (err, content) => {
-      if (err) {
-        res.writeHead(500);
-        return res.end('Error loading hero-lab.html');
-      }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(content);
-    });
-  }
-
+  // Root / Index Route
   const filePath = path.join(__dirname, 'index.html');
   fs.readFile(filePath, (err, content) => {
     if (err) {
       res.writeHead(500);
       return res.end('Error loading index.html');
     }
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(content);
+    sendCompressedResponse(req, res, 200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400'
+    }, content);
   });
 });
 
