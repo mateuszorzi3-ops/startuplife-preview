@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratório Tipográfico: Geist, Google Sans, Plus Jakarta Sans, Rubik & Blend — Startup Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @font-face {
+      font-family: 'Geist Local';
+      src: url('/assets/fonts/Geist-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Google Sans Local';
+      src: url('/assets/fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans Local';
+      src: url('/assets/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Rubik Local';
+      src: url('/assets/fonts/Rubik-VariableFont_wght.ttf') format('truetype');
+      font-weight: 300 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    .font-geist {
+      font-family: 'Geist Local', 'Geist', sans-serif;
+    }
+    .font-googlesans {
+      font-family: 'Google Sans Local', 'Google Sans', sans-serif;
+    }
+    .font-jakarta {
+      font-family: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-rubik {
+      font-family: 'Rubik Local', 'Rubik', sans-serif;
+    }
+    .font-mono-geist {
+      font-family: 'Geist Mono', monospace;
+    }
+
+    /* O Blend Sem Geist: Títulos em Plus Jakarta Sans, Textos em Google Sans */
+    .font-blend-title {
+      font-family: 'Plus Jakarta Sans Local', sans-serif;
+    }
+    .font-blend-body {
+      font-family: 'Google Sans Local', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0A192F] pb-24 antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[#0A192F] text-white border-b border-white/10 shadow-lg">
+    <div class="max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-md bg-blue-500/20 border border-blue-400/30 font-mono-geist text-xs text-blue-300 font-semibold">
+          LABORATÓRIO TIPOGRÁFICO
+        </span>
+        <span class="text-xs sm:text-sm font-medium text-slate-200">
+          Arquivos Locais: <strong>Geist</strong>, <strong>Google Sans</strong>, <strong>Plus Jakarta Sans</strong>, <strong>Rubik</strong> e o <strong>Blend</strong>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="/" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#0A192F] hover:bg-slate-100 transition-all shadow-xs">
+          ← Voltar ao Site
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 pt-10 space-y-12">
+
+    <!-- Hero / Intro -->
+    <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/80 shadow-xs">
+      <span class="font-mono-geist text-xs text-blue-600 font-semibold uppercase tracking-wider block mb-2">ARQUIVOS LOCAIS CONFIRMADOS & CARREGADOS</span>
+      <h1 class="text-3xl sm:text-4xl font-bold font-jakarta tracking-tight text-[#0A192F] mb-3">
+        O Blend Tipográfico do Startup Life
+      </h1>
+      <p class="text-slate-600 text-base max-w-3xl leading-relaxed">
+        Carregamos os arquivos <strong>.ttf</strong> originais que você enviou das suas pastas de downloads diretamente no servidor. Criamos uma harmonia editorial técnica (<em>font pairing</em>) que extrai o ápice de cada família:
+      </p>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-100 text-xs">
+        <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+          <div class="font-mono-geist font-semibold text-blue-600 mb-1">01 · PLUS JAKARTA SANS</div>
+          <div class="font-bold text-[#0A192F] text-sm mb-1">Display & Títulos Hero</div>
+          <div class="text-slate-500">Formas geométricas limpas e impacto moderno para manchetes.</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+          <div class="font-mono-geist font-semibold text-blue-600 mb-1">02 · GEIST</div>
+          <div class="font-bold text-[#0A192F] text-sm mb-1">Corpo de Texto & Leituras</div>
+          <div class="text-slate-500">Desenho neo-grotesco suíço com máxima clareza em resumos e parágrafos.</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+          <div class="font-mono-geist font-semibold text-blue-600 mb-1">03 · GOOGLE SANS</div>
+          <div class="font-bold text-[#0A192F] text-sm mb-1">UI, Botões & Categorias</div>
+          <div class="text-slate-500">Curvaturas amigáveis e perfeitas para botões interativos e badges.</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+          <div class="font-mono-geist font-semibold text-blue-600 mb-1">04 · RUBIK</div>
+          <div class="font-bold text-[#0A192F] text-sm mb-1">Acentos & Destaques</div>
+          <div class="text-slate-500">Cantos sutilmente suavizados que conferem proximidade.</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- COMPARAÇÃO DO TÍTULO HERO NAS 5 OPÇÕES                                   -->
+    <!-- ========================================================================= -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold font-jakarta text-[#0A192F]">01 · Título da Hero renderizado em cada opção</h2>
+        <span class="text-xs font-mono-geist text-slate-400">HERO HEADLINE TEST</span>
+      </div>
+
+      <div class="space-y-4">
+        
+        <!-- 1. O BLEND (Recomendado - 100% Sem Geist) -->
+        <div class="bg-white rounded-3xl p-7 border-2 border-blue-500 shadow-md relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-blue-100">
+            <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-mono-geist font-semibold">
+              ★ RECOMENDADO: O BLEND (Plus Jakarta Sans + Google Sans)
+            </span>
+            <span class="text-xs font-mono-geist text-blue-600 font-medium">Títulos em Jakarta Bold 700 + Textos em Google Sans Regular 400</span>
+          </div>
+          <div>
+            <h3 class="text-2xl sm:text-3xl xl:text-4xl font-bold font-blend-title tracking-tight text-[#0A192F] leading-[1.14]">
+              <span class="block">Startup Life: <span class="text-slate-400 font-normal font-blend-body">O seu podcast sobre</span></span>
+              <span class="block text-slate-400 font-normal font-blend-body">negócios, tecnologia e inovação.</span>
+            </h3>
+          </div>
+        </div>
+
+        <!-- 2. 100% Plus Jakarta Sans -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-xs">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-xs font-mono-geist font-semibold text-slate-700">100% PLUS JAKARTA SANS</span>
+            <span class="text-xs font-mono-geist text-slate-400">Arquivo: PlusJakartaSans-VariableFont_wght.ttf</span>
+          </div>
+          <div class="font-jakarta">
+            <h3 class="text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight text-[#0A192F] leading-[1.14]">
+              <span class="block">Startup Life: <span class="text-slate-400 font-normal">O seu podcast sobre</span></span>
+              <span class="block text-slate-400 font-normal">negócios, tecnologia e inovação.</span>
+            </h3>
+          </div>
+        </div>
+
+        <!-- 3. 100% Geist -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-xs">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-xs font-mono-geist font-semibold text-slate-700">100% GEIST</span>
+            <span class="text-xs font-mono-geist text-slate-400">Arquivo: Geist-VariableFont_wght.ttf</span>
+          </div>
+          <div class="font-geist">
+            <h3 class="text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight text-[#0A192F] leading-[1.14]">
+              <span class="block">Startup Life: <span class="text-slate-400 font-normal">O seu podcast sobre</span></span>
+              <span class="block text-slate-400 font-normal">negócios, tecnologia e inovação.</span>
+            </h3>
+          </div>
+        </div>
+
+        <!-- 4. 100% Google Sans -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-xs">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-xs font-mono-geist font-semibold text-slate-700">100% GOOGLE SANS</span>
+            <span class="text-xs font-mono-geist text-slate-400">Arquivo: GoogleSans-VariableFont_GRAD,opsz,wght.ttf</span>
+          </div>
+          <div class="font-googlesans">
+            <h3 class="text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight text-[#0A192F] leading-[1.14]">
+              <span class="block">Startup Life: <span class="text-slate-400 font-normal">O seu podcast sobre</span></span>
+              <span class="block text-slate-400 font-normal">negócios, tecnologia e inovação.</span>
+            </h3>
+          </div>
+        </div>
+
+        <!-- 5. 100% Rubik -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-xs">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-xs font-mono-geist font-semibold text-slate-700">100% RUBIK</span>
+            <span class="text-xs font-mono-geist text-slate-400">Arquivo: Rubik-VariableFont_wght.ttf</span>
+          </div>
+          <div class="font-rubik">
+            <h3 class="text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight text-[#0A192F] leading-[1.14]">
+              <span class="block">Startup Life: <span class="text-slate-400 font-normal">O seu podcast sobre</span></span>
+              <span class="block text-slate-400 font-normal">negócios, tecnologia e inovação.</span>
+            </h3>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- DIGITADOR INTERATIVO MULTI-FONT                                          -->
+    <!-- ========================================================================= -->
+    <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-xs space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="font-mono-geist text-xs text-blue-600 font-semibold uppercase">COMPARE EM TEMPO REAL</span>
+          <h2 class="text-xl font-bold font-jakarta text-[#0A192F]">Digitador Interativo entre as 4 Fontes</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-mono-geist text-slate-400">Peso:</span>
+          <select id="weight-selector" onchange="updateLivePreview()" class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-medium text-[#0A192F]">
+            <option value="400">400 - Regular</option>
+            <option value="500">500 - Medium</option>
+            <option value="600">600 - SemiBold</option>
+            <option value="700" selected>700 - Bold</option>
+            <option value="800">800 - ExtraBold</option>
+          </select>
+        </div>
+      </div>
+
+      <input 
+        type="text" 
+        id="interactive-input" 
+        value="Startup Life: O seu podcast sobre negócios, tecnologia e inovação." 
+        oninput="updateLivePreview()" 
+        class="w-full px-5 py-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200 text-sm font-medium text-[#0A192F] focus:outline-none focus:border-blue-500 font-jakarta"
+        placeholder="Digite qualquer texto..."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+        
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border-2 border-blue-400/40">
+          <div class="flex items-center justify-between font-mono-geist text-xs text-blue-600 mb-2">
+            <span>PLUS JAKARTA SANS</span>
+            <span class="text-[10px]">LOCAL TTF</span>
+          </div>
+          <div id="prev-jakarta" class="font-jakarta text-xl sm:text-2xl font-bold text-[#0A192F] leading-snug break-words">
+            Startup Life: O seu podcast sobre negócios, tecnologia e inovação.
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+          <div class="flex items-center justify-between font-mono-geist text-xs text-slate-500 mb-2">
+            <span>GEIST</span>
+            <span class="text-[10px]">LOCAL TTF</span>
+          </div>
+          <div id="prev-geist" class="font-geist text-xl sm:text-2xl font-bold text-[#0A192F] leading-snug break-words">
+            Startup Life: O seu podcast sobre negócios, tecnologia e inovação.
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+          <div class="flex items-center justify-between font-mono-geist text-xs text-slate-500 mb-2">
+            <span>GOOGLE SANS</span>
+            <span class="text-[10px]">LOCAL TTF</span>
+          </div>
+          <div id="prev-googlesans" class="font-googlesans text-xl sm:text-2xl font-bold text-[#0A192F] leading-snug break-words">
+            Startup Life: O seu podcast sobre negócios, tecnologia e inovação.
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+          <div class="flex items-center justify-between font-mono-geist text-xs text-slate-500 mb-2">
+            <span>RUBIK</span>
+            <span class="text-[10px]">LOCAL TTF</span>
+          </div>
+          <div id="prev-rubik" class="font-rubik text-xl sm:text-2xl font-bold text-[#0A192F] leading-snug break-words">
+            Startup Life: O seu podcast sobre negócios, tecnologia e inovação.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function updateLivePreview() {
+      const text = document.getElementById('interactive-input').value || 'Digite algo...';
+      const weight = document.getElementById('weight-selector').value;
+      
+      ['prev-jakarta', 'prev-geist', 'prev-googlesans', 'prev-rubik'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = text;
+          el.style.fontWeight = weight;
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

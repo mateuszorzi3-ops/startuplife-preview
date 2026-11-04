@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hosts — Startup Life | O seu podcast sobre negócios, tecnologia e inovação</title>
+  <!-- Local Fonts Loaded Directly from User Files (Geist, Google Sans, Plus Jakarta Sans, Rubik) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @font-face {
+      font-family: 'Geist Local';
+      src: url('assets/fonts/Geist-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Google Sans Local';
+      src: url('assets/fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans Local';
+      src: url('assets/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Rubik Local';
+      src: url('assets/fonts/Rubik-VariableFont_wght.ttf') format('truetype');
+      font-weight: 300 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-googlesans: 'Google Sans Local', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-jakartasans: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-rubik: 'Rubik Local', 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Blend Oficial: Títulos em Plus Jakarta Sans, Textos em Google Sans */
+      --font-display: var(--font-jakartasans);
+      --font-body: var(--font-googlesans);
+      --font-sans: var(--font-body);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #FFFFFF;
+      color: #0A192F;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-mono-geist {
+      font-family: var(--font-mono);
+    }
+
+    .tracking-tight-geist {
+      letter-spacing: -0.025em;
+    }
+
+    .tracking-display {
+      letter-spacing: -0.04em;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0A192F] selection:bg-[#0A192F] selection:text-white">
+
+  <!-- Minimal Header (Consistent with Main Site) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24 h-20 flex items-center justify-between">
+      
+      <div class="flex items-center gap-10 lg:gap-14">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 shrink-0" title="Voltar para a página inicial">
+          <img 
+            src="assets/logo-dark.png" 
+            alt="Startup Life" 
+            class="h-8 sm:h-9 lg:h-10 w-auto object-contain"
+          />
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-xs lg:text-sm font-medium text-slate-500">
+          <a href="index.html#feed-section" class="hover:text-[#0A192F] transition-colors">Episódios</a>
+          <a href="index.html#sobre" class="hover:text-[#0A192F] transition-colors">Sobre</a>
+          <a href="index.html#formatos" class="hover:text-[#0A192F] transition-colors">Programas</a>
+          <a href="hosts.html" class="text-[#0A192F] font-semibold border-b-2 border-[#0A192F] pb-0.5">Hosts</a>
+          <a href="index.html#ecossistema" class="hover:text-[#0A192F] transition-colors">Canais</a>
+        </nav>
+      </div>
+
+      <!-- Quick Back & Channels CTA -->
+      <div class="flex items-center gap-2.5">
+        <a 
+          href="index.html" 
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 text-xs lg:text-sm font-medium text-slate-600 hover:text-[#0A192F] hover:border-[#0A192F] transition-all"
+        >
+          <span>←</span>
+          <span>Voltar ao Player</span>
+        </a>
+
+        <!-- Instagram Link (Apenas Logo Oficial) -->
+        <a 
+          href="https://www.instagram.com/startuplife_podcast/" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          title="Instagram @startuplife_podcast"
+          aria-label="Instagram Oficial"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 hover:text-[#E4405F] flex items-center justify-center transition-all cursor-pointer shadow-2xs group"
+        >
+          <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-current transition-transform group-hover:scale-110" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <a 
+          href="https://open.spotify.com/show/1a13foC0FSy4dkoF7jWoPU" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0A192F] text-white text-xs lg:text-sm font-medium hover:bg-[#173A5E] transition-all shadow-xs"
+        >
+          <svg class="w-4 h-4 fill-current text-[#1DB954]" viewBox="0 0 24 24">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+          <span>Spotify</span>
+        </a>
+
+        <a 
+          href="https://www.youtube.com/@startup-life-podcast" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0A192F] text-white text-xs lg:text-sm font-medium hover:bg-[#173A5E] transition-all shadow-xs"
+        >
+          <svg class="w-4 h-4 fill-[#FF0000]" viewBox="0 0 24 24">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <span>YouTube</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Page Hero Introduction -->
+  <section class="pt-14 pb-12 lg:pt-20 lg:pb-16 bg-[#F8FAFC] border-b border-slate-200/80">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      
+      <!-- Breadcrumb -->
+      <div class="flex items-center gap-2 font-mono-geist text-xs text-slate-400 mb-4">
+        <a href="index.html" class="hover:text-[#0A192F] transition-colors">Início</a>
+        <span>/</span>
+        <span class="text-[#0A192F] font-medium">Bancada & Apresentação</span>
+      </div>
+
+      <div class="max-w-4xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200/90 font-mono-geist text-xs text-[#0A192F] mb-5 shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+          EQUIPE OFICIAL DE APRESENTAÇÃO
+        </span>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-display text-[#0A192F] leading-[1.08] mb-6">
+          Conheça os hosts que conduzem o Startup Life hoje.
+        </h1>
+
+        <p class="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl">
+          <strong>O seu podcast sobre negócios, tecnologia e inovação.</strong> Uma bancada formada por quem vive na prática a construção, o financiamento, a tecnologia e a estruturação jurídica das empresas que estão transformando o mercado brasileiro.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Hosts Section: Side-by-Side (Photo Left, Extensive Text Right) -->
+  <main class="py-16 lg:py-24">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24 space-y-16 lg:space-y-24">
+
+      <!-- ===================================================================== -->
+      <!-- HOST 1: LAYON LOPES                                                  -->
+      <!-- ===================================================================== -->
+      <article id="layon-lopes" class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 lg:p-14 shadow-xs hover:border-slate-300 transition-all">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          
+          <!-- Left: Large Portrait Photo -->
+          <div class="lg:col-span-4 xl:col-span-4 flex flex-col items-center lg:items-start">
+            <div class="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none aspect-[4/5] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 bg-[#0A192F]">
+              <img 
+                src="assets/layon.jpg?v=2" 
+                alt="Layon Lopes" 
+                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/60 via-transparent to-transparent pointer-events-none"></div>
+              
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                <span class="font-mono-geist text-xs font-semibold px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md">
+                  HOST PRINCIPAL
+                </span>
+                <span class="font-mono-geist text-xs text-slate-200">
+                  DESDE 2018
+                </span>
+              </div>
+            </div>
+
+            <!-- Host Fast-Facts / Micro-Metadata -->
+            <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mt-6 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 space-y-2.5 font-mono-geist text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">INSTITUIÇÃO</span>
+                <span class="text-[#0A192F] font-medium text-right">Silva Lopes Advogados</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">POSIÇÃO</span>
+                <span class="text-[#0A192F] font-medium">Fundador & CEO</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">PROGRAMAS</span>
+                <span class="text-blue-600 font-medium">Startup Life & Trends SL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Comprehensive Editorial Bio -->
+          <div class="lg:col-span-8 xl:col-span-8 flex flex-col justify-between space-y-7">
+            <div>
+              
+              <!-- Badges & Program Tags -->
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-[#0A192F] text-white font-mono-geist text-xs font-medium">
+                  Silva Lopes Advogados
+                </span>
+                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono-geist text-xs font-medium">
+                  Host • Startup Life & Trends SL
+                </span>
+              </div>
+
+              <!-- Host Name & Title -->
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight-geist text-[#0A192F] mb-2 leading-tight">
+                Layon Lopes
+              </h2>
+              <p class="text-base sm:text-lg text-slate-500 font-medium mb-6">
+                Fundador e CEO do Silva Lopes Advogados e apresentador do Startup Life
+              </p>
+
+              <!-- Specialty Pills -->
+              <div class="flex flex-wrap items-center gap-2 pb-6 border-b border-slate-200/80">
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Negócios & Inovação</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Startups & Scale-ups</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Venture Capital & M&A</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Fintechs & Regulação</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Governança & Internacionalização</span>
+              </div>
+
+              <!-- Extensive Long-Form Text Description -->
+              <div class="pt-6 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p>
+                  <strong>Layon Lopes</strong> é um dos principais nomes da advocacia empresarial voltada a negócios, tecnologia e inovação no Brasil. Fundador e CEO do <strong>Silva Lopes Advogados</strong>, lidera uma banca que assessora estrategicamente startups, scale-ups, fintechs, fundos de Venture Capital e grandes empresas em transformação digital.
+                </p>
+                <p>
+                  Com atuação direta nas operações que movimentam o ecossistema brasileiro, Layon participa da estruturação de rodadas de investimento (do <em>Pre-Seed</em> ao <em>Growth</em>), fusões e aquisições (M&A), organização societária e internacionalização de empresas de tecnologia (<em>Flips</em> em jurisdições como Delaware e Cayman).
+                </p>
+                <p>
+                  À frente do <strong>Startup Life</strong> — <em>o seu podcast sobre negócios, tecnologia e inovação</em> — e do giro semanal <strong>Trends SL</strong>, Layon conduz conversas francas e aprofundadas com fundadores, C-levels e investidores, além de traduzir toda semana os movimentos mais quentes de inteligência artificial, regulação e mercado.
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Footer Action Bar for this Host -->
+            <div class="pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <a 
+                  href="index.html#feed-section" 
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A192F] text-white text-xs lg:text-sm font-medium hover:bg-[#173A5E] transition-all"
+                >
+                  <span>▶</span>
+                  <span>Ouvir episódios com Layon</span>
+                </a>
+
+                <a 
+                  href="https://silvalopes.adv.br/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs lg:text-sm font-medium text-slate-700 hover:border-[#0A192F] transition-all"
+                >
+                  <span>Silva Lopes Advogados</span>
+                  <span class="text-xs">↗</span>
+                </a>
+              </div>
+
+              <span class="font-mono-geist text-xs text-slate-400">
+                Porto Alegre & São Paulo • Brasil
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+      </article>
+
+
+      <!-- ===================================================================== -->
+      <!-- HOST 2: LUCAS EUZÉBIO                                                -->
+      <!-- ===================================================================== -->
+      <article id="lucas-euzebio" class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 lg:p-14 shadow-xs hover:border-slate-300 transition-all">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          
+          <!-- Left: Large Portrait Photo -->
+          <div class="lg:col-span-4 xl:col-span-4 flex flex-col items-center lg:items-start">
+            <div class="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none aspect-[4/5] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 bg-[#0F2942]">
+              <img 
+                src="assets/lucas.jpg?v=2" 
+                alt="Lucas Euzébio" 
+                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0F2942]/60 via-transparent to-transparent pointer-events-none"></div>
+              
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                <span class="font-mono-geist text-xs font-semibold px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md">
+                  SÓCIO & HOST
+                </span>
+                <span class="font-mono-geist text-xs text-slate-200">
+                  SILVA LOPES
+                </span>
+              </div>
+            </div>
+
+            <!-- Host Fast-Facts / Micro-Metadata -->
+            <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mt-6 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 space-y-2.5 font-mono-geist text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">INSTITUIÇÃO</span>
+                <span class="text-[#0A192F] font-medium text-right">Silva Lopes Advogados</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">POSIÇÃO</span>
+                <span class="text-[#0A192F] font-medium">Sócio & Diretor Comercial</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">PROGRAMAS</span>
+                <span class="text-blue-600 font-medium">Startup Life & Trends SL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Comprehensive Editorial Bio -->
+          <div class="lg:col-span-8 xl:col-span-8 flex flex-col justify-between space-y-7">
+            <div>
+              
+              <!-- Badges & Program Tags -->
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-[#0A192F] text-white font-mono-geist text-xs font-medium">
+                  Silva Lopes Advogados
+                </span>
+                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono-geist text-xs font-medium">
+                  Host • Startup Life & Trends SL
+                </span>
+              </div>
+
+              <!-- Host Name & Title -->
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight-geist text-[#0A192F] mb-2 leading-tight">
+                Lucas Euzébio
+              </h2>
+              <p class="text-base sm:text-lg text-slate-500 font-medium mb-6">
+                Sócio e diretor comercial do Silva Lopes Advogados e co-host do Startup Life
+              </p>
+
+              <!-- Specialty Pills -->
+              <div class="flex flex-wrap items-center gap-2 pb-6 border-b border-slate-200/80">
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Estratégia & Expansão B2B</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Contratos de Tecnologia & SaaS</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Propriedade Intelectual</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Novos Negócios & Inovação</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Tendências de Mercado</span>
+              </div>
+
+              <!-- Extensive Long-Form Text Description -->
+              <div class="pt-6 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p>
+                  <strong>Lucas Euzébio</strong> é sócio e diretor comercial do <strong>Silva Lopes Advogados</strong>, conectando diariamente as demandas de crescimento de startups, scale-ups e empresas de tecnologia à segurança jurídica e estratégica necessária para escalar no Brasil.
+                </p>
+                <p>
+                  Com forte atuação em Direito dos Negócios, Contratos de Tecnologia e Propriedade Intelectual, Lucas acompanha de perto a estruturação de modelos comerciais B2B, licenciamento de software (SaaS), parcerias estratégicas e preparação de empresas para auditorias (<em>Due Diligence</em>) e rodadas de investimento.
+                </p>
+                <p>
+                  Na bancada do <strong>Startup Life</strong> e no <strong>Trends SL</strong> ao lado de Layon Lopes, Lucas traz uma visão prática, comercial e direta ao ponto: explora com os convidados como decisões de produto, vendas e governança impactam o <em>valuation</em> da operação e analisa semanalmente as principais notícias de tecnologia e negócios do mundo.
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Footer Action Bar for this Host -->
+            <div class="pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <a 
+                  href="index.html#feed-section" 
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A192F] text-white text-xs lg:text-sm font-medium hover:bg-[#173A5E] transition-all"
+                >
+                  <span>▶</span>
+                  <span>Ouvir episódios com Lucas</span>
+                </a>
+
+                <a 
+                  href="https://silvalopes.adv.br/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs lg:text-sm font-medium text-slate-700 hover:border-[#0A192F] transition-all"
+                >
+                  <span>Silva Lopes Advogados</span>
+                  <span class="text-xs">↗</span>
+                </a>
+              </div>
+
+              <span class="font-mono-geist text-xs text-slate-400">
+                Porto Alegre & São Paulo • Brasil
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+      </article>
+
+
+      <!-- ===================================================================== -->
+      <!-- HOST 3: MATHEUS FROZZI                                               -->
+      <!-- ===================================================================== -->
+      <article id="matheus-frozzi" class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 lg:p-14 shadow-xs hover:border-slate-300 transition-all">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          
+          <!-- Left: Large Portrait Photo -->
+          <div class="lg:col-span-4 xl:col-span-4 flex flex-col items-center lg:items-start">
+            <div class="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none aspect-[4/5] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 bg-[#173A5E]">
+              <img 
+                src="assets/matheus.jpg?v=2" 
+                alt="Matheus Frozzi" 
+                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#173A5E]/60 via-transparent to-transparent pointer-events-none"></div>
+              
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                <span class="font-mono-geist text-xs font-semibold px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md">
+                  HOST • VERSÃO FINAL (2)
+                </span>
+                <span class="font-mono-geist text-xs text-slate-200">
+                  CEO TASKLAW
+                </span>
+              </div>
+            </div>
+
+            <!-- Host Fast-Facts / Micro-Metadata -->
+            <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mt-6 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 space-y-2.5 font-mono-geist text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">INSTITUIÇÃO</span>
+                <span class="text-[#0A192F] font-medium text-right">Tasklaw Legaltech</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">POSIÇÃO</span>
+                <span class="text-[#0A192F] font-medium">Cofundador & CEO</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">PROGRAMA</span>
+                <span class="text-blue-600 font-medium">Versão Final (2)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Comprehensive Editorial Bio -->
+          <div class="lg:col-span-8 xl:col-span-8 flex flex-col justify-between space-y-7">
+            <div>
+              
+              <!-- Badges & Program Tags -->
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-[#173A5E] text-white font-mono-geist text-xs font-medium">
+                  CEO • Tasklaw
+                </span>
+                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono-geist text-xs font-medium">
+                  Host • Versão Final (2)
+                </span>
+              </div>
+
+              <!-- Host Name & Title -->
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight-geist text-[#0A192F] mb-2 leading-tight">
+                Matheus Frozzi
+              </h2>
+              <p class="text-base sm:text-lg text-slate-500 font-medium mb-6">
+                Empreendedor de tecnologia, CEO da Tasklaw e apresentador do podcast Versão Final (2)
+              </p>
+
+              <!-- Specialty Pills -->
+              <div class="flex flex-wrap items-center gap-2 pb-6 border-b border-slate-200/80">
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Legal Operations (Legal Ops)</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Inteligência Artificial & Automação</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Gestão Departamental Moderna</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Métricas & OKRs Jurídicos</span>
+                <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-700">Fintechs & Grandes Corporações</span>
+              </div>
+
+              <!-- Extensive Long-Form Text Description -->
+              <div class="pt-6 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p>
+                  <strong>Matheus Frozzi</strong> é empreendedor serial, entusiasta de tecnologia aplicada e cofundador e CEO da <strong>Tasklaw</strong>, uma das mais inovadoras legaltechs brasileiras dedicadas a transformar a rotina, o fluxo de trabalho e a inteligência de dados de departamentos jurídicos corporativos e bancas de advocacia.
+                </p>
+                <p>
+                  Com profunda vivência na intersecção entre o universo do direito e as metodologias ágeis de desenvolvimento de produto e tecnologia, Matheus tornou-se uma referência em <em>Legal Operations</em> (Legal Ops). Sua atuação concentra-se em eliminar gargalos burocráticos, desenhar arquiteturas de processos eficientes, implantar automações com inteligência artificial e construir indicadores de desempenho (KPIs) orientados a resultados para líderes jurídicos.
+                </p>
+                <p>
+                  No ecossistema do <strong>Startup Life</strong>, Matheus comanda o programa <strong>Versão Final (2)</strong> — podcast focado em gestão jurídica, tecnologia e liderança corporativa. No programa, recebe os principais diretores jurídicos (<em>General Counsels</em> e <em>Chief Legal Officers</em>) e gestores de Legal Ops de gigantes da tecnologia e fintechs do Brasil — como Celcoin, Loja Integrada e grandes instituições do ecossistema financeiro.
+                </p>
+                <p>
+                  Suas entrevistas destacam-se pelo aprofundamento técnico e prático: discutem como construir um departamento jurídico moderno do zero, como avaliar e contratar fornecedores de tecnologia legal, como alinhar o jurídico aos objetivos de negócios da diretoria executiva e como liderar times jurídicos de alta performance em ambientes de rápida escala.
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Footer Action Bar for this Host -->
+            <div class="pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <a 
+                  href="index.html#feed-section" 
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A192F] text-white text-xs lg:text-sm font-medium hover:bg-[#173A5E] transition-all"
+                >
+                  <span>▶</span>
+                  <span>Ouvir episódios do Versão Final (2)</span>
+                </a>
+
+                <a 
+                  href="https://github.com/matheusfrozzi" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs lg:text-sm font-medium text-slate-700 hover:border-[#0A192F] transition-all"
+                >
+                  <span>Perfil Matheus Frozzi</span>
+                  <span class="text-xs">↗</span>
+                </a>
+              </div>
+
+              <span class="font-mono-geist text-xs text-slate-400">
+                Porto Alegre & São Paulo • Brasil
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- CTA Box: Sugerir pauta ou Convidado -->
+  <section class="py-12 bg-[#F8FAFC] border-y border-slate-200/80">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      <div class="bg-[#0A192F] text-white rounded-3xl p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <span class="font-mono-geist text-xs text-blue-300 uppercase tracking-widest block mb-2">PARTICIPE DA BANCADA</span>
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight-geist mb-3">
+            Quer sugerir uma pauta ou indicar um convidado?
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Estamos sempre em busca de novas histórias de fundadores, líderes de tecnologia e gestores jurídicos que estão transformando o mercado brasileiro.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <a 
+            href="mailto:contato@silvalopes.adv.br" 
+            class="px-6 py-3.5 rounded-xl bg-white text-[#0A192F] text-xs sm:text-sm font-semibold hover:bg-blue-50 transition-colors"
+          >
+            Sugerir pauta por e-mail &nbsp;→
+          </a>
+          <a 
+            href="index.html" 
+            class="px-6 py-3.5 rounded-xl bg-white/10 border border-white/15 text-white text-xs sm:text-sm font-medium hover:bg-white/15 transition-colors"
+          >
+            Explorar todos os episódios
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (Clean & Unified) -->
+  <footer class="pt-16 pb-12 bg-white text-slate-500 text-xs">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12 border-b border-slate-100">
+        
+        <div class="space-y-3">
+          <img src="assets/logo-dark.png" alt="Startup Life" class="h-7 w-auto object-contain" />
+          <p class="text-slate-400 max-w-md text-xs sm:text-sm">
+            O seu podcast sobre negócios, tecnologia e inovação. Uma iniciativa Silva Lopes Advogados.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 lg:gap-8 font-medium text-slate-600">
+          <a href="index.html" class="hover:text-[#0A192F] transition-colors">Início</a>
+          <a href="index.html#feed-section" class="hover:text-[#0A192F] transition-colors">Episódios</a>
+          <a href="index.html#formatos" class="hover:text-[#0A192F] transition-colors">Programas</a>
+          <a href="hosts.html" class="text-[#0A192F] font-semibold">Hosts</a>
+          <a href="https://silvalopes.adv.br" target="_blank" rel="noopener noreferrer" class="hover:text-[#0A192F] transition-colors">Silva Lopes Advogados ↗</a>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-geist text-[11px] text-slate-400">
+        <div>
+          © 2026 STARTUP LIFE • SILVA LOPES ADVOGADOS. TODOS OS DIREITOS RESERVADOS.
+        </div>
+        <div class="flex items-center gap-4">
+          <span>PORTO ALEGRE / SÃO PAULO · BRASIL</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

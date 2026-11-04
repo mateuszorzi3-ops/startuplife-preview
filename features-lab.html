@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startup Life — Propostas de Novas Seções & Recursos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @font-face {
+      font-family: 'Geist Local';
+      src: url('/assets/fonts/Geist-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Google Sans Local';
+      src: url('/assets/fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans Local';
+      src: url('/assets/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Rubik Local';
+      src: url('/assets/fonts/Rubik-VariableFont_wght.ttf') format('truetype');
+      font-weight: 300 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-geist: 'Geist Local', 'Geist', -apple-system, sans-serif;
+      --font-googlesans: 'Google Sans Local', 'Google Sans', -apple-system, sans-serif;
+      --font-jakartasans: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-rubik: 'Rubik Local', 'Rubik', -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Blend Padrão (Sem Geist) */
+      --font-display: var(--font-jakartasans);
+      --font-body: var(--font-googlesans);
+      --font-sans: var(--font-body);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #FFFFFF;
+      color: #0A192F;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-mono-geist {
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0A192F] pb-24">
+
+  <!-- Floating Sticky Nav Indicator -->
+  <div class="bg-[#0A192F] text-white py-2 px-6 border-b border-white/10 text-xs font-mono-geist">
+    <div class="max-w-[1680px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+        <span class="text-blue-300 font-semibold">PÁGINA DE PROPOSTAS & NOVOS RECURSOS</span>
+        <span class="text-slate-400 hidden md:inline">— Referências de Acquired, Lenny's Podcast, 20VC e Kritikê aplicadas ao Startup Life</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-slate-300 hover:text-white underline">← Ir para a Home Atual</a>
+        <span class="text-slate-600">|</span>
+        <a href="/hosts" class="text-slate-300 hover:text-white underline">Página de Hosts</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24 h-20 flex items-center justify-between">
+      
+      <div class="flex items-center gap-10 lg:gap-14">
+        <a href="/" class="flex items-center gap-3 shrink-0">
+          <img src="/assets/logo-dark.png" alt="Startup Life" class="h-8 sm:h-9 lg:h-10 w-auto object-contain" />
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-7 text-xs lg:text-sm font-medium text-slate-500">
+          <a href="#metricas" class="hover:text-[#0A192F] transition-colors">Métricas</a>
+          <a href="#trilhas" class="hover:text-[#0A192F] transition-colors">Trilhas</a>
+          <a href="#convidados" class="hover:text-[#0A192F] transition-colors">Convidados</a>
+          <a href="#cortes" class="hover:text-[#0A192F] transition-colors">Cortes em Vídeo</a>
+          <a href="#shownotes" class="hover:text-[#0A192F] transition-colors">Show Notes</a>
+          <a href="#newsletter" class="hover:text-[#0A192F] transition-colors">Newsletter</a>
+          <a href="/hosts" class="hover:text-[#0A192F] transition-colors">Hosts</a>
+        </nav>
+      </div>
+
+      <!-- Quick Platform Buttons with Official Logos -->
+      <div class="flex items-center gap-2.5">
+        <!-- Instagram Link (Apenas Logo Oficial) -->
+        <a 
+          href="https://www.instagram.com/startuplife_podcast/" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          title="Instagram @startuplife_podcast"
+          aria-label="Instagram Oficial"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 hover:text-[#E4405F] flex items-center justify-center transition-all cursor-pointer shadow-2xs group"
+        >
+          <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-current transition-transform group-hover:scale-110" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a 
+          href="https://open.spotify.com/show/1a13foC0FSy4dkoF7jWoPU" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0A192F] text-white text-xs lg:text-sm font-medium hover:bg-[#173A5E] transition-all shadow-xs"
+        >
+          <svg class="w-4 h-4 fill-current text-[#1DB954]" viewBox="0 0 24 24">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+          <span class="hidden sm:inline">Spotify</span>
+        </a>
+
+        <a 
+          href="https://www.youtube.com/@startup-life-podcast" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0A192F] text-white text-xs lg:text-sm font-medium hover:bg-[#173A5E] transition-all shadow-xs"
+        >
+          <svg class="w-4 h-4 fill-[#FF0000]" viewBox="0 0 24 24">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <span class="hidden sm:inline">YouTube</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ========================================================================= -->
+  <!-- HERO (Opção 5: Stack 3D + 2 Linhas + Hosts)                              -->
+  <!-- ========================================================================= -->
+  <section id="hero" class="py-12 lg:py-16 bg-[#F8FAFC] border-b border-slate-200/80">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 font-mono-geist text-xs text-[#0A192F] shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-[#1DB954] animate-pulse"></span>
+            <span class="tracking-wider uppercase">Spotify & YouTube • Multiprogramas</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl 2xl:text-[54px] font-bold tracking-tight-geist text-[#0A192F] leading-[1.14]">
+            <span class="block">Startup Life: <span class="text-slate-400 font-normal">O seu podcast sobre</span></span>
+            <span class="block text-slate-400 font-normal">negócios, tecnologia e inovação.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            Acompanhe os bastidores, as teses e as decisões de quem lidera o ecossistema de negócios, tecnologia e inovação no Brasil. Escolha sua trilha com os programas <strong>Startup Life</strong>, <strong>Versão Final (2)</strong> e <strong>Trends SL</strong>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <span class="px-4 py-2.5 rounded-xl bg-[#0A192F] text-white text-xs sm:text-sm font-medium shadow-xs flex items-center gap-2">
+              <span>Startup Life</span>
+              <span class="text-[10px] font-mono-geist text-blue-300">● Principal</span>
+            </span>
+            <span class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[#0A192F] text-xs sm:text-sm font-medium shadow-2xs flex items-center gap-2">
+              <span>Versão Final (2)</span>
+              <span class="text-[10px] font-mono-geist text-slate-400">Legal Ops</span>
+            </span>
+            <span class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[#0A192F] text-xs sm:text-sm font-medium shadow-2xs flex items-center gap-2">
+              <span>Trends SL</span>
+              <span class="text-[10px] font-mono-geist text-slate-400">Giro de Mercado</span>
+            </span>
+          </div>
+
+          <div class="pt-5 flex items-center gap-4 border-t border-slate-200/80">
+            <div class="flex -space-x-2.5">
+              <img src="/assets/layon.jpg?v=2" class="w-9 h-9 rounded-full object-cover object-top border-2 border-white shadow-2xs" alt="Layon" />
+              <img src="/assets/lucas.jpg?v=2" class="w-9 h-9 rounded-full object-cover object-top border-2 border-white shadow-2xs" alt="Lucas" />
+              <img src="/assets/matheus.jpg?v=2" class="w-9 h-9 rounded-full object-cover object-top border-2 border-white shadow-2xs" alt="Matheus" />
+            </div>
+            <div class="text-xs">
+              <span class="font-semibold text-[#0A192F]">Apresentado por Layon, Lucas e Matheus</span>
+              <a href="/hosts" class="block font-mono-geist text-blue-600 hover:underline">Conhecer trajetórias dos hosts →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[440px] h-[320px] sm:h-[360px] flex items-center justify-center select-none">
+            <div class="group absolute -left-2 sm:-left-6 top-7 w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden shadow-xl border-4 border-white -rotate-6 transition-all">
+              <img src="/assets/cover-versaofinal.jpg" alt="Versão Final (2)" class="w-full h-full object-cover" />
+            </div>
+            <div class="group absolute -right-2 sm:-right-6 top-7 w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden shadow-xl border-4 border-white rotate-6 transition-all">
+              <img src="/assets/cover-trendssl.png" alt="Trends SL" class="w-full h-full object-cover" />
+            </div>
+            <div class="relative z-10 w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+              <img src="/assets/cover-startuplife.jpg" alt="Startup Life" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SEÇÃO 1: BARRA DE MÉTRICAS DE IMPACTO (STAT COUNTER BAR)                  -->
+  <!-- ========================================================================= -->
+  <section id="metricas" class="py-8 bg-white border-b border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      
+      <div class="flex items-center gap-2 mb-4 font-mono-geist text-[11px] text-blue-600 uppercase font-semibold">
+        <span>★ PROPOSTA 01: BARRA DE IMPACTO & AUTORIDADE</span>
+        <span class="text-slate-300">•</span>
+        <span class="text-slate-400">Referência: Kritikê & 20VC</span>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6">
+        
+        <div class="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold font-display text-[#0A192F] mb-1">
+            +400
+          </div>
+          <div class="text-xs font-semibold text-[#0A192F] mb-0.5">Episódios Gravados</div>
+          <div class="text-[11px] text-slate-500">Histórico rico de conversas reais</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold font-display text-[#0A192F] mb-1">
+            +6 Anos
+          </div>
+          <div class="text-xs font-semibold text-[#0A192F] mb-0.5">No Ar Continuamente</div>
+          <div class="text-[11px] text-slate-500">Pioneiros em podcast tech no país</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold font-display text-[#0A192F] mb-1">
+            +150
+          </div>
+          <div class="text-xs font-semibold text-[#0A192F] mb-0.5">Líderes Entrevistados</div>
+          <div class="text-[11px] text-slate-500">Fundadores, investidores e CLOs</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold font-display text-[#0A192F] mb-1">
+            3 Programas
+          </div>
+          <div class="text-xs font-semibold text-[#0A192F] mb-0.5">Mesmo Ecossistema</div>
+          <div class="text-[11px] text-slate-500">Startup, Fintech & Versão Final</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#0A192F] text-white border border-[#0A192F] col-span-2 lg:col-span-1">
+          <div class="text-2xl sm:text-3xl lg:text-4xl font-bold font-display text-blue-300 mb-1">
+            100%
+          </div>
+          <div class="text-xs font-semibold text-white mb-0.5">Foco B2B & Negócios</div>
+          <div class="text-[11px] text-slate-300">Sem rodeios, direto ao ponto</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SEÇÃO 2: MURAL DE EMPRESAS DOS CONVIDADOS (SOCIAL PROOF WALL)             -->
+  <!-- ========================================================================= -->
+  <section id="convidados" class="py-14 bg-white border-b border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-2 font-mono-geist text-[11px] text-blue-600 uppercase font-semibold">
+            <span>★ PROPOSTA 02: PROVA SOCIAL DE ALTO NÍVEL</span>
+            <span class="text-slate-300">•</span>
+            <span class="text-slate-400">Referência: Acquired & 20VC</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-display text-[#0A192F]">
+            Lideranças que constroem o mercado já sentaram nesta bancada.
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+          Executivos, diretores jurídicos e fundadores das principais empresas de tecnologia, fintechs e fundos de venture capital do Brasil.
+        </p>
+      </div>
+
+      <!-- Grid de Empresas de Destaque -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col items-center justify-center text-center group cursor-pointer">
+          <span class="text-lg font-bold font-display text-[#0A192F] group-hover:text-blue-600">Celcoin</span>
+          <span class="font-mono-geist text-[10px] text-slate-400 mt-1">Bárbara Possignolo • Legal</span>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col items-center justify-center text-center group cursor-pointer">
+          <span class="text-lg font-bold font-display text-[#0A192F] group-hover:text-blue-600">Loja Integrada</span>
+          <span class="font-mono-geist text-[10px] text-slate-400 mt-1">Matheus Fleischmann</span>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col items-center justify-center text-center group cursor-pointer">
+          <span class="text-lg font-bold font-display text-[#0A192F] group-hover:text-blue-600">Conta Simples</span>
+          <span class="font-mono-geist text-[10px] text-slate-400 mt-1">Fintech & Meios de Pagamento</span>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col items-center justify-center text-center group cursor-pointer">
+          <span class="text-lg font-bold font-display text-[#0A192F] group-hover:text-blue-600">Tasklaw</span>
+          <span class="font-mono-geist text-[10px] text-slate-400 mt-1">Legal Operations & IA</span>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col items-center justify-center text-center group cursor-pointer">
+          <span class="text-lg font-bold font-display text-[#0A192F] group-hover:text-blue-600">Silva Lopes</span>
+          <span class="font-mono-geist text-[10px] text-slate-400 mt-1">Startups & Venture Capital</span>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col items-center justify-center text-center group cursor-pointer">
+          <span class="text-lg font-bold font-display text-[#0A192F] group-hover:text-blue-600">Darwin Startups</span>
+          <span class="font-mono-geist text-[10px] text-slate-400 mt-1">Aceleração & Investimento</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SEÇÃO 3: TRILHAS TEMÁTICAS CURADAS ("POR ONDE COMEÇAR")                   -->
+  <!-- ========================================================================= -->
+  <section id="trilhas" class="py-16 bg-[#F8FAFC] border-b border-slate-200/80">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      
+      <div class="max-w-3xl mb-10">
+        <div class="flex items-center gap-2 mb-2 font-mono-geist text-[11px] text-blue-600 uppercase font-semibold">
+          <span>★ PROPOSTA 03: PLAYLISTS TEMÁTICAS / POR ONDE COMEÇAR</span>
+          <span class="text-slate-300">•</span>
+          <span class="text-slate-400">Referência: Lenny's Podcast & Acquired</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold font-display text-[#0A192F] mb-3">
+          Escolha a sua trilha de conteúdo.
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Para quem está empreendendo, captando investimento ou estruturando o departamento jurídico, separamos os episódios fundamentais em jornadas organizadas por tema:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Trilha 1 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/90 hover:border-[#0A192F] transition-all flex flex-col justify-between group cursor-pointer shadow-2xs">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-5 font-display font-bold">
+              🚀
+            </div>
+            <div class="font-mono-geist text-xs text-blue-600 uppercase font-semibold mb-1">TRILHA 01</div>
+            <h3 class="text-lg font-bold font-display text-[#0A192F] mb-2 group-hover:text-blue-600 transition-colors">
+              Captação & Venture Capital
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              Como fundadores negociam Term Sheets, calculam valuation, definem vesting de sócios e conduzem rodadas Seed a Series B.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between font-mono-geist text-xs">
+            <span class="text-slate-400">12 Episódios Selecionados</span>
+            <span class="text-[#0A192F] font-semibold group-hover:translate-x-1 transition-transform">Ver trilha →</span>
+          </div>
+        </div>
+
+        <!-- Trilha 2 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/90 hover:border-[#0A192F] transition-all flex flex-col justify-between group cursor-pointer shadow-2xs">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-[#0A192F] flex items-center justify-center text-xl mb-5 font-display font-bold">
+              ⚖️
+            </div>
+            <div class="font-mono-geist text-xs text-slate-500 uppercase font-semibold mb-1">TRILHA 02 (VERSÃO FINAL)</div>
+            <h3 class="text-lg font-bold font-display text-[#0A192F] mb-2 group-hover:text-blue-600 transition-colors">
+              Gestão Jurídica & Legal Ops
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              Conversas com General Counsels e líderes de Legal Ops sobre automação, IA regulatória e gestão moderna de riscos corporativos.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between font-mono-geist text-xs">
+            <span class="text-slate-400">8 Episódios Selecionados</span>
+            <span class="text-[#0A192F] font-semibold group-hover:translate-x-1 transition-transform">Ver trilha →</span>
+          </div>
+        </div>
+
+        <!-- Trilha 3 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/90 hover:border-[#0A192F] transition-all flex flex-col justify-between group cursor-pointer shadow-2xs">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-5 font-display font-bold">
+              💳
+            </div>
+            <div class="font-mono-geist text-xs text-emerald-700 uppercase font-semibold mb-1">TRILHA 03 (FINTECH LIFE)</div>
+            <h3 class="text-lg font-bold font-display text-[#0A192F] mb-2 group-hover:text-blue-600 transition-colors">
+              Fintechs & Regulação
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              O ecossistema financeiro desmistificado: Banking as a Service (BaaS), Pix, Open Finance, regras do Banco Central e CVM.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between font-mono-geist text-xs">
+            <span class="text-slate-400">10 Episódios Selecionados</span>
+            <span class="text-[#0A192F] font-semibold group-hover:translate-x-1 transition-transform">Ver trilha →</span>
+          </div>
+        </div>
+
+        <!-- Trilha 4 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/90 hover:border-[#0A192F] transition-all flex flex-col justify-between group cursor-pointer shadow-2xs">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl mb-5 font-display font-bold">
+              🤝
+            </div>
+            <div class="font-mono-geist text-xs text-amber-700 uppercase font-semibold mb-1">TRILHA 04</div>
+            <h3 class="text-lg font-bold font-display text-[#0A192F] mb-2 group-hover:text-blue-600 transition-colors">
+              M&A e Flips Cayman
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              Os bastidores das grandes operações societárias: como vender uma startup, internacionalizar a holding e proteger os fundadores.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between font-mono-geist text-xs">
+            <span class="text-slate-400">6 Episódios Selecionados</span>
+            <span class="text-[#0A192F] font-semibold group-hover:translate-x-1 transition-transform">Ver trilha →</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SEÇÃO 4: CORTES RÁPIDOS EM VÍDEO & REELS DO INSTAGRAM                     -->
+  <!-- ========================================================================= -->
+  <section id="cortes" class="py-16 bg-white border-b border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      
+      <!-- Cabeçalho da Seção -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 mb-2 font-mono-geist text-[11px] text-blue-600 uppercase font-semibold">
+            <span>★ PROPOSTA 04: CORTES EM VÍDEO & REELS (FEED DO INSTAGRAM)</span>
+            <span class="text-slate-300">•</span>
+            <span class="text-slate-500">Formato Vertical 9:16</span>
+            <span class="text-slate-300">•</span>
+            <span class="text-pink-600 font-bold">@startuplife_podcast</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold font-display text-[#0A192F] mb-2">
+            Cortes rápidos e Reels direto do Instagram.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Pílulas de 60 a 90 segundos com os melhores insights jurídicos, negociações e bastidores do ecossistema de inovação, sincronizados com nosso feed oficial.
+          </p>
+        </div>
+
+        <!-- Botão oficial Instagram -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://www.instagram.com/startuplife_podcast/" target="_blank" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all">
+            <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Seguir @startuplife_podcast</span>
+            <span class="text-xs opacity-80">↗</span>
+          </a>
+          <a href="https://www.youtube.com/@startup-life-podcast" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+            <svg class="w-4 h-4 text-[#FF0000]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>Ver Shorts no YouTube</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Caixa Explicativa Técnica: 3 Maneiras de Conectar o Instagram -->
+      <div class="mb-10 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-50 via-white to-pink-50/40 border border-slate-200/80">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#fd1d1d] to-[#833ab4] text-white flex items-center justify-center shrink-0 shadow-sm text-lg">
+            ⚡
+          </div>
+          <div class="space-y-3 w-full">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold font-display text-[#0A192F]">
+                Como funciona a conexão com o feed do Instagram?
+              </h3>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-100 text-pink-700 font-mono-geist text-[10px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-pink-600 animate-pulse"></span>
+                Opção 1 Ativa Abaixo (Recomendada)
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Existem 3 formas de conectar os cortes ao Instagram. Para este projeto, recomendamos a <strong>Opção 1</strong> (carrossel nativo ultrarrápido) ou a <strong>Opção 3</strong> (sincronização automática via API):
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-white border border-pink-200/80 shadow-2xs">
+                <div class="font-mono-geist text-[10px] font-bold text-pink-600 uppercase mb-1">Opção 1 • Nativa (Abaixo)</div>
+                <div class="text-xs font-bold text-[#0A192F] mb-1">Carrossel 9:16 + Modal Lightbox</div>
+                <p class="text-[11px] text-slate-500 leading-normal">
+                  Carrega instantaneamente (0.1s), sem travar o site com scripts pesados. Ao clicar, abre o player direto na tela ou leva ao Reel oficial.
+                </p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                <div class="font-mono-geist text-[10px] font-bold text-blue-600 uppercase mb-1">Opção 2 • Embed Oficial</div>
+                <div class="text-xs font-bold text-[#0A192F] mb-1">Player Oficial do Meta Embed</div>
+                <p class="text-[11px] text-slate-500 leading-normal">
+                  Insere o widget oficial do Instagram com botão de curtir e comentar. Requer carregar sob demanda (lazy-load) para não penalizar o SEO.
+                </p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                <div class="font-mono-geist text-[10px] font-bold text-emerald-600 uppercase mb-1">Opção 3 • Automática</div>
+                <div class="text-xs font-bold text-[#0A192F] mb-1">Instagram Graph API Sync</div>
+                <p class="text-[11px] text-slate-500 leading-normal">
+                  Conexão direta com a API do Meta. Sempre que a equipe do podcast posta um novo Reel no Instagram, ele surge no site automaticamente sem alterar código.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros Rápidos por Tema -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar text-xs font-medium">
+        <button class="px-4 py-2 rounded-full bg-[#0A192F] text-white whitespace-nowrap shadow-xs">Todos os Cortes</button>
+        <button class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition-colors">Venture Capital & Captação</button>
+        <button class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition-colors">Legal Ops & Jurídico</button>
+        <button class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition-colors">Contratos de M&A</button>
+        <button class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition-colors">Inovação & IA</button>
+      </div>
+
+      <!-- Grade de Cortes no Formato Vertical 9:16 (Instagram Reels) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+        
+        <!-- Reel 1: Layon Lopes -->
+        <div class="group relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 hover:border-pink-500 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between aspect-[9/16] cursor-pointer" onclick="openReelModal('layon')">
+          <!-- Background Cover com Zoom Hover -->
+          <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="/assets/layon.jpg" alt="Layon Lopes no Startup Life" class="w-full h-full object-cover object-top opacity-70 group-hover:scale-105 group-hover:opacity-85 transition-all duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30"></div>
+          </div>
+
+          <!-- Topo do Card (Badge Instagram & Views) -->
+          <div class="relative z-10 p-4 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white font-mono-geist text-[10px]">
+              <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-[#fd1d1d] to-[#833ab4]"></span>
+              <span>REEL • 01:18</span>
+            </div>
+            <div class="px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md text-white/80 font-mono-geist text-[10px] flex items-center gap-1">
+              <span>👁 48.2k</span>
+            </div>
+          </div>
+
+          <!-- Centro do Card (Botão Play com Pulso no Hover) -->
+          <div class="relative z-10 flex items-center justify-center my-auto">
+            <div class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center text-lg shadow-2xl group-hover:bg-gradient-to-tr group-hover:from-[#fd1d1d] group-hover:to-[#833ab4] group-hover:scale-110 group-hover:border-transparent transition-all duration-300">
+              <span class="ml-0.5">▶</span>
+            </div>
+          </div>
+
+          <!-- Rodapé do Card (Título & Perfil) -->
+          <div class="relative z-10 p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-pink-600/30 border border-pink-400 flex items-center justify-center text-[10px] text-white font-bold">
+                LL
+              </div>
+              <span class="font-mono-geist text-[11px] text-pink-300 font-medium">@startuplife_podcast</span>
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-3 group-hover:text-pink-200 transition-colors">
+              "O maior erro de fundadores ao assinar a primeira cláusula de Liquidation Preference."
+            </h4>
+            <div class="pt-2 border-t border-white/15 flex items-center justify-between text-[11px] text-white/70 font-mono-geist">
+              <span>Layon Lopes</span>
+              <span class="text-pink-400 font-semibold group-hover:translate-x-0.5 transition-transform">Assistir ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 2: Matheus Frozzi -->
+        <div class="group relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 hover:border-pink-500 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between aspect-[9/16] cursor-pointer" onclick="openReelModal('frozzi')">
+          <!-- Background Cover -->
+          <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="/assets/cover-versaofinal.jpg" alt="Versão Final Matheus Frozzi" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-85 transition-all duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30"></div>
+          </div>
+
+          <!-- Topo do Card -->
+          <div class="relative z-10 p-4 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white font-mono-geist text-[10px]">
+              <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-[#fd1d1d] to-[#833ab4]"></span>
+              <span>REEL • 00:54</span>
+            </div>
+            <div class="px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md text-white/80 font-mono-geist text-[10px] flex items-center gap-1">
+              <span>👁 34.6k</span>
+            </div>
+          </div>
+
+          <!-- Centro do Card -->
+          <div class="relative z-10 flex items-center justify-center my-auto">
+            <div class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center text-lg shadow-2xl group-hover:bg-gradient-to-tr group-hover:from-[#fd1d1d] group-hover:to-[#833ab4] group-hover:scale-110 group-hover:border-transparent transition-all duration-300">
+              <span class="ml-0.5">▶</span>
+            </div>
+          </div>
+
+          <!-- Rodapé do Card -->
+          <div class="relative z-10 p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-blue-600/30 border border-blue-400 flex items-center justify-center text-[10px] text-white font-bold">
+                MF
+              </div>
+              <span class="font-mono-geist text-[11px] text-pink-300 font-medium">@startuplife_podcast</span>
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-3 group-hover:text-pink-200 transition-colors">
+              "Como um departamento jurídico enxuto atende uma fintech que dobra de tamanho todo ano."
+            </h4>
+            <div class="pt-2 border-t border-white/15 flex items-center justify-between text-[11px] text-white/70 font-mono-geist">
+              <span>Matheus Frozzi</span>
+              <span class="text-pink-400 font-semibold group-hover:translate-x-0.5 transition-transform">Assistir ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 3: Lucas Euzébio -->
+        <div class="group relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 hover:border-pink-500 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between aspect-[9/16] cursor-pointer" onclick="openReelModal('lucas')">
+          <!-- Background Cover -->
+          <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="/assets/lucas.jpg" alt="Lucas Euzébio no Startup Life" class="w-full h-full object-cover object-top opacity-70 group-hover:scale-105 group-hover:opacity-85 transition-all duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30"></div>
+          </div>
+
+          <!-- Topo do Card -->
+          <div class="relative z-10 p-4 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white font-mono-geist text-[10px]">
+              <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-[#fd1d1d] to-[#833ab4]"></span>
+              <span>REEL • 01:24</span>
+            </div>
+            <div class="px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md text-white/80 font-mono-geist text-[10px] flex items-center gap-1">
+              <span>👁 56.1k</span>
+            </div>
+          </div>
+
+          <!-- Centro do Card -->
+          <div class="relative z-10 flex items-center justify-center my-auto">
+            <div class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center text-lg shadow-2xl group-hover:bg-gradient-to-tr group-hover:from-[#fd1d1d] group-hover:to-[#833ab4] group-hover:scale-110 group-hover:border-transparent transition-all duration-300">
+              <span class="ml-0.5">▶</span>
+            </div>
+          </div>
+
+          <!-- Rodapé do Card -->
+          <div class="relative z-10 p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-amber-600/30 border border-amber-400 flex items-center justify-center text-[10px] text-white font-bold">
+                LE
+              </div>
+              <span class="font-mono-geist text-[11px] text-pink-300 font-medium">@startuplife_podcast</span>
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-3 group-hover:text-pink-200 transition-colors">
+              "O detalhe de propriedade intelectual no contrato de devs PJ que derruba a venda da sua startup."
+            </h4>
+            <div class="pt-2 border-t border-white/15 flex items-center justify-between text-[11px] text-white/70 font-mono-geist">
+              <span>Lucas Euzébio</span>
+              <span class="text-pink-400 font-semibold group-hover:translate-x-0.5 transition-transform">Assistir ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 4: Capa Geral Startup Life -->
+        <div class="group relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 hover:border-pink-500 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between aspect-[9/16] cursor-pointer" onclick="openReelModal('geral')">
+          <!-- Background Cover -->
+          <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="/assets/cover-startuplife.jpg" alt="Startup Life Podcast" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-85 transition-all duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30"></div>
+          </div>
+
+          <!-- Topo do Card -->
+          <div class="relative z-10 p-4 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white font-mono-geist text-[10px]">
+              <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-[#fd1d1d] to-[#833ab4]"></span>
+              <span>REEL • 01:05</span>
+            </div>
+            <div class="px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md text-white/80 font-mono-geist text-[10px] flex items-center gap-1">
+              <span>👁 39.7k</span>
+            </div>
+          </div>
+
+          <!-- Centro do Card -->
+          <div class="relative z-10 flex items-center justify-center my-auto">
+            <div class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center text-lg shadow-2xl group-hover:bg-gradient-to-tr group-hover:from-[#fd1d1d] group-hover:to-[#833ab4] group-hover:scale-110 group-hover:border-transparent transition-all duration-300">
+              <span class="ml-0.5">▶</span>
+            </div>
+          </div>
+
+          <!-- Rodapé do Card -->
+          <div class="relative z-10 p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-emerald-600/30 border border-emerald-400 flex items-center justify-center text-[10px] text-white font-bold">
+                SL
+              </div>
+              <span class="font-mono-geist text-[11px] text-pink-300 font-medium">@startuplife_podcast</span>
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-3 group-hover:text-pink-200 transition-colors">
+              "SAFE vs Mútuo Conversível: qual instrumento escolher para a rodada Seed no Brasil?"
+            </h4>
+            <div class="pt-2 border-t border-white/15 flex items-center justify-between text-[11px] text-white/70 font-mono-geist">
+              <span>Bancada SL</span>
+              <span class="text-pink-400 font-semibold group-hover:translate-x-0.5 transition-transform">Assistir ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 5: Trends SL -->
+        <div class="group relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 hover:border-pink-500 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between aspect-[9/16] cursor-pointer" onclick="openReelModal('trends')">
+          <!-- Background Cover -->
+          <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="/assets/cover-trendssl.png" alt="Trends SL Tasklaw" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-85 transition-all duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30"></div>
+          </div>
+
+          <!-- Topo do Card -->
+          <div class="relative z-10 p-4 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white font-mono-geist text-[10px]">
+              <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-[#fd1d1d] to-[#833ab4]"></span>
+              <span>REEL • 01:32</span>
+            </div>
+            <div class="px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md text-white/80 font-mono-geist text-[10px] flex items-center gap-1">
+              <span>👁 29.3k</span>
+            </div>
+          </div>
+
+          <!-- Centro do Card -->
+          <div class="relative z-10 flex items-center justify-center my-auto">
+            <div class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center text-lg shadow-2xl group-hover:bg-gradient-to-tr group-hover:from-[#fd1d1d] group-hover:to-[#833ab4] group-hover:scale-110 group-hover:border-transparent transition-all duration-300">
+              <span class="ml-0.5">▶</span>
+            </div>
+          </div>
+
+          <!-- Rodapé do Card -->
+          <div class="relative z-10 p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-purple-600/30 border border-purple-400 flex items-center justify-center text-[10px] text-white font-bold">
+                TS
+              </div>
+              <span class="font-mono-geist text-[11px] text-pink-300 font-medium">@startuplife_podcast</span>
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-3 group-hover:text-pink-200 transition-colors">
+              "DREX, IA e Automação: o que a nova regulação do Banco Central exige a partir de 2026."
+            </h4>
+            <div class="pt-2 border-t border-white/15 flex items-center justify-between text-[11px] text-white/70 font-mono-geist">
+              <span>Trends SL</span>
+              <span class="text-pink-400 font-semibold group-hover:translate-x-0.5 transition-transform">Assistir ↗</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Banner de Fechamento da Seção de Cortes -->
+      <div class="mt-10 p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-xl shrink-0">
+            🎬
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-bold font-display">Mais de 400 episódios transformados em pílulas diárias</div>
+            <div class="text-slate-400 text-xs font-mono-geist">Acompanhe novos insights todos os dias no @startuplife_podcast e no canal de cortes do YouTube.</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="https://www.instagram.com/startuplife_podcast/" target="_blank" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-xs font-bold hover:opacity-90 transition-opacity">
+            Instagram Oficial ↗
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL LIGHTBOX INTERATIVO DE REEL / VÍDEO DO INSTAGRAM                     -->
+  <!-- ========================================================================= -->
+  <div id="reel-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="relative w-full max-w-md bg-[#0A192F] text-white rounded-3xl overflow-hidden shadow-2xl border border-white/10 animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Cabeçalho do Modal -->
+      <div class="p-4 border-b border-white/10 flex items-center justify-between bg-black/20">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#fd1d1d] to-[#833ab4] p-0.5 flex items-center justify-center">
+            <div class="w-full h-full bg-[#0A192F] rounded-full flex items-center justify-center text-[10px] font-bold text-white">
+              SL
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-bold leading-tight flex items-center gap-1">
+              <span>startuplife_podcast</span>
+              <span class="text-blue-400 text-[11px]">✓</span>
+            </div>
+            <div class="text-[10px] text-slate-400 font-mono-geist">Startup Life Podcast • Reel</div>
+          </div>
+        </div>
+        <button onclick="closeReelModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Área de Reprodução 9:16 Simulada -->
+      <div class="relative aspect-[9/14] bg-black overflow-hidden flex flex-col justify-between p-5">
+        <img id="modal-reel-img" src="/assets/layon.jpg" alt="Reel preview" class="absolute inset-0 w-full h-full object-cover object-top opacity-70" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/40"></div>
+
+        <!-- Indicador de reprodução -->
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-full bg-black/60 text-pink-300 font-mono-geist text-[10px] flex items-center gap-1.5 border border-white/10">
+            <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+            Prévia do Corte em Vídeo
+          </span>
+          <span id="modal-reel-duration" class="font-mono-geist text-[11px] text-white/80 bg-black/50 px-2 py-0.5 rounded">
+            01:18
+          </span>
+        </div>
+
+        <!-- Botão Play Central com efeito sonoro simulado -->
+        <div class="relative z-10 flex flex-col items-center justify-center my-auto">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-[#fd1d1d] to-[#833ab4] text-white flex items-center justify-center text-2xl shadow-2xl cursor-pointer hover:scale-105 transition-transform">
+            ▶
+          </div>
+          <span class="font-mono-geist text-[11px] text-white/80 mt-3 bg-black/50 px-3 py-1 rounded-full">
+            Toque para ouvir o corte completo
+          </span>
+        </div>
+
+        <!-- Legenda e Detalhes do Corte -->
+        <div class="relative z-10 space-y-2 bg-black/60 p-3.5 rounded-2xl backdrop-blur-md border border-white/10">
+          <div class="font-mono-geist text-[10px] text-pink-400 uppercase font-semibold" id="modal-reel-tag">
+            VENTURE CAPITAL • EP #342
+          </div>
+          <p id="modal-reel-title" class="text-xs sm:text-sm font-semibold text-white leading-snug">
+            "O maior erro de fundadores ao assinar a primeira cláusula de Liquidation Preference."
+          </p>
+          <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] text-slate-300">
+            <span id="modal-reel-speaker">Host: Layon Lopes</span>
+            <span class="text-slate-400 font-mono-geist">❤ 1.8k • 💬 84</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ações do Modal -->
+      <div class="p-4 bg-slate-900 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
+        <a id="modal-reel-link" href="https://www.instagram.com/startuplife_podcast/" target="_blank" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-xs font-bold text-center flex items-center justify-center gap-2 hover:opacity-95 transition-opacity">
+          <span>Abrir no Instagram Oficial</span>
+          <span>↗</span>
+        </a>
+        <a href="/" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold text-center transition-colors">
+          Ouvir Ep. Completo
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- SEÇÃO 5: RESUMO EXECUTIVO & SHOW NOTES EXPANSÍVEL (MASTERCLASS FEEL)       -->
+  <!-- ========================================================================= -->
+  <section id="shownotes" class="py-16 bg-[#F8FAFC] border-b border-slate-200/80">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      
+      <div class="max-w-3xl mb-10">
+        <div class="flex items-center gap-2 mb-2 font-mono-geist text-[11px] text-blue-600 uppercase font-semibold">
+          <span>★ PROPOSTA 05: SHOW NOTES RICAS & RESUMO EXECUTIVO</span>
+          <span class="text-slate-300">•</span>
+          <span class="text-slate-400">Referência: Lenny's Podcast & Acquired</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold font-display text-[#0A192F] mb-3">
+          Cada episódio acompanhado de uma síntese prática para consulta.
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Para quem quer absorver os conceitos rapidamente ou consultar as leis e ferramentas citadas:
+        </p>
+      </div>
+
+      <!-- Exemplo de Show Notes Card -->
+      <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-xs max-w-4xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="font-mono-geist text-xs text-blue-600 uppercase font-semibold">EXEMPLO NO EPISÓDIO #428 • VERSÃO FINAL (2)</span>
+            <h3 class="text-xl sm:text-2xl font-bold font-display text-[#0A192F] mt-1">
+              Bárbara Possignolo | Celcoin: Como estruturar Legal Ops para alta escala
+            </h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-xs font-mono-geist text-slate-600 shrink-0">
+            Duração: 46:36
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
+          
+          <!-- Key Takeaways -->
+          <div class="md:col-span-2 space-y-4">
+            <h4 class="text-sm font-bold font-display text-[#0A192F] flex items-center gap-2">
+              <span>💡</span>
+              <span>Principais Aprendizados do Episódio:</span>
+            </h4>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold">•</span>
+                <span><strong>Centralização de Demandas:</strong> O departamento jurídico não deve aceitar pedidos soltos por e-mail ou WhatsApp; a esteira precisa ser padronizada via software de gestão.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold">•</span>
+                <span><strong>Contratos Automatizados:</strong> Acordos de confidencialidade (NDAs) e contratos padrão de fornecedores devem rodar com automação de ponta a ponta sem intervenção humana constante.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold">•</span>
+                <span><strong>Métricas que a Diretoria quer ver:</strong> Não apresente número de processos abertos; apresente tempo de resposta contratual (SLA) e impacto financeiro mitigado.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Documentos e Minutagem -->
+          <div class="space-y-4 md:border-l md:border-slate-100 md:pl-6">
+            <div>
+              <h4 class="text-xs font-bold font-display text-[#0A192F] uppercase mb-2">
+                📚 Citados no Papo:
+              </h4>
+              <div class="space-y-1.5 text-xs text-slate-500 font-mono-geist">
+                <div>• Resolução BACEN nº 96/2021</div>
+                <div>• Metodologia OKR aplicada a Legal</div>
+                <div>• Plataforma Tasklaw para fluxos</div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+              <h4 class="text-xs font-bold font-display text-[#0A192F] uppercase mb-2">
+                ⏱️ Capítulos Rápidos:
+              </h4>
+              <div class="space-y-1 text-xs text-blue-600 font-mono-geist">
+                <div class="hover:underline cursor-pointer">04:12 — A virada de chave da Celcoin</div>
+                <div class="hover:underline cursor-pointer">18:40 — Estruturação de Legal Ops</div>
+                <div class="hover:underline cursor-pointer">35:20 — Relação com investidores</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SEÇÃO 6: CAPTURA DE NEWSLETTER EXECUTIVA (OWNED AUDIENCE)                 -->
+  <!-- ========================================================================= -->
+  <section id="newsletter" class="py-16 bg-white border-b border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      
+      <div class="bg-[#0A192F] text-white rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-20 -top-20 w-80 h-80 rounded-full bg-blue-600/20 blur-3xl"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+          
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center gap-2 font-mono-geist text-[11px] text-blue-300 uppercase font-semibold">
+              <span>★ PROPOSTA 06: AUDIÊNCIA PRÓPRIA (NEWSLETTER)</span>
+              <span>•</span>
+              <span>Referência: Acquired ACQ2</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-display leading-[1.08]">
+              A Carta Semanal do Startup Life.
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+              Toda terça-feira pela manhã, receba em seu e-mail o resumo executivo dos novos episódios, alertas regulatórios exclusivos do Silva Lopes Advogados e análises de bastidores sobre venture capital e M&A.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm">
+            <form onsubmit="event.preventDefault(); alert('Inscrição confirmada na newsletter do Startup Life!');" class="space-y-3">
+              <div>
+                <label class="block font-mono-geist text-[11px] text-slate-300 uppercase mb-1">Seu melhor e-mail corporativo:</label>
+                <input 
+                  type="email" 
+                  required 
+                  placeholder="exemplo@suaempresa.com.br"
+                  class="w-full px-4 py-3 rounded-xl bg-white text-[#0A192F] text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-md">
+                Receber a Carta Semanal Gratuitamente →
+              </button>
+              <div class="text-[11px] text-slate-400 font-mono-geist text-center">
+                Sem spam. Cancele sua inscrição quando quiser em 1 clique.
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SEÇÃO 7: MÍDIA KIT & INDICAÇÃO DE PAUTAS (DUAL B2B CTA)                   -->
+  <!-- ========================================================================= -->
+  <section class="py-16 bg-[#F8FAFC]">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      
+      <div class="flex items-center gap-2 mb-6 font-mono-geist text-[11px] text-blue-600 uppercase font-semibold">
+        <span>★ PROPOSTA 07: CANAIS DE ENTRADA INSTITUCIONAIS</span>
+        <span class="text-slate-300">•</span>
+        <span class="text-slate-400">Referência: Kritikê & Like a Boss</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        
+        <!-- Bloco 1: Marcas -->
+        <div class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-mono-geist text-xs font-semibold uppercase mb-4 inline-block">
+              Para Marcas & Parceiros
+            </span>
+            <h3 class="text-2xl font-bold font-display text-[#0A192F] mb-3">
+              Conecte sua solução a quem decide o futuro tech no Brasil.
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+              Nosso público é composto majoritariamente por fundadores de startups, scale-ups, fintechs, investidores e diretores jurídicos. Solicite o Mídia Kit oficial com métricas de alcance e formatos de cotas.
+            </p>
+          </div>
+          <a href="mailto:contato@silvalopes.adv.br?subject=Solicitacao%20de%20Midia%20Kit%20Startup%20Life" class="w-full py-3 text-center rounded-xl bg-[#0A192F] text-white text-xs sm:text-sm font-semibold hover:bg-[#173A5E] transition-colors">
+            Solicitar Mídia Kit B2B →
+          </a>
+        </div>
+
+        <!-- Bloco 2: Convidados & Pautas -->
+        <div class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-[#0A192F] font-mono-geist text-xs font-semibold uppercase mb-4 inline-block">
+              Para Fundadores & Líderes
+            </span>
+            <h3 class="text-2xl font-bold font-display text-[#0A192F] mb-3">
+              Indique uma pauta ou submeta uma história relevante.
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+              Sua empresa superou um marco histórico, fechou uma rodada de capital relevante ou estruturou uma operação inédita no país? Nossa produção analisa pautas semanalmente.
+            </p>
+          </div>
+          <a href="mailto:contato@silvalopes.adv.br?subject=Sugestao%20de%20Pauta%20Startup%20Life" class="w-full py-3 text-center rounded-xl bg-white border border-slate-200 text-[#0A192F] text-xs sm:text-sm font-semibold hover:border-[#0A192F] transition-colors">
+            Sugerir História para a Bancada →
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pt-16 pb-12 bg-white text-slate-500 text-xs border-t border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12 border-b border-slate-100">
+        <div class="space-y-3">
+          <img src="/assets/logo-dark.png" alt="Startup Life" class="h-7 w-auto object-contain" />
+          <p class="text-slate-400 max-w-md text-xs sm:text-sm">
+            O seu podcast sobre negócios, tecnologia e inovação. Uma iniciativa Silva Lopes Advogados.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 font-medium text-slate-600">
+          <a href="/" class="hover:text-[#0A192F] transition-colors">Home Atual</a>
+          <a href="/hosts" class="hover:text-[#0A192F] transition-colors">Página de Hosts</a>
+          <a href="/font-lab" class="hover:text-[#0A192F] transition-colors">Lab Tipográfico</a>
+          <a href="https://silvalopes.adv.br" target="_blank" class="hover:text-[#0A192F] transition-colors">Silva Lopes Advogados ↗</a>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-geist text-[11px] text-slate-400">
+        <div>© 2026 STARTUP LIFE • SILVA LOPES ADVOGADOS. TODOS OS DIREITOS RESERVADOS.</div>
+        <div>PORTO ALEGRE / SÃO PAULO · BRASIL</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script para Interatividade do Modal de Reels -->
+  <script>
+    const reelsData = {
+      'layon': {
+        img: '/assets/layon.jpg',
+        title: '"O maior erro de fundadores ao assinar a primeira cláusula de Liquidation Preference."',
+        tag: 'VENTURE CAPITAL • EP #342',
+        speaker: 'Host: Layon Lopes',
+        duration: '01:18',
+        url: 'https://www.instagram.com/startuplife_podcast/'
+      },
+      'frozzi': {
+        img: '/assets/cover-versaofinal.jpg',
+        title: '"Como um departamento jurídico enxuto atende uma fintech que dobra de tamanho todo ano."',
+        tag: 'LEGAL OPS • VERSÃO FINAL',
+        speaker: 'Host: Matheus Frozzi',
+        duration: '00:54',
+        url: 'https://www.instagram.com/startuplife_podcast/'
+      },
+      'lucas': {
+        img: '/assets/lucas.jpg',
+        title: '"O detalhe de propriedade intelectual no contrato de devs PJ que derruba a venda da sua startup."',
+        tag: 'CONTRATOS TECH • EP #298',
+        speaker: 'Host: Lucas Euzébio',
+        duration: '01:24',
+        url: 'https://www.instagram.com/startuplife_podcast/'
+      },
+      'geral': {
+        img: '/assets/cover-startuplife.jpg',
+        title: '"SAFE vs Mútuo Conversível: qual instrumento escolher para a rodada Seed no Brasil?"',
+        tag: 'CAPTAÇÃO • STARTUP LIFE',
+        speaker: 'Bancada Startup Life',
+        duration: '01:05',
+        url: 'https://www.instagram.com/startuplife_podcast/'
+      },
+      'trends': {
+        img: '/assets/cover-trendssl.png',
+        title: '"DREX, IA e Automação: o que a nova regulação do Banco Central exige a partir de 2026."',
+        tag: 'INOVAÇÃO • TRENDS SL',
+        speaker: 'Trends SL Tasklaw',
+        duration: '01:32',
+        url: 'https://www.instagram.com/startuplife_podcast/'
+      }
+    };
+
+    function openReelModal(key) {
+      const data = reelsData[key] || reelsData['layon'];
+      document.getElementById('modal-reel-img').src = data.img;
+      document.getElementById('modal-reel-title').textContent = data.title;
+      document.getElementById('modal-reel-tag').textContent = data.tag;
+      document.getElementById('modal-reel-speaker').textContent = data.speaker;
+      document.getElementById('modal-reel-duration').textContent = data.duration;
+      document.getElementById('modal-reel-link').href = data.url;
+
+      const modal = document.getElementById('reel-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReelModal() {
+      const modal = document.getElementById('reel-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Fechar ao clicar no backdrop ou pressionar ESC
+    document.getElementById('reel-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeReelModal();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeReelModal();
+      }
+    });
+  </script>
+
+</body>
+</html>

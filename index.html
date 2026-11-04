@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startup Life — O seu podcast sobre negócios, tecnologia e inovação</title>
+  <!-- Local Fonts Loaded Directly from User Files (Geist, Google Sans, Plus Jakarta Sans, Rubik) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @font-face {
+      font-family: 'Geist Local';
+      src: url('assets/fonts/Geist-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Google Sans Local';
+      src: url('assets/fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans Local';
+      src: url('assets/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Rubik Local';
+      src: url('assets/fonts/Rubik-VariableFont_wght.ttf') format('truetype');
+      font-weight: 300 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-googlesans: 'Google Sans Local', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-jakartasans: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-rubik: 'Rubik Local', 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Blend Oficial: Títulos em Plus Jakarta Sans, Textos em Google Sans */
+      --font-display: var(--font-jakartasans);
+      --font-body: var(--font-googlesans);
+      --font-sans: var(--font-body);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #FFFFFF;
+      color: #0A192F;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Títulos principais usam a fonte de display do Blend (Plus Jakarta Sans) */
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-mono-geist {
+      font-family: var(--font-mono);
+    }
+
+    .tracking-tight-geist {
+      letter-spacing: -0.025em;
+    }
+
+    .ratio-square {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+    }
+
+    .ratio-youtube {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+  </style>
+  <script src="assets/feed-data.js"></script>
+</head>
+<body class="bg-white text-[#0A192F] selection:bg-[#0A192F] selection:text-white">
+
+  <audio id="real-podcast-audio" preload="none"></audio>
+  <div class="fixed -left-[9999px] -top-[9999px] w-px h-px overflow-hidden pointer-events-none opacity-0" aria-hidden="true">
+    <div id="bg-yt-audio-player"></div>
+  </div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <!-- Minimal Header (Scales up to 1920x1080+) -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-10 lg:gap-12">
+        <a href="#" class="flex items-center">
+          <img 
+            src="assets/logo-dark.png" 
+            alt="Startup Life" 
+            class="h-8 sm:h-9 lg:h-10 w-auto object-contain"
+          />
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-xs lg:text-sm font-medium text-slate-500">
+          <a href="#feed-section" class="hover:text-[#0A192F] transition-colors">Episódios</a>
+          <a href="#sobre" class="hover:text-[#0A192F] transition-colors">Sobre</a>
+          <a href="#formatos" class="hover:text-[#0A192F] transition-colors">Programas</a>
+          <a href="hosts.html" class="hover:text-[#0A192F] transition-colors">Hosts</a>
+          <a href="#parcerias" class="hover:text-[#0A192F] transition-colors">Parcerias</a>
+        </nav>
+      </div>
+
+      <!-- Clean Right Actions: Instagram Link + Feed Source Switcher -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        
+        <!-- Instagram Link (Apenas Logo Oficial) -->
+        <a 
+          href="https://www.instagram.com/startuplife_podcast/" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          title="Instagram @startuplife_podcast"
+          aria-label="Instagram Oficial"
+          class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 hover:text-[#E4405F] flex items-center justify-center transition-all cursor-pointer shadow-2xs group"
+        >
+          <svg class="w-4 h-4 lg:w-[18px] lg:h-[18px] fill-current transition-transform group-hover:scale-110" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <!-- Clean Source Switcher with Official Logos -->
+        <div class="inline-flex items-center rounded-xl bg-slate-100 p-1 text-xs lg:text-sm font-medium">
+          <button id="src-sp-btn" onclick="setFeedSource('spotify')" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0A192F] text-white transition-all cursor-pointer shadow-xs">
+            <svg class="w-4 h-4 fill-current text-[#1DB954] shrink-0" viewBox="0 0 24 24">
+              <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+            </svg>
+            <span>Spotify</span>
+          </button>
+          <button id="src-yt-btn" onclick="setFeedSource('youtube')" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-[#0A192F] transition-all cursor-pointer">
+            <svg class="w-4 h-4 fill-[#FF0000] shrink-0" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>YouTube</span>
+          </button>
+        </div>
+
+        <!-- Dark Mode Toggle (sem frame, sem texto, à direita do YouTube) -->
+        <a 
+          href="dark.html" 
+          title="Modo Escuro" 
+          aria-label="Ativar Modo Escuro"
+          class="p-2 text-slate-500 hover:text-[#0A192F] transition-colors cursor-pointer flex items-center justify-center group"
+        >
+          <svg class="w-5 h-5 fill-none stroke-current transition-transform group-hover:scale-110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Seção Hero (Opção 5: Vitrine / Stack 3D de Capas dos Programas) -->
+  <section id="hero" class="py-12 lg:py-16 bg-[#F8FAFC] border-b border-slate-200/80">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        
+        <!-- Left: Editorial Content & Program Selector (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl 2xl:text-[54px] font-bold tracking-tight-geist text-[#0A192F] leading-[1.14]">
+            <span class="block">Startup Life: <span class="text-slate-400 font-normal">O seu podcast sobre</span></span>
+            <span class="block text-slate-400 font-normal">negócios, tecnologia e inovação.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            Conversas aprofundadas com fundadores, executivos e lideranças que estão transformando o mercado. Conduzido por <strong>Layon Lopes</strong>, <strong>Lucas Euzébio</strong> e <strong>Matheus Frozzi</strong>, conectando visão prática de negócios, tecnologia e inovação.
+          </p>
+
+          <!-- Program Selector Pills -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="selectHeroProgram('Startup Life')" id="hero-prog-sl" class="hero-prog-btn px-4 py-2.5 rounded-xl bg-[#0A192F] text-white text-xs sm:text-sm font-medium hover:bg-[#173A5E] transition-all cursor-pointer shadow-xs flex items-center gap-2">
+              <span>Startup Life</span>
+              <span class="text-[10px] font-mono-geist text-blue-300">● Principal</span>
+            </button>
+            <button onclick="selectHeroProgram('Versão Final (2)')" id="hero-prog-vf" class="hero-prog-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[#0A192F] text-xs sm:text-sm font-medium hover:border-[#0A192F] transition-all cursor-pointer shadow-2xs flex items-center gap-2">
+              <span>Versão Final (2)</span>
+              <span class="text-[10px] font-mono-geist text-slate-400">Legal Ops</span>
+            </button>
+            <button onclick="selectHeroProgram('Trends SL')" id="hero-prog-ts" class="hero-prog-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[#0A192F] text-xs sm:text-sm font-medium hover:border-[#0A192F] transition-all cursor-pointer shadow-2xs flex items-center gap-2">
+              <span>Trends SL</span>
+              <span class="text-[10px] font-mono-geist text-slate-400">Giro de Mercado</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: 3D Layered Program Covers Stack (5 cols) -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[560px] h-[360px] sm:h-[420px] lg:h-[450px] flex items-center justify-center select-none">
+            
+            <!-- Back Left Card: Versão Final (2) -->
+            <div 
+              id="hero-card-vf" 
+              onclick="selectHeroProgram('Versão Final (2)')"
+              title="Programa: Versão Final (2)"
+              class="group absolute -left-2 sm:-left-8 top-6 sm:top-8 w-60 h-60 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] rounded-2xl overflow-hidden shadow-2xl -rotate-6 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20 cursor-pointer"
+            >
+              <img 
+                src="assets/cover-versaofinal.jpg" 
+                alt="Versão Final (2)" 
+                class="w-full h-full object-cover" 
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-[#0A192F]/90 text-white font-mono-geist text-[11px] font-medium backdrop-blur-xs shadow-xs">
+                  Versão Final (2)
+                </span>
+              </div>
+            </div>
+
+            <!-- Back Right Card: Trends SL -->
+            <div 
+              id="hero-card-ts" 
+              onclick="selectHeroProgram('Trends SL')"
+              title="Programa: Trends SL"
+              class="group absolute -right-2 sm:-right-8 top-6 sm:top-8 w-60 h-60 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] rounded-2xl overflow-hidden shadow-2xl rotate-6 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20 cursor-pointer"
+            >
+              <img 
+                src="assets/cover-trendssl.png" 
+                alt="Trends SL" 
+                class="w-full h-full object-cover" 
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-end">
+                <span class="px-2.5 py-1 rounded-md bg-[#0A192F]/90 text-white font-mono-geist text-[11px] font-medium backdrop-blur-xs shadow-xs">
+                  Trends SL
+                </span>
+              </div>
+            </div>
+
+            <!-- Front Center Card: Startup Life -->
+            <div 
+              id="hero-card-sl" 
+              onclick="selectHeroProgram('Startup Life')"
+              title="Programa: Startup Life"
+              class="relative z-10 w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer"
+            >
+              <img 
+                src="assets/cover-startuplife.jpg" 
+                alt="Startup Life" 
+                class="w-full h-full object-cover" 
+              />
+              <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                <span class="px-3 py-1.5 rounded-xl bg-[#0A192F]/90 text-white font-mono-geist text-xs font-semibold backdrop-blur-xs shadow-xs">
+                  Startup Life
+                </span>
+                <span class="w-8 h-8 rounded-full bg-white text-[#0A192F] flex items-center justify-center text-xs shadow-md font-bold">
+                  ▶
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Home Player Section -->
+  <section id="player-hero" class="pt-4 pb-12 border-b border-slate-100 scroll-mt-24">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+
+      <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200/70 p-6 sm:p-8 lg:p-10">
+        
+        <!-- SPOTIFY LAYOUT (Side-by-side: square cover on left, audio player on right) -->
+        <div id="hero-spotify-layout" class="grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-10 items-center">
+          
+          <!-- Left Square Cover -->
+          <div class="md:col-span-4 lg:col-span-3 flex justify-center md:justify-start">
+            <div id="hero-sp-thumb" onclick="togglePlay()" class="w-full max-w-[240px] lg:max-w-[280px] rounded-2xl overflow-hidden shadow-sm border border-slate-200/60 cursor-pointer"></div>
+          </div>
+
+          <!-- Right Audio Info & Controls -->
+          <div class="md:col-span-8 lg:col-span-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2.5 font-mono-geist text-xs lg:text-sm text-slate-400 mb-2">
+                <span id="sp-ep-program" class="text-[#0A192F] font-medium">Startup Life</span>
+                <span>•</span>
+                <span id="sp-ep-date">RECENTE</span>
+                <span>•</span>
+                <span id="sp-ep-duration">45:00</span>
+              </div>
+
+              <h1 id="sp-ep-title" class="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight-geist text-[#0A192F] mb-3 leading-snug">
+                Carregando...
+              </h1>
+
+              <p id="sp-ep-desc" class="text-slate-500 text-xs sm:text-sm lg:text-base leading-relaxed mb-6 line-clamp-2"></p>
+            </div>
+
+            <!-- Waveform & Audio Controls -->
+            <div>
+              <div id="waveform-container" class="h-11 flex items-center gap-[3px] cursor-pointer select-none mb-2"></div>
+
+              <div class="flex items-center justify-between font-mono-geist text-xs text-slate-400 mb-5">
+                <span id="current-time-display" class="text-[#0A192F] font-medium">00:00</span>
+                <span id="total-time-display">45:00</span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <button onclick="skipSeconds(-15)" class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl border border-slate-200 bg-white hover:border-[#0A192F] flex items-center justify-center text-slate-600 hover:text-[#0A192F] transition-colors cursor-pointer">
+                    <span class="font-mono-geist text-xs">-15</span>
+                  </button>
+
+                  <button id="main-play-btn" onclick="togglePlay()" class="h-9 lg:h-10 px-5 rounded-xl bg-[#0A192F] hover:bg-[#173A5E] text-white font-medium text-xs lg:text-sm flex items-center gap-2 transition-all cursor-pointer">
+                    <svg id="main-play-icon" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <span id="main-play-label">Ouvir</span>
+                  </button>
+
+                  <button onclick="skipSeconds(15)" class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl border border-slate-200 bg-white hover:border-[#0A192F] flex items-center justify-center text-slate-600 hover:text-[#0A192F] transition-colors cursor-pointer">
+                    <span class="font-mono-geist text-xs">+15</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <button id="speed-btn" onclick="cycleSpeed()" class="h-9 lg:h-10 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-mono-geist text-xs lg:text-sm text-[#0A192F] transition-colors cursor-pointer">
+                    1.0x
+                  </button>
+
+                  <a
+                    id="sp-open-app-btn"
+                    href="https://open.spotify.com/show/1a13foC0FSy4dkoF7jWoPU"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir este episódio no aplicativo ou navegador do Spotify"
+                    class="h-9 lg:h-10 px-3.5 sm:px-4 rounded-xl border border-slate-200 bg-white hover:border-[#1DB954] hover:bg-[#1DB954]/5 text-[#0A192F] font-medium text-xs lg:text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-2xs"
+                  >
+                    <svg class="w-4 h-4 fill-[#1DB954] shrink-0" viewBox="0 0 24 24">
+                      <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                    </svg>
+                    <span>Continuar no Spotify</span>
+                    <span class="text-slate-400 text-xs">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- YOUTUBE LAYOUT (Half-width video player on left, episode info on right) -->
+        <div id="hero-youtube-layout" class="hidden flex-col md:flex-row gap-7 lg:gap-10 items-center">
+          <!-- Half-width 16:9 Video Player -->
+          <div id="hero-yt-stage" class="w-full md:w-1/2 shrink-0 rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 bg-black ratio-youtube"></div>
+
+          <!-- Episode Info on Right -->
+          <div class="w-full md:w-1/2 flex flex-col justify-center">
+            <div class="flex items-center gap-2.5 font-mono-geist text-xs lg:text-sm text-slate-400 mb-2.5">
+              <span id="yt-ep-program" class="text-[#0A192F] font-medium">Startup Life</span>
+              <span>•</span>
+              <span id="yt-ep-date">RECENTE</span>
+            </div>
+
+            <h2 id="yt-ep-title" class="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight-geist text-[#0A192F] mb-3.5 leading-snug">
+              Carregando...
+            </h2>
+
+            <p id="yt-ep-desc" class="text-slate-500 text-xs sm:text-sm lg:text-base leading-relaxed"></p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Clean Feed Section (Paginated: 9 episodes per page) -->
+  <section id="feed-section" class="py-12 lg:py-16 border-b border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      
+      <!-- Filter & Search Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 lg:mb-10">
+        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+          <button onclick="setFilterCategory('Startup Life')" data-cat="Startup Life" class="cat-pill px-4 py-2 rounded-xl text-xs lg:text-sm font-medium bg-[#0A192F] text-white transition-colors whitespace-nowrap cursor-pointer shadow-xs">
+            Startup Life
+          </button>
+          <button onclick="setFilterCategory('Versão Final (2)')" data-cat="Versão Final (2)" class="cat-pill px-4 py-2 rounded-xl text-xs lg:text-sm font-medium text-slate-500 hover:text-[#0A192F] hover:bg-slate-100 transition-colors whitespace-nowrap cursor-pointer">
+            Versão Final (2)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64 lg:w-72">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input 
+              id="feed-search-input" 
+              type="text" 
+              oninput="handleSearch(this.value)" 
+              placeholder="Buscar episódio..." 
+              class="w-full pl-9 pr-3.5 py-2 text-xs lg:text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl focus:outline-none focus:border-[#0A192F] focus:bg-white text-[#0A192F] placeholder:text-slate-400"
+            />
+          </div>
+
+          <div class="inline-flex rounded-xl border border-slate-200 p-1 bg-[#F8FAFC]">
+            <button id="view-grid-btn" onclick="setFeedLayout('grid')" class="p-1.5 rounded-lg bg-white text-[#0A192F] shadow-2xs transition-colors cursor-pointer" title="Grade">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </button>
+            <button id="view-list-btn" onclick="setFeedLayout('list')" class="p-1.5 rounded-lg text-slate-400 hover:text-[#0A192F] transition-colors cursor-pointer" title="Lista">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Episodes Grid / List -->
+      <div id="episodes-feed-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5 lg:gap-6"></div>
+
+      <!-- Clean Pagination Controls -->
+      <div id="feed-pagination" class="mt-10 pt-6 border-t border-slate-100 flex items-center justify-between"></div>
+
+    </div>
+  </section>
+
+  <!-- SEÇÃO SOBRE -->
+  <section id="sobre" class="py-16 lg:py-24 border-b border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-start">
+        
+        <div class="md:col-span-4">
+          <span class="font-mono-geist text-xs lg:text-sm text-slate-400 uppercase tracking-wider block mb-2.5">Sobre</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight-geist text-[#0A192F] leading-snug">
+            O seu podcast sobre negócios, tecnologia e inovação.
+          </h2>
+        </div>
+
+        <div class="md:col-span-8 space-y-5 text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed">
+          <p>
+            O <strong class="text-[#0A192F] font-medium">Startup Life</strong> é o seu podcast sobre negócios, tecnologia e inovação. Apresentado por <strong class="text-[#0A192F] font-medium">Layon Lopes</strong> e <strong class="text-[#0A192F] font-medium">Lucas Euzébio</strong>, ao lado de <strong class="text-[#0A192F] font-medium">Matheus Frozzi</strong> no comando do <em>Versão Final (2)</em>, o ecossistema reúne quem constrói, lidera e investe nas empresas mais inovadoras do mercado.
+          </p>
+          <p>
+            Mais do que acompanhar o noticiário, nossa proposta é ir aos bastidores das decisões reais — conectando estratégia empresarial, inteligência artificial, transformação digital, venture capital, serviços financeiros e gestão jurídica de alta performance.
+          </p>
+
+          <!-- Clean Pillars -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-slate-100">
+            <div>
+              <div class="font-mono-geist text-xs text-slate-400 mb-1.5">01</div>
+              <div class="text-sm lg:text-base font-semibold text-[#0A192F]">Negócios & Estratégia</div>
+            </div>
+            <div>
+              <div class="font-mono-geist text-xs text-slate-400 mb-1.5">02</div>
+              <div class="text-sm lg:text-base font-semibold text-[#0A192F]">Tecnologia & IA</div>
+            </div>
+            <div>
+              <div class="font-mono-geist text-xs text-slate-400 mb-1.5">03</div>
+              <div class="text-sm lg:text-base font-semibold text-[#0A192F]">Inovação & Capital</div>
+            </div>
+            <div>
+              <div class="font-mono-geist text-xs text-slate-400 mb-1.5">04</div>
+              <div class="text-sm lg:text-base font-semibold text-[#0A192F]">Jurídico & Legal Ops</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO PROGRAMAS (Startup Life, Versão Final (2), Trends SL) -->
+  <section id="formatos" class="py-16 lg:py-24 border-b border-slate-100 bg-[#F8FAFC]">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      <div class="mb-10 lg:mb-12">
+        <span class="font-mono-geist text-xs lg:text-sm text-slate-400 uppercase tracking-wider block mb-2">Programas</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight-geist text-[#0A192F]">
+          A Grade do Ecossistema
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Programa 1: Startup Life -->
+        <div onclick="selectHeroProgram('Startup Life')" class="bg-white border border-slate-200/80 hover:border-[#0A192F] rounded-2xl p-6 lg:p-7 transition-all cursor-pointer flex flex-col justify-between group shadow-2xs hover:shadow-md">
+          <div>
+            <div class="aspect-square w-full rounded-2xl overflow-hidden mb-5 bg-[#0A192F] shadow-sm">
+              <img src="assets/cover-startuplife.jpg" alt="Startup Life" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-base lg:text-lg font-semibold text-[#0A192F] group-hover:text-blue-600 transition-colors">Startup Life</span>
+              <span class="font-mono-geist text-xs text-slate-400">Negócios, Tech & Inovação</span>
+            </div>
+            <p class="text-xs sm:text-sm lg:text-base text-slate-500 leading-relaxed">
+              O seu podcast sobre negócios, tecnologia e inovação. Apresentado por Layon Lopes e Lucas Euzébio, traz entrevistas aprofundadas com fundadores, executivos C-level, investidores e lideranças que estão moldando o mercado.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between font-mono-geist text-xs text-blue-600 font-medium">
+            <span>Ver episódios</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+
+        <!-- Programa 2: Versão Final (2) -->
+        <div onclick="selectHeroProgram('Versão Final (2)')" class="bg-white border border-slate-200/80 hover:border-[#0A192F] rounded-2xl p-6 lg:p-7 transition-all cursor-pointer flex flex-col justify-between group shadow-2xs hover:shadow-md">
+          <div>
+            <div class="aspect-square w-full rounded-2xl overflow-hidden mb-5 bg-[#0A192F] shadow-sm">
+              <img src="assets/cover-versaofinal.jpg" alt="Versão Final (2)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-base lg:text-lg font-semibold text-[#0A192F] group-hover:text-blue-600 transition-colors">Versão Final (2)</span>
+              <span class="font-mono-geist text-xs text-slate-400">Jurídico & Legal Ops</span>
+            </div>
+            <p class="text-xs sm:text-sm lg:text-base text-slate-500 leading-relaxed">
+              Apresentado por Matheus Frozzi (CEO da Tasklaw), recebe diretores jurídicos e lideranças de grandes empresas e scale-ups para discutir Legal Operations, inteligência artificial, eficiência operacional e gestão estratégica.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between font-mono-geist text-xs text-blue-600 font-medium">
+            <span>Ver episódios</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+
+        <!-- Programa 3: Trends SL -->
+        <div onclick="selectHeroProgram('Trends SL')" class="bg-white border border-slate-200/80 hover:border-[#0A192F] rounded-2xl p-6 lg:p-7 transition-all cursor-pointer flex flex-col justify-between group shadow-2xs hover:shadow-md">
+          <div>
+            <div class="aspect-square w-full rounded-2xl overflow-hidden mb-5 bg-[#0A192F] shadow-sm">
+              <img src="assets/cover-trendssl.png" alt="Trends SL" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-base lg:text-lg font-semibold text-[#0A192F] group-hover:text-blue-600 transition-colors">Trends SL</span>
+              <span class="font-mono-geist text-xs text-slate-400">Notícias & Tendências</span>
+            </div>
+            <p class="text-xs sm:text-sm lg:text-base text-slate-500 leading-relaxed">
+              O giro diário de notícias do Startup Life no Spotify. Episódios diretos ao ponto com as principais movimentações de negócios, tecnologia, inteligência artificial e mercado global para manter você sempre atualizado.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between font-mono-geist text-xs text-blue-600 font-medium">
+            <span>Ver episódios</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO HOSTS (Layon Lopes, Lucas Euzébio e Matheus Frozzi com link para a página dedicada) -->
+  <section id="hosts" class="py-16 lg:py-24 border-b border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 lg:mb-12">
+        <div>
+          <span class="font-mono-geist text-xs lg:text-sm text-slate-400 uppercase tracking-wider block mb-2">Apresentação</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight-geist text-[#0A192F] leading-snug">
+            Hosts Oficiais
+          </h2>
+        </div>
+        <a 
+          href="hosts.html" 
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs lg:text-sm font-medium text-[#0A192F] hover:bg-slate-50 transition-all shrink-0"
+        >
+          <span>Conhecer trajetórias completas</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Host 1: Layon Lopes -->
+        <a href="hosts.html#layon-lopes" class="group p-7 lg:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col justify-between block">
+          <div>
+            <div class="flex items-center gap-5 mb-5">
+              <img 
+                src="assets/layon.jpg?v=2"
+                alt="Layon Lopes"
+                class="w-20 h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-top bg-[#0A192F] border border-slate-200 shadow-xs shrink-0 group-hover:scale-105 transition-transform"
+              />
+              <div>
+                <h3 class="text-lg lg:text-xl font-semibold text-[#0A192F] tracking-tight-geist group-hover:text-blue-600 transition-colors">Layon Lopes</h3>
+                <div class="font-mono-geist text-xs lg:text-sm text-slate-400 mt-0.5">CEO • Silva Lopes Advogados</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm lg:text-base text-slate-500 leading-relaxed mb-4">
+              Fundador e CEO do Silva Lopes Advogados e host do Startup Life. Mestre em Direito dos Negócios, conduz conversas estratégicas com fundadores, executivos e investidores sobre negócios, tecnologia, M&A e venture capital.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/60 font-mono-geist text-xs text-blue-600 font-medium flex items-center gap-1.5">
+            <span>Ver perfil e biografia completa</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Host 2: Lucas Euzébio -->
+        <a href="hosts.html#lucas-euzebio" class="group p-7 lg:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col justify-between block">
+          <div>
+            <div class="flex items-center gap-5 mb-5">
+              <img 
+                src="assets/lucas.jpg?v=2"
+                alt="Lucas Euzébio"
+                class="w-20 h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-top bg-[#0F2942] border border-slate-200 shadow-xs shrink-0 group-hover:scale-105 transition-transform"
+              />
+              <div>
+                <h3 class="text-lg lg:text-xl font-semibold text-[#0A192F] tracking-tight-geist group-hover:text-blue-600 transition-colors">Lucas Euzébio</h3>
+                <div class="font-mono-geist text-xs lg:text-sm text-slate-400 mt-0.5">Sócio • Silva Lopes Advogados</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm lg:text-base text-slate-500 leading-relaxed mb-4">
+              Sócio e diretor comercial do Silva Lopes Advogados e host do Startup Life. Especialista em negócios digitais, tecnologia e expansão comercial, conecta estratégia empresarial, escala e inovação na bancada.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/60 font-mono-geist text-xs text-blue-600 font-medium flex items-center gap-1.5">
+            <span>Ver perfil e biografia completa</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Host 3: Matheus Frozzi -->
+        <a href="hosts.html#matheus-frozzi" class="group p-7 lg:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 hover:border-[#0A192F] transition-all flex flex-col justify-between block">
+          <div>
+            <div class="flex items-center gap-5 mb-5">
+              <img 
+                src="assets/matheus.jpg?v=2"
+                alt="Matheus Frozzi"
+                class="w-20 h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-top bg-[#173A5E] border border-slate-200 shadow-xs shrink-0 group-hover:scale-105 transition-transform"
+              />
+              <div>
+                <h3 class="text-lg lg:text-xl font-semibold text-[#0A192F] tracking-tight-geist group-hover:text-blue-600 transition-colors">Matheus Frozzi</h3>
+                <div class="font-mono-geist text-xs lg:text-sm text-slate-400 mt-0.5">CEO • Tasklaw</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm lg:text-base text-slate-500 leading-relaxed mb-4">
+              Empreendedor de tecnologia, cofundador e CEO da legaltech Tasklaw e host do Versão Final (2). Especialista em Legal Operations, inteligência artificial e gestão de departamentos jurídicos orientados a dados.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/60 font-mono-geist text-xs text-blue-600 font-medium flex items-center gap-1.5">
+            <span>Ver perfil e biografia completa</span>
+            <span>→</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SEÇÃO: PARCERIAS B2B & INDICAÇÃO DE PAUTAS (PROPOSTA & PAUTAS)           -->
+  <!-- ========================================================================= -->
+  <section id="parcerias" class="py-16 bg-[#F8FAFC]">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      
+      <div class="flex items-center gap-2 mb-6 font-mono-geist text-[11px] text-blue-600 uppercase font-semibold">
+        <span>CANAIS DE ENTRADA INSTITUCIONAIS</span>
+        <span class="text-slate-300">•</span>
+        <span class="text-slate-400">Parcerias & Bancada</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        
+        <!-- Bloco 1: Marcas -->
+        <div class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-mono-geist text-xs font-semibold uppercase mb-4 inline-block">
+              Para Marcas & Parceiros
+            </span>
+            <h3 class="text-2xl font-bold font-display text-[#0A192F] mb-3">
+              Conecte sua marca a quem lidera negócios, tecnologia e inovação.
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+              Nossa audiência reúne fundadores, executivos C-level, investidores, gestores de tecnologia e líderes jurídicos em todo o país. Solicite o Mídia Kit oficial com métricas de alcance e formatos de parceria.
+            </p>
+          </div>
+          <a href="mailto:contato@silvalopes.adv.br?subject=Solicitacao%20de%20Midia%20Kit%20Startup%20Life" class="w-full py-3 text-center rounded-xl bg-[#0A192F] text-white text-xs sm:text-sm font-semibold hover:bg-[#173A5E] transition-colors">
+            Solicitar Mídia Kit B2B →
+          </a>
+        </div>
+
+        <!-- Bloco 2: Convidados & Pautas -->
+        <div class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-[#0A192F] font-mono-geist text-xs font-semibold uppercase mb-4 inline-block">
+              Para Fundadores & Líderes
+            </span>
+            <h3 class="text-2xl font-bold font-display text-[#0A192F] mb-3">
+              Indique uma pauta ou submeta uma história relevante.
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+              Sua empresa está liderando uma transformação tecnológica, lançou uma solução inovadora, fechou uma rodada estratégica ou estruturou uma operação de destaque? Nossa curadoria avalia pautas semanalmente.
+            </p>
+          </div>
+          <a href="mailto:contato@silvalopes.adv.br?subject=Sugestao%20de%20Pauta%20Startup%20Life" class="w-full py-3 text-center rounded-xl bg-white border border-slate-200 text-[#0A192F] text-xs sm:text-sm font-semibold hover:border-[#0A192F] transition-colors">
+            Sugerir História para a Bancada →
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- NOVO RODAPÉ INSTITUCIONAL & REFINADO                                      -->
+  <!-- ========================================================================= -->
+  <footer class="pt-16 pb-12 bg-white text-slate-500 text-xs border-t border-slate-100">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12 border-b border-slate-100">
+        <div class="space-y-3">
+          <img src="assets/logo-dark.png" alt="Startup Life" class="h-8 w-auto object-contain" />
+          <p class="text-slate-400 max-w-md text-xs sm:text-sm">
+            O seu podcast sobre negócios, tecnologia e inovação. Uma iniciativa Silva Lopes Advogados.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 font-medium text-slate-600">
+          <a href="#" class="hover:text-[#0A192F] transition-colors">Início</a>
+          <a href="#feed-section" class="hover:text-[#0A192F] transition-colors">Episódios</a>
+          <a href="#sobre" class="hover:text-[#0A192F] transition-colors">Sobre</a>
+          <a href="#formatos" class="hover:text-[#0A192F] transition-colors">Programas</a>
+          <a href="hosts.html" class="hover:text-[#0A192F] transition-colors">Página de Hosts</a>
+          <a href="#parcerias" class="hover:text-[#0A192F] transition-colors">Parcerias</a>
+          <a href="https://silvalopes.adv.br" target="_blank" class="hover:text-[#0A192F] transition-colors">Silva Lopes Advogados ↗</a>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-geist text-[11px] text-slate-400">
+        <div>© 2026 STARTUP LIFE • SILVA LOPES ADVOGADOS. TODOS OS DIREITOS RESERVADOS.</div>
+        <div>PORTO ALEGRE / SÃO PAULO · BRASIL</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Player Bar (With -15, +15, Speed, and Timeline with Elapsed Progress) -->
+  <div id="sticky-mini-player" class="fixed bottom-0 inset-x-0 z-40 bg-[#0A192F] text-white border-t border-white/10 shadow-2xl">
+    <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-16 2xl:px-24 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6">
+      
+      <!-- Left: Mini Thumb + Title -->
+      <div class="flex items-center gap-3 min-w-0 w-full sm:w-1/4">
+        <img id="mini-ep-thumb" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-slate-800 shrink-0 border border-white/10" />
+        <div class="min-w-0 flex-1">
+          <div id="mini-ep-program" class="font-mono-geist text-[10px] text-blue-300 uppercase truncate">Startup Life</div>
+          <div id="mini-ep-title" class="text-xs sm:text-sm font-medium text-white truncate">Carregando...</div>
+        </div>
+      </div>
+
+      <!-- Center: -15 / Play / +15 + Interactive Timeline with Elapsed & Total Time -->
+      <div class="flex flex-col items-center w-full sm:flex-1 max-w-2xl gap-1.5">
+        <div class="flex items-center gap-3">
+          <button onclick="skipSeconds(-15)" class="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-mono-geist text-xs transition-colors cursor-pointer">
+            -15
+          </button>
+
+          <button onclick="togglePlay()" class="w-8 h-8 rounded-lg bg-white text-[#0A192F] hover:bg-slate-100 flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer">
+            <svg id="mini-play-icon" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+
+          <button onclick="skipSeconds(15)" class="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-mono-geist text-xs transition-colors cursor-pointer">
+            +15
+          </button>
+        </div>
+
+        <!-- Timeline with what has already passed -->
+        <div class="w-full flex items-center gap-3">
+          <span id="mini-current-time" class="font-mono-geist text-[11px] text-blue-300 w-10 text-right shrink-0">00:00</span>
+          
+          <div class="relative flex-1 h-2 bg-white/15 rounded-full cursor-pointer group flex items-center" onclick="scrubFromStickyBar(event)">
+            <!-- Elapsed Bar -->
+            <div id="mini-progress-bar" class="h-full bg-blue-400 rounded-full relative transition-all duration-150" style="width: 0%">
+              <div class="w-3 h-3 rounded-full bg-white shadow-md absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2"></div>
+            </div>
+          </div>
+
+          <span id="mini-total-time" class="font-mono-geist text-[11px] text-slate-400 w-10 shrink-0">45:00</span>
+        </div>
+      </div>
+
+      <!-- Right: Speed Control & Continue on Spotify -->
+      <div class="hidden sm:flex items-center justify-end gap-2 w-auto sm:w-1/4 shrink-0">
+        <button id="mini-speed-btn" onclick="cycleSpeed()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-mono-geist text-xs text-white transition-colors cursor-pointer">
+          1.0x
+        </button>
+        <a
+          id="mini-sp-open-btn"
+          href="https://open.spotify.com/show/1a13foC0FSy4dkoF7jWoPU"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Continuar ouvindo no Spotify"
+          class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 fill-[#1DB954] shrink-0" viewBox="0 0 24 24">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+          <span class="hidden lg:inline">No Spotify</span>
+          <span class="text-white/60 text-[11px]">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function generateStudioThumbDataUri(ep, aspect = '1:1') {
+      const w = aspect === '1:1' ? 400 : 480;
+      const h = aspect === '1:1' ? 400 : 270;
+      const cleanTitle = (ep.title || '').replace(/[&<>"']/g, '');
+      const safeTitle = cleanTitle.length > 42 ? cleanTitle.slice(0, 40) + '...' : cleanTitle;
+      const line1 = safeTitle.slice(0, 22);
+      const line2 = safeTitle.slice(22);
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+        <rect width="${w}" height="${h}" fill="#0A192F" />
+        <text x="24" y="${h / 2 - 4}" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="bold">${line1}</text>
+        <text x="24" y="${h / 2 + 20}" fill="#93C5FD" font-family="sans-serif" font-size="16" font-weight="bold">${line2}</text>
+      </svg>`;
+
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg).replace(/'/g, '%27')}`;
+    }
+
+    function normalizeEpisodeCategory(ep) {
+      if (ep.sourceType === 'spotify') {
+        if (ep.program === 'Versão Final (2)' || ep.category === 'Versão Final (2)' || (ep.title || '').toLowerCase().includes('versão final') || (ep.title || '').toLowerCase().includes('versao final')) {
+          return 'Versão Final (2)';
+        }
+        return 'Startup Life';
+      }
+
+      // For YouTube
+      if (ep.program === 'Versão Final (2)' || (ep.title || '').toLowerCase().includes('versão final') || (ep.title || '').toLowerCase().includes('versao final')) {
+        return 'Versão Final (2)';
+      }
+      if (ep.program === 'Fintech Life' || (ep.title || '').toLowerCase().includes('fintech life')) {
+        return 'Fintech Life';
+      }
+      return 'Startup Life';
+    }
+
+    function getEpisodesPerPage() {
+      return feedSource === 'spotify' ? 12 : 6;
+    }
+    let currentPage = 1;
+
+    let spotifyEpisodes = (window.STATIC_FEED_DATA && window.STATIC_FEED_DATA.spotifyEpisodes) ? window.STATIC_FEED_DATA.spotifyEpisodes.map(ep => {
+      const cat = typeof normalizeEpisodeCategory === 'function' ? normalizeEpisodeCategory(ep) : ep.category;
+      return {
+        ...ep,
+        title: typeof sanitizeEpisodeText === 'function' ? sanitizeEpisodeText(ep.title) : ep.title,
+        summary: typeof sanitizeEpisodeText === 'function' ? sanitizeEpisodeText(ep.summary) : ep.summary,
+        program: cat,
+        category: cat
+      };
+    }) : [];
+    let youtubeEpisodes = (window.STATIC_FEED_DATA && window.STATIC_FEED_DATA.youtubeEpisodes) ? window.STATIC_FEED_DATA.youtubeEpisodes.map(ep => {
+      const cat = typeof normalizeEpisodeCategory === 'function' ? normalizeEpisodeCategory(ep) : ep.category;
+      return {
+        ...ep,
+        title: typeof sanitizeEpisodeText === 'function' ? sanitizeEpisodeText(ep.title) : ep.title,
+        summary: typeof sanitizeEpisodeText === 'function' ? sanitizeEpisodeText(ep.summary) : ep.summary,
+        program: cat,
+        category: cat
+      };
+    }) : [];
+    let episodes = [];
+
+    let feedSource = 'spotify';
+    let activeEpisode = null;
+    let isPlaying = false;
+    let currentSec = 0;
+    let playbackSpeed = 1.0;
+    let currentCategory = 'Startup Life';
+    let searchQuery = '';
+    let feedLayout = 'grid';
+
+    const audioEl = document.getElementById('real-podcast-audio');
+    let bgYtPlayer = null;
+    let bgYtReady = false;
+    let pendingBgYtAction = null;
+
+    window.onYouTubeIframeAPIReady = function () {
+      bgYtPlayer = new YT.Player('bg-yt-audio-player', {
+        height: '1',
+        width: '1',
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: () => {
+            bgYtReady = true;
+            if (pendingBgYtAction) {
+              const act = pendingBgYtAction;
+              pendingBgYtAction = null;
+              if (act.autoPlay) {
+                bgYtPlayer.loadVideoById({ videoId: act.videoId, startSeconds: 0 });
+                bgYtPlayer.setPlaybackRate(playbackSpeed);
+                bgYtPlayer.playVideo();
+              } else {
+                bgYtPlayer.cueVideoById({ videoId: act.videoId, startSeconds: 0 });
+              }
+            }
+          }
+        }
+      });
+    };
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (!audioEl.paused) {
+        currentSec = Math.floor(audioEl.currentTime);
+        if (audioEl.duration && !isNaN(audioEl.duration) && audioEl.duration > 120) {
+          activeEpisode.durationSec = Math.floor(audioEl.duration);
+        }
+        renderWaveform();
+      }
+    });
+
+    // Progress timer for background full-episode stream and fallback
+    setInterval(() => {
+      if (isPlaying && activeEpisode && activeEpisode.sourceType !== 'youtube') {
+        if (activeEpisode.youtubeAudioId && bgYtReady && bgYtPlayer && typeof bgYtPlayer.getCurrentTime === 'function') {
+          const t = bgYtPlayer.getCurrentTime();
+          if (typeof t === 'number' && !isNaN(t)) {
+            currentSec = Math.floor(t);
+          }
+          const d = typeof bgYtPlayer.getDuration === 'function' ? bgYtPlayer.getDuration() : 0;
+          if (d && !isNaN(d) && d > 120) {
+            activeEpisode.durationSec = Math.floor(d);
+          }
+          renderWaveform();
+        } else if (audioEl.paused || !audioEl.src) {
+          currentSec = Math.min(activeEpisode.durationSec, currentSec + playbackSpeed);
+          renderWaveform();
+        }
+      }
+    }, 500);
+
+    function sanitizeEpisodeText(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/&quot;/gi, '"')
+        .replace(/&#39;|&apos;/gi, "'")
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&')
+        .replace(/<[^>]*>?/gm, ' ')
+        .replace(/[\u200B-\u200D\u2060\uFEFF]/g, '')
+        .replace(/Oferecimento:\s*Silva\s*Lopes\s*Advogados[\s\S]*$/i, '')
+        .replace(/Siga\s+o\s+Startup\s+Life\s+nas\s+redes\s+sociais[\s\S]*$/i, '')
+        .replace(/^[\s\-–—•·|,:;.!?\u00A0]+/, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    async function syncLiveFeedFromAPI() {
+      if (location.protocol === 'file:') return;
+      try {
+        const res = await fetch('/api/feed');
+        if (!res.ok) throw new Error('API error');
+        const data = await res.json();
+        spotifyEpisodes = (data.spotifyEpisodes || []).map(ep => {
+          const cat = normalizeEpisodeCategory(ep);
+          return {
+            ...ep,
+            title: sanitizeEpisodeText(ep.title) || ep.title,
+            summary: sanitizeEpisodeText(ep.summary) || 'O seu podcast sobre negócios, tecnologia e inovação. Ouça este episódio completo com os hosts e convidados do ecossistema Startup Life.',
+            program: cat,
+            category: cat
+          };
+        });
+        youtubeEpisodes = (data.youtubeEpisodes || []).map(ep => {
+          const cat = normalizeEpisodeCategory(ep);
+          return {
+            ...ep,
+            title: sanitizeEpisodeText(ep.title) || ep.title,
+            summary: sanitizeEpisodeText(ep.summary) || 'O seu podcast sobre negócios, tecnologia e inovação. Assista ao episódio completo no canal oficial do Startup Life.',
+            program: cat,
+            category: cat
+          };
+        });
+        applyFeedSourceSelection();
+      } catch (err) {}
+    }
+
+    function setFeedSource(source) {
+      feedSource = source;
+      currentPage = 1;
+      const spBtn = document.getElementById('src-sp-btn');
+      const ytBtn = document.getElementById('src-yt-btn');
+
+      if (isPlaying) {
+        audioEl.pause();
+        if (bgYtReady && bgYtPlayer && typeof bgYtPlayer.pauseVideo === 'function') {
+          bgYtPlayer.pauseVideo();
+        }
+        isPlaying = false;
+        syncPlayIcons();
+      }
+
+      if (source === 'spotify') {
+        spBtn.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0A192F] text-white transition-all cursor-pointer shadow-xs';
+        ytBtn.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-[#0A192F] transition-all cursor-pointer';
+      } else {
+        ytBtn.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0A192F] text-white transition-all cursor-pointer shadow-xs';
+        spBtn.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-[#0A192F] transition-all cursor-pointer';
+      }
+
+      applyFeedSourceSelection();
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      if (!container) return;
+
+      if (feedSource === 'spotify') {
+        // Spotify: Apenas Startup Life e Versão Final (2)
+        if (currentCategory !== 'Startup Life' && currentCategory !== 'Versão Final (2)') {
+          currentCategory = 'Startup Life';
+        }
+
+        const options = [
+          { id: 'Startup Life', label: 'Startup Life' },
+          { id: 'Versão Final (2)', label: 'Versão Final (2)' }
+        ];
+
+        container.innerHTML = options.map(opt => {
+          const isActive = currentCategory === opt.id;
+          return `
+            <button 
+              onclick="setFilterCategory('${opt.id}')" 
+              data-cat="${opt.id}" 
+              class="cat-pill px-4 py-2 rounded-xl text-xs lg:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                isActive 
+                  ? 'bg-[#0A192F] text-white shadow-xs' 
+                  : 'text-slate-500 hover:text-[#0A192F] hover:bg-slate-100'
+              }">
+              ${opt.label}
+            </button>
+          `;
+        }).join('');
+      } else {
+        // YouTube: Todos, Startup Life, Versão Final (2) e Fintech Life
+        const options = [
+          { id: 'all', label: 'Todos' },
+          { id: 'Startup Life', label: 'Startup Life' },
+          { id: 'Versão Final (2)', label: 'Versão Final (2)' },
+          { id: 'Fintech Life', label: 'Fintech Life' }
+        ];
+
+        container.innerHTML = options.map(opt => {
+          const isActive = currentCategory === opt.id;
+          return `
+            <button 
+              onclick="setFilterCategory('${opt.id}')" 
+              data-cat="${opt.id}" 
+              class="cat-pill px-4 py-2 rounded-xl text-xs lg:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                isActive 
+                  ? 'bg-[#0A192F] text-white shadow-xs' 
+                  : 'text-slate-500 hover:text-[#0A192F] hover:bg-slate-100'
+              }">
+              ${opt.label}
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function applyFeedSourceSelection() {
+      episodes = feedSource === 'youtube' ? youtubeEpisodes : spotifyEpisodes;
+      updateGridColumns();
+      renderCategoryFilters();
+
+      const matchingEpisodes = currentCategory === 'all' ? episodes : episodes.filter(ep => ep.category === currentCategory);
+      const initialEp = matchingEpisodes.length > 0 ? matchingEpisodes[0] : episodes[0];
+      if (initialEp) {
+        loadEpisodeIntoPlayer(initialEp, false);
+      }
+      renderFeed();
+    }
+
+    function updateGridColumns() {
+      const container = document.getElementById('episodes-feed-container');
+      if (feedLayout === 'list') {
+        container.className = 'space-y-3';
+      } else if (feedSource === 'spotify') {
+        container.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5 lg:gap-6';
+      } else {
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8';
+      }
+    }
+
+    function renderEpisodeThumbnailHTML(ep) {
+      if (!ep) return '';
+      const isCurrent = activeEpisode && activeEpisode.id === ep.id;
+      const isCurrentPlaying = isCurrent && isPlaying;
+      const isSquare = ep.sourceType !== 'youtube';
+      const aspectRatioClass = isSquare ? 'ratio-square' : 'ratio-youtube';
+      const fallbackSvgUri = generateStudioThumbDataUri(ep, isSquare ? '1:1' : '16:9');
+      const imgSrc = ep.thumbUrl || fallbackSvgUri;
+
+      return `
+        <div class="relative ${aspectRatioClass} overflow-hidden rounded-2xl group bg-slate-100">
+          <img 
+            src="${imgSrc}" 
+            alt="${(ep.title || '').replace(/"/g, '&quot;')}" 
+            referrerpolicy="no-referrer"
+            onerror="this.onerror=null; this.src='${fallbackSvgUri}';"
+            class="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.02]" 
+          />
+          <div class="absolute inset-0 bg-[#0A192F]/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <div class="w-11 h-11 rounded-full bg-white text-[#0A192F] flex items-center justify-center shadow-md">
+              ${isCurrentPlaying ? `
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>
+              ` : `
+                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getWaveformBars(seedId) {
+      const bars = [];
+      for (let i = 0; i < 64; i++) {
+        const val = Math.sin(i * 0.45 + seedId) * 0.4 + Math.cos(i * 1.1 - seedId * 0.5) * 0.35 + 0.5;
+        bars.push(Math.max(20, Math.min(95, Math.round(val * 85))));
+      }
+      return bars;
+    }
+
+    function formatTime(sec) {
+      const sTotal = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(sTotal / 60);
+      const s = Math.floor(sTotal % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderWaveform() {
+      if (!activeEpisode || activeEpisode.sourceType === 'youtube') return;
+      const container = document.getElementById('waveform-container');
+      const bars = getWaveformBars(activeEpisode.id);
+      const progressRatio = activeEpisode.durationSec > 0 ? Math.min(1, currentSec / activeEpisode.durationSec) : 0;
+      const activeBarIndex = Math.floor(progressRatio * bars.length);
+
+      container.innerHTML = bars.map((heightPct, idx) => {
+        const isPast = idx <= activeBarIndex;
+        const barColor = isPast ? 'bg-[#0A192F]' : 'bg-slate-200 hover:bg-slate-300';
+        return `<div onclick="scrubToBar(${idx}, ${bars.length})" class="flex-1 rounded-full transition-all duration-150 ${barColor}" style="height: ${heightPct}%"></div>`;
+      }).join('');
+
+      const formattedCurrent = formatTime(currentSec);
+      const formattedTotal = activeEpisode.duration || formatTime(activeEpisode.durationSec);
+
+      document.getElementById('current-time-display').textContent = formattedCurrent;
+      document.getElementById('total-time-display').textContent = formattedTotal;
+      document.getElementById('mini-current-time').textContent = formattedCurrent;
+      document.getElementById('mini-total-time').textContent = formattedTotal;
+      document.getElementById('mini-progress-bar').style.width = `${(progressRatio * 100).toFixed(1)}%`;
+    }
+
+    function scrubToBar(index, total) {
+      if (!activeEpisode || activeEpisode.sourceType === 'youtube') return;
+      currentSec = Math.floor((index / total) * activeEpisode.durationSec);
+      if (activeEpisode.youtubeAudioId && bgYtReady && bgYtPlayer && typeof bgYtPlayer.seekTo === 'function') {
+        bgYtPlayer.seekTo(currentSec, true);
+      } else if (activeEpisode.audioUrl && audioEl.src) {
+        audioEl.currentTime = currentSec;
+      }
+      renderWaveform();
+    }
+
+    function scrubFromStickyBar(e) {
+      if (!activeEpisode || activeEpisode.sourceType === 'youtube') return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      currentSec = Math.floor(ratio * activeEpisode.durationSec);
+      if (activeEpisode.youtubeAudioId && bgYtReady && bgYtPlayer && typeof bgYtPlayer.seekTo === 'function') {
+        bgYtPlayer.seekTo(currentSec, true);
+      } else if (activeEpisode.audioUrl && audioEl.src) {
+        audioEl.currentTime = currentSec;
+      }
+      renderWaveform();
+    }
+
+    function syncPlayIcons() {
+      const mainIcon = document.getElementById('main-play-icon');
+      const mainLabel = document.getElementById('main-play-label');
+      const miniIcon = document.getElementById('mini-play-icon');
+
+      if (isPlaying) {
+        mainIcon.innerHTML = '<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>';
+        miniIcon.innerHTML = '<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>';
+        mainLabel.textContent = 'Pausar';
+      } else {
+        mainIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        miniIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        mainLabel.textContent = 'Ouvir';
+      }
+    }
+
+    function loadEpisodeIntoPlayer(ep, autoPlay = false) {
+      if (!ep) return;
+      activeEpisode = ep;
+      currentSec = 0;
+
+      const isYoutube = ep.sourceType === 'youtube';
+      const spLayout = document.getElementById('hero-spotify-layout');
+      const ytLayout = document.getElementById('hero-youtube-layout');
+      const stickyMiniPlayer = document.getElementById('sticky-mini-player');
+
+      if (isYoutube) {
+        spLayout.classList.add('hidden');
+        ytLayout.classList.remove('hidden');
+        ytLayout.classList.add('flex');
+        stickyMiniPlayer.classList.add('hidden');
+
+        document.getElementById('yt-ep-program').textContent = ep.program || 'Startup Life';
+        document.getElementById('yt-ep-date').textContent = ep.date;
+        document.getElementById('yt-ep-title').textContent = ep.title;
+        document.getElementById('yt-ep-desc').textContent = ep.summary;
+
+        const ytStage = document.getElementById('hero-yt-stage');
+        if (ep.youtubeVideoId) {
+          ytStage.innerHTML = `
+            <iframe 
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/${ep.youtubeVideoId}?autoplay=${autoPlay ? 1 : 0}&rel=0" 
+              title="${(ep.title || '').replace(/"/g, '&quot;')}"
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          `;
+        } else {
+          ytStage.innerHTML = renderEpisodeThumbnailHTML(ep);
+        }
+        audioEl.pause();
+        audioEl.removeAttribute('src');
+        if (bgYtReady && bgYtPlayer && typeof bgYtPlayer.pauseVideo === 'function') {
+          bgYtPlayer.pauseVideo();
+        }
+        isPlaying = false;
+      } else {
+        ytLayout.classList.add('hidden');
+        ytLayout.classList.remove('flex');
+        spLayout.classList.remove('hidden');
+        stickyMiniPlayer.classList.remove('hidden');
+        document.getElementById('hero-yt-stage').innerHTML = '';
+
+        document.getElementById('sp-ep-program').textContent = ep.program || 'Startup Life';
+        document.getElementById('sp-ep-date').textContent = ep.date;
+        document.getElementById('sp-ep-duration').textContent = ep.duration;
+        document.getElementById('sp-ep-title').textContent = ep.title;
+        document.getElementById('sp-ep-desc').textContent = ep.summary;
+
+        const fallbackSvg = generateStudioThumbDataUri(ep, '1:1');
+        document.getElementById('mini-ep-thumb').src = ep.thumbUrl || fallbackSvg;
+        document.getElementById('mini-ep-program').textContent = ep.program || 'Startup Life';
+        document.getElementById('mini-ep-title').textContent = ep.title;
+
+        const targetSpotifyUrl = ep.spotifyUrl || (ep.program === 'Versão Final (2)'
+          ? 'https://open.spotify.com/show/46eyQfHyBXKM3DQJW8sfSp'
+          : 'https://open.spotify.com/show/1a13foC0FSy4dkoF7jWoPU');
+        const spOpenBtn = document.getElementById('sp-open-app-btn');
+        if (spOpenBtn) spOpenBtn.href = targetSpotifyUrl;
+        const miniSpOpenBtn = document.getElementById('mini-sp-open-btn');
+        if (miniSpOpenBtn) miniSpOpenBtn.href = targetSpotifyUrl;
+
+        document.getElementById('hero-sp-thumb').innerHTML = renderEpisodeThumbnailHTML(ep);
+
+        if (ep.youtubeAudioId) {
+          audioEl.pause();
+          audioEl.removeAttribute('src');
+          if (bgYtReady && bgYtPlayer) {
+            if (autoPlay) {
+              bgYtPlayer.loadVideoById({ videoId: ep.youtubeAudioId, startSeconds: 0 });
+              bgYtPlayer.setPlaybackRate(playbackSpeed);
+              bgYtPlayer.playVideo();
+            } else {
+              bgYtPlayer.cueVideoById({ videoId: ep.youtubeAudioId, startSeconds: 0 });
+            }
+          } else {
+            pendingBgYtAction = { videoId: ep.youtubeAudioId, autoPlay };
+          }
+          isPlaying = !!autoPlay;
+        } else {
+          if (bgYtReady && bgYtPlayer && typeof bgYtPlayer.pauseVideo === 'function') {
+            bgYtPlayer.pauseVideo();
+          }
+          if (ep.audioUrl) {
+            audioEl.src = ep.audioUrl;
+            audioEl.currentTime = 0;
+            audioEl.playbackRate = playbackSpeed;
+          } else {
+            audioEl.removeAttribute('src');
+          }
+
+          if (autoPlay) {
+            isPlaying = true;
+            if (ep.audioUrl) {
+              audioEl.play().catch(() => {});
+            }
+          } else {
+            isPlaying = false;
+          }
+        }
+
+        syncPlayIcons();
+        document.getElementById('hero-sp-thumb').innerHTML = renderEpisodeThumbnailHTML(ep);
+        renderWaveform();
+      }
+
+      renderFeed();
+    }
+
+    function playEpisodeById(id) {
+      const ep = episodes.find(e => e.id === id);
+      if (!ep) return;
+
+      if (ep.sourceType === 'youtube') {
+        loadEpisodeIntoPlayer(ep, true);
+        scrollToPlayerSection();
+        return;
+      }
+
+      if (activeEpisode && activeEpisode.id === id) {
+        if (!isPlaying) {
+          togglePlay();
+        }
+      } else {
+        loadEpisodeIntoPlayer(ep, true);
+      }
+      scrollToPlayerSection();
+    }
+
+    function togglePlay() {
+      if (!activeEpisode || activeEpisode.sourceType === 'youtube') return;
+
+      isPlaying = !isPlaying;
+      if (activeEpisode.youtubeAudioId && bgYtReady && bgYtPlayer) {
+        if (isPlaying) {
+          bgYtPlayer.setPlaybackRate(playbackSpeed);
+          bgYtPlayer.playVideo();
+        } else {
+          bgYtPlayer.pauseVideo();
+        }
+      } else if (activeEpisode.audioUrl) {
+        if (isPlaying) audioEl.play().catch(() => {});
+        else audioEl.pause();
+      }
+
+      syncPlayIcons();
+      document.getElementById('hero-sp-thumb').innerHTML = renderEpisodeThumbnailHTML(activeEpisode);
+      renderFeed();
+    }
+
+    function skipSeconds(delta) {
+      if (!activeEpisode || activeEpisode.sourceType === 'youtube') return;
+      currentSec = Math.max(0, Math.min(activeEpisode.durationSec, currentSec + delta));
+      if (activeEpisode.youtubeAudioId && bgYtReady && bgYtPlayer && typeof bgYtPlayer.seekTo === 'function') {
+        bgYtPlayer.seekTo(currentSec, true);
+      } else if (activeEpisode.audioUrl && audioEl.src) {
+        audioEl.currentTime = currentSec;
+      }
+      renderWaveform();
+    }
+
+    function cycleSpeed() {
+      if (!activeEpisode || activeEpisode.sourceType === 'youtube') return;
+      const speeds = [1.0, 1.25, 1.5, 2.0];
+      playbackSpeed = speeds[(speeds.indexOf(playbackSpeed) + 1) % speeds.length];
+      audioEl.playbackRate = playbackSpeed;
+      if (bgYtReady && bgYtPlayer && typeof bgYtPlayer.setPlaybackRate === 'function') {
+        bgYtPlayer.setPlaybackRate(playbackSpeed);
+      }
+      const label = `${playbackSpeed.toFixed(playbackSpeed % 1 === 0 ? 1 : 2)}x`;
+      document.getElementById('speed-btn').textContent = label;
+      document.getElementById('mini-speed-btn').textContent = label;
+    }
+
+    function scrollToPlayerSection() {
+      const playerHero = document.getElementById('player-hero');
+      if (!playerHero) return;
+      const headerOffset = 90; // altura do header sticky (80px) + respiro (10px)
+      const elementPosition = playerHero.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({
+        top: Math.max(0, elementPosition - headerOffset),
+        behavior: 'smooth'
+      });
+    }
+
+    function setFilterCategory(cat) {
+      currentCategory = cat;
+      currentPage = 1;
+      renderCategoryFilters();
+
+      const matchingEpisodes = cat === 'all' ? episodes : episodes.filter(ep => ep.category === cat);
+      if (matchingEpisodes.length > 0 && (!activeEpisode || (cat !== 'all' && activeEpisode.category !== cat))) {
+        loadEpisodeIntoPlayer(matchingEpisodes[0], false);
+      }
+      renderFeed();
+    }
+
+    function selectHeroProgram(prog) {
+      [
+        { id: 'hero-prog-sl', match: 'Startup Life' },
+        { id: 'hero-prog-vf', match: 'Versão Final (2)' },
+        { id: 'hero-prog-ts', match: 'Trends SL' }
+      ].forEach(item => {
+        const el = document.getElementById(item.id);
+        if (!el) return;
+        if (item.match === prog) {
+          el.className = 'hero-prog-btn px-4 py-2.5 rounded-xl bg-[#0A192F] text-white text-xs sm:text-sm font-medium hover:bg-[#173A5E] transition-all cursor-pointer shadow-xs flex items-center gap-2';
+        } else {
+          el.className = 'hero-prog-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[#0A192F] text-xs sm:text-sm font-medium hover:border-[#0A192F] transition-all cursor-pointer shadow-2xs flex items-center gap-2';
+        }
+      });
+
+      const cardSl = document.getElementById('hero-card-sl');
+      const cardVf = document.getElementById('hero-card-vf');
+      const cardTs = document.getElementById('hero-card-ts');
+
+      if (prog === 'Startup Life') {
+        if (cardSl) { cardSl.style.zIndex = '15'; cardSl.style.transform = 'scale(1.04)'; }
+        if (cardVf) { cardVf.style.zIndex = '5'; cardVf.style.transform = 'rotate(-6deg) scale(0.98)'; }
+        if (cardTs) { cardTs.style.zIndex = '5'; cardTs.style.transform = 'rotate(6deg) scale(0.98)'; }
+        if (feedSource !== 'youtube') {
+          setFeedSource('youtube');
+        }
+        setFilterCategory('Startup Life');
+        const slEpisodes = episodes.filter(ep => ep.category === 'Startup Life');
+        if (slEpisodes.length > 0) {
+          loadEpisodeIntoPlayer(slEpisodes[0], false);
+        }
+      } else if (prog === 'Versão Final (2)') {
+        if (cardVf) { cardVf.style.zIndex = '25'; cardVf.style.transform = 'rotate(0deg) scale(1.08)'; }
+        if (cardSl) { cardSl.style.zIndex = '10'; cardSl.style.transform = 'rotate(4deg) scale(0.96)'; }
+        if (cardTs) { cardTs.style.zIndex = '5'; cardTs.style.transform = 'rotate(8deg) scale(0.92)'; }
+        if (feedSource !== 'spotify') {
+          setFeedSource('spotify');
+        }
+        setFilterCategory('Versão Final (2)');
+        const vfEpisodes = episodes.filter(ep => ep.category === 'Versão Final (2)');
+        if (vfEpisodes.length > 0) {
+          loadEpisodeIntoPlayer(vfEpisodes[0], false);
+        }
+      } else if (prog === 'Fintech Life') {
+        if (feedSource !== 'youtube') {
+          setFeedSource('youtube');
+        }
+        setFilterCategory('Fintech Life');
+        const flEpisodes = episodes.filter(ep => ep.category === 'Fintech Life');
+        if (flEpisodes.length > 0) {
+          loadEpisodeIntoPlayer(flEpisodes[0], false);
+        }
+      } else if (prog === 'Trends SL') {
+        if (cardTs) { cardTs.style.zIndex = '25'; cardTs.style.transform = 'rotate(0deg) scale(1.08)'; }
+        if (cardSl) { cardSl.style.zIndex = '10'; cardSl.style.transform = 'rotate(-4deg) scale(0.96)'; }
+        if (cardVf) { cardVf.style.zIndex = '5'; cardVf.style.transform = 'rotate(-8deg) scale(0.92)'; }
+        if (feedSource !== 'spotify') {
+          setFeedSource('spotify');
+        }
+        setFilterCategory('Startup Life');
+        const slEpisodes = episodes.filter(ep => ep.category === 'Startup Life');
+        if (slEpisodes.length > 0) {
+          loadEpisodeIntoPlayer(slEpisodes[0], false);
+        }
+      }
+
+      scrollToPlayerSection();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      currentPage = 1;
+      renderFeed();
+    }
+
+    function setFeedLayout(layout) {
+      feedLayout = layout;
+      const listBtn = document.getElementById('view-list-btn');
+      const gridBtn = document.getElementById('view-grid-btn');
+
+      if (layout === 'grid') {
+        gridBtn.className = 'p-1.5 rounded-lg bg-white text-[#0A192F] shadow-2xs transition-colors cursor-pointer';
+        listBtn.className = 'p-1.5 rounded-lg text-slate-400 hover:text-[#0A192F] transition-colors cursor-pointer';
+      } else {
+        listBtn.className = 'p-1.5 rounded-lg bg-white text-[#0A192F] shadow-2xs transition-colors cursor-pointer';
+        gridBtn.className = 'p-1.5 rounded-lg text-slate-400 hover:text-[#0A192F] transition-colors cursor-pointer';
+      }
+      updateGridColumns();
+      renderFeed();
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      renderFeed();
+      document.getElementById('feed-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderPagination(totalItems) {
+      const paginationEl = document.getElementById('feed-pagination');
+      const perPage = getEpisodesPerPage();
+      const totalPages = Math.ceil(totalItems / perPage);
+
+      if (totalPages <= 1) {
+        paginationEl.innerHTML = '';
+        paginationEl.classList.add('hidden');
+        return;
+      }
+
+      paginationEl.classList.remove('hidden');
+
+      const prevDisabled = currentPage <= 1;
+      const nextDisabled = currentPage >= totalPages;
+
+      let pageButtonsHTML = '';
+      for (let p = 1; p <= totalPages; p++) {
+        const isCurrent = p === currentPage;
+        pageButtonsHTML += `
+          <button 
+            onclick="goToPage(${p})" 
+            class="w-9 h-9 rounded-xl font-mono-geist text-xs lg:text-sm font-medium transition-colors cursor-pointer ${
+              isCurrent 
+                ? 'bg-[#0A192F] text-white' 
+                : 'text-slate-500 hover:text-[#0A192F] hover:bg-slate-100'
+            }">
+            ${p}
+          </button>
+        `;
+      }
+
+      paginationEl.innerHTML = `
+        <button 
+          onclick="${prevDisabled ? '' : `goToPage(${currentPage - 1})`}" 
+          ${prevDisabled ? 'disabled' : ''}
+          class="px-4 py-2 rounded-xl border border-slate-200 text-xs lg:text-sm font-medium transition-colors ${
+            prevDisabled 
+              ? 'text-slate-300 border-slate-100 cursor-not-allowed' 
+              : 'text-[#0A192F] hover:border-[#0A192F] cursor-pointer'
+          }">
+          ← Anterior
+        </button>
+
+        <div class="flex items-center gap-1.5">
+          ${pageButtonsHTML}
+        </div>
+
+        <button 
+          onclick="${nextDisabled ? '' : `goToPage(${currentPage + 1})`}" 
+          ${nextDisabled ? 'disabled' : ''}
+          class="px-4 py-2 rounded-xl border border-slate-200 text-xs lg:text-sm font-medium transition-colors ${
+            nextDisabled 
+              ? 'text-slate-300 border-slate-100 cursor-not-allowed' 
+              : 'text-[#0A192F] hover:border-[#0A192F] cursor-pointer'
+          }">
+          Próxima →
+        </button>
+      `;
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('episodes-feed-container');
+      const filtered = episodes.filter(ep => {
+        const matchesCat = currentCategory === 'all' || ep.category === currentCategory;
+        const matchesSearch = !searchQuery || 
+          (ep.title || '').toLowerCase().includes(searchQuery) ||
+          (ep.summary || '').toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      const perPage = getEpisodesPerPage();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * perPage;
+      const paginatedItems = filtered.slice(startIdx, startIdx + perPage);
+
+      renderPagination(filtered.length);
+
+      if (paginatedItems.length === 0) {
+        container.innerHTML = `<div class="py-12 text-center col-span-full text-xs lg:text-sm text-slate-400">Nenhum episódio encontrado.</div>`;
+        return;
+      }
+
+      if (feedLayout === 'grid') {
+        const isSpotifyGrid = feedSource === 'spotify';
+        container.innerHTML = paginatedItems.map(ep => {
+          return `
+            <div class="group cursor-pointer" onclick="playEpisodeById(${ep.id})">
+              <div class="mb-2.5">
+                ${renderEpisodeThumbnailHTML(ep)}
+              </div>
+              <div class="flex items-center gap-1.5 font-mono-geist text-[11px] text-slate-400 mb-1 truncate">
+                <span>${ep.date}</span>
+                <span>•</span>
+                <span class="truncate">${ep.program || 'Startup Life'}</span>
+              </div>
+              <h3 class="${isSpotifyGrid ? 'text-xs sm:text-sm lg:text-[15px]' : 'text-sm sm:text-base lg:text-lg'} font-semibold tracking-tight-geist text-[#0A192F] group-hover:text-[#173A5E] leading-snug line-clamp-2">
+                ${ep.title}
+              </h3>
+            </div>
+          `;
+        }).join('');
+      } else {
+        container.innerHTML = paginatedItems.map(ep => {
+          const isSquare = ep.sourceType !== 'youtube';
+          return `
+            <div onclick="playEpisodeById(${ep.id})" class="group py-3 px-4 rounded-2xl hover:bg-[#F8FAFC] transition-colors flex items-center gap-5 cursor-pointer">
+              <div class="${isSquare ? 'w-20' : 'w-32'} shrink-0">
+                ${renderEpisodeThumbnailHTML(ep)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-mono-geist text-xs text-slate-400 mb-1">${ep.date} • ${ep.program || 'Startup Life'}${ep.sourceType !== 'youtube' ? ` • ${ep.duration}` : ''}</div>
+                <h3 class="text-sm sm:text-base lg:text-lg font-semibold tracking-tight-geist text-[#0A192F] group-hover:text-[#173A5E] truncate">
+                  ${ep.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 truncate mt-0.5">${ep.summary}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    try {
+      localStorage.removeItem('sl_font_mode');
+    } catch (e) {}
+
+    applyFeedSourceSelection();
+    syncLiveFeedFromAPI();
+  </script>
+</body>
+</html>
