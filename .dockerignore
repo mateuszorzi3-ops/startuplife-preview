@@ -1,0 +1,9 @@
+.git
+.gitignore
+.dockerignore
+*.bat
+*.sh
+*.zip
+README.md
+node_modules
+npm-debug.log
