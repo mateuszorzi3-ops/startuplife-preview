@@ -3,7 +3,7 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = process.env.PORT || 8080;
+const PORT = parseInt(process.env.PORT, 10) || 8080;
 
 function fetchUrl(url, redirectCount = 0) {
   return new Promise((resolve, reject) => {
@@ -700,6 +700,10 @@ let cachedFeed = null;
 let lastFetchTime = 0;
 
 const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -712,6 +716,12 @@ const MIME_TYPES = {
 
 const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
+
+  // Cloud Run Health Check endpoint
+  if (req.url === '/health' || req.url === '/_ah/health' || req.url === '/ping') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('OK');
+  }
 
   if (req.url.startsWith('/assets/')) {
     const rawPath = req.url.split('?')[0].replace('/assets/', '');
