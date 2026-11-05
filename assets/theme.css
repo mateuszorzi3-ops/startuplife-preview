@@ -208,3 +208,14 @@ html.theme-dark ::-webkit-scrollbar-thumb {
 html.theme-dark ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
+
+
+html.theme-dark a.bg-\[\#F8FAFC\] {
+  background-color: #0F1E36 !important;
+  border-color: rgba(51, 65, 85, 0.7) !important;
+  color: #F1F5F9 !important;
+}
+html.theme-dark a.bg-\[\#F8FAFC\]:hover {
+  border-color: #3B82F6 !important;
+  color: #FFFFFF !important;
+}
