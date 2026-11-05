@@ -348,7 +348,7 @@
               id="hero-card-vf" 
               onclick="selectHeroProgram('Versão Final (2)')"
               title="Programa: Versão Final (2)"
-              class="group absolute -left-2 sm:-left-8 top-6 sm:top-8 w-60 h-60 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] rounded-2xl overflow-hidden shadow-2xl -rotate-6 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20 cursor-pointer"
+              class="group absolute -left-2 sm:-left-8 top-6 sm:top-8 w-60 h-60 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] rounded-2xl overflow-hidden shadow-2xl -rotate-6 transition-all duration-500 ease-out hover:rotate-0 hover:scale-105 hover:z-20 cursor-pointer"
             >
               <img src="assets/cover-versaofinal.jpg" alt="Versão Final 2 Capa" width="320" height="320" loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
@@ -364,7 +364,7 @@
               id="hero-card-ts" 
               onclick="selectHeroProgram('Trends SL')"
               title="Programa: Trends SL"
-              class="group absolute -right-2 sm:-right-8 top-6 sm:top-8 w-60 h-60 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] rounded-2xl overflow-hidden shadow-2xl rotate-6 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20 cursor-pointer"
+              class="group absolute -right-2 sm:-right-8 top-6 sm:top-8 w-60 h-60 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] rounded-2xl overflow-hidden shadow-2xl rotate-6 transition-all duration-500 ease-out hover:rotate-0 hover:scale-105 hover:z-20 cursor-pointer"
             >
               <img src="assets/cover-trendssl.png?v=3" alt="Trends SL Capa" width="320" height="320" loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
@@ -380,7 +380,7 @@
               id="hero-card-sl" 
               onclick="selectHeroProgram('Startup Life')"
               title="Programa: Startup Life"
-              class="relative z-10 w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer"
+              class="relative z-10 w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-3xl overflow-hidden shadow-2xl transition-all duration-500 ease-out hover:scale-105 cursor-pointer"
             >
               <img src="assets/cover-startuplife.jpg" alt="Startup Life Capa Principal" width="360" height="360" fetchpriority="high" decoding="async" class="w-full h-full object-cover" />
               <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between">
@@ -1659,6 +1659,8 @@
       renderFeed();
     }
 
+    var heroScrollTimeout = null;
+
     function selectHeroProgram(prog) {
       [
         { id: 'hero-prog-sl', match: 'Startup Life' },
@@ -1678,10 +1680,11 @@
       const cardVf = document.getElementById('hero-card-vf');
       const cardTs = document.getElementById('hero-card-ts');
 
+      // Animação 3D do baralho de capas no Hero (rotaciona e traz à frente com destaque)
       if (prog === 'Startup Life') {
-        if (cardSl) { cardSl.style.zIndex = '15'; cardSl.style.transform = 'scale(1.04)'; }
-        if (cardVf) { cardVf.style.zIndex = '5'; cardVf.style.transform = 'rotate(-6deg) scale(0.98)'; }
-        if (cardTs) { cardTs.style.zIndex = '5'; cardTs.style.transform = 'rotate(6deg) scale(0.98)'; }
+        if (cardSl) { cardSl.style.zIndex = '25'; cardSl.style.transform = 'scale(1.06) rotate(0deg)'; cardSl.style.opacity = '1'; }
+        if (cardVf) { cardVf.style.zIndex = '5'; cardVf.style.transform = 'rotate(-6deg) scale(0.96)'; cardVf.style.opacity = '0.9'; }
+        if (cardTs) { cardTs.style.zIndex = '5'; cardTs.style.transform = 'rotate(6deg) scale(0.96)'; cardTs.style.opacity = '0.9'; }
         if (feedSource !== 'youtube') {
           setFeedSource('youtube');
         }
@@ -1691,9 +1694,9 @@
           loadEpisodeIntoPlayer(slEpisodes[0], false);
         }
       } else if (prog === 'Versão Final (2)') {
-        if (cardVf) { cardVf.style.zIndex = '25'; cardVf.style.transform = 'rotate(0deg) scale(1.08)'; }
-        if (cardSl) { cardSl.style.zIndex = '10'; cardSl.style.transform = 'rotate(4deg) scale(0.96)'; }
-        if (cardTs) { cardTs.style.zIndex = '5'; cardTs.style.transform = 'rotate(8deg) scale(0.92)'; }
+        if (cardVf) { cardVf.style.zIndex = '25'; cardVf.style.transform = 'scale(1.06) rotate(0deg)'; cardVf.style.opacity = '1'; }
+        if (cardSl) { cardSl.style.zIndex = '10'; cardSl.style.transform = 'rotate(4deg) scale(0.96)'; cardSl.style.opacity = '0.9'; }
+        if (cardTs) { cardTs.style.zIndex = '5'; cardTs.style.transform = 'rotate(8deg) scale(0.92)'; cardTs.style.opacity = '0.85'; }
         if (feedSource !== 'spotify') {
           setFeedSource('spotify');
         }
@@ -1712,9 +1715,9 @@
           loadEpisodeIntoPlayer(flEpisodes[0], false);
         }
       } else if (prog === 'Trends SL') {
-        if (cardTs) { cardTs.style.zIndex = '25'; cardTs.style.transform = 'rotate(0deg) scale(1.08)'; }
-        if (cardSl) { cardSl.style.zIndex = '10'; cardSl.style.transform = 'rotate(-4deg) scale(0.96)'; }
-        if (cardVf) { cardVf.style.zIndex = '5'; cardVf.style.transform = 'rotate(-8deg) scale(0.92)'; }
+        if (cardTs) { cardTs.style.zIndex = '25'; cardTs.style.transform = 'scale(1.06) rotate(0deg)'; cardTs.style.opacity = '1'; }
+        if (cardSl) { cardSl.style.zIndex = '10'; cardSl.style.transform = 'rotate(-4deg) scale(0.96)'; cardSl.style.opacity = '0.9'; }
+        if (cardVf) { cardVf.style.zIndex = '5'; cardVf.style.transform = 'rotate(-8deg) scale(0.92)'; cardVf.style.opacity = '0.85'; }
         if (feedSource !== 'spotify') {
           setFeedSource('spotify');
         }
@@ -1725,7 +1728,12 @@
         }
       }
 
-      scrollToPlayerSection();
+      // Primeiro exibe a animação da troca no hero, e em seguida desce suavemente para o player
+      if (heroScrollTimeout) clearTimeout(heroScrollTimeout);
+      const isViewingHero = window.pageYOffset < 500;
+      heroScrollTimeout = setTimeout(function () {
+        scrollToPlayerSection();
+      }, isViewingHero ? 700 : 50);
     }
 
     function handleSearch(val) {
