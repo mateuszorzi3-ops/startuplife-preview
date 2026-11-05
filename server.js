@@ -750,6 +750,18 @@ function sendCompressedResponse(req, res, statusCode, headers, body) {
 const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
 
+  // Defense in depth: rewrite or redirect any requests with /hosts/ prefix
+  if (req.url.startsWith('/hosts/index.html')) {
+    res.writeHead(302, { Location: '/' });
+    return res.end();
+  }
+  if (req.url.startsWith('/hosts/assets/')) {
+    req.url = req.url.replace('/hosts/assets/', '/assets/');
+  }
+  if (req.url.startsWith('/hosts/api/')) {
+    req.url = req.url.replace('/hosts/api/', '/api/');
+  }
+
   // Cloud Run Health Check
   if (req.url === '/health' || req.url === '/_ah/health' || req.url === '/ping') {
     return sendCompressedResponse(req, res, 200, { 'Content-Type': 'text/plain; charset=utf-8' }, 'OK');
@@ -839,7 +851,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Dark Mode Route
-  if (req.url === '/dark' || req.url === '/dark.html' || req.url.startsWith('/dark?') || req.url.startsWith('/dark/')) {
+  if (req.url === '/dark' || req.url === '/dark.html' || req.url.startsWith('/dark?') || req.url === '/dark/') {
     const darkPath = path.join(__dirname, 'dark.html');
     return fs.readFile(darkPath, (err, content) => {
       if (err) {
@@ -854,7 +866,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Hosts Route
-  if (req.url === '/hosts' || req.url === '/hosts.html' || req.url.startsWith('/hosts?') || req.url.startsWith('/hosts/')) {
+  if (req.url === '/hosts' || req.url === '/hosts.html' || req.url.startsWith('/hosts?') || req.url === '/hosts/') {
     const hostsPath = path.join(__dirname, 'hosts.html');
     return fs.readFile(hostsPath, (err, content) => {
       if (err) {
