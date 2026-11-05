@@ -324,7 +324,9 @@
       if (typeof window.setFeedSource === 'function') {
         window.setFeedSource(source);
       }
-      scrollToHash('#feed-section');
+      if (window.pageYOffset > 400) {
+        scrollToHash('#feed-section');
+      }
     }
   };
 

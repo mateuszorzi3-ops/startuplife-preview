@@ -827,7 +827,7 @@
   </main>
 
 
-  <footer class="pt-8 pb-6 bg-white text-slate-500 text-xs border-t border-slate-100">
+  <footer class="pt-8 pb-32 sm:pb-28 lg:pb-32 bg-white text-slate-500 text-xs border-t border-slate-100">
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-6 border-b border-slate-100">
         <div class="space-y-3">
@@ -1248,10 +1248,9 @@
 
       const matchingEpisodes = currentCategory === 'all' ? episodes : episodes.filter(ep => ep.category === currentCategory);
       const initialEp = matchingEpisodes.length > 0 ? matchingEpisodes[0] : episodes[0];
-      if (initialEp && !activeEpisode) {
-        loadEpisodeIntoPlayer(initialEp, false);
-      } else if (activeEpisode) {
-        syncHeroWithActiveEpisode(activeEpisode);
+      if (initialEp) {
+        // Atualiza automaticamente o player para o programa do feed selecionado (Spotify ou YouTube)
+        loadEpisodeIntoPlayer(initialEp, isPlaying);
       }
       renderFeed();
       syncPlayIcons();
@@ -1576,8 +1575,8 @@
       renderCategoryFilters();
 
       const matchingEpisodes = cat === 'all' ? episodes : episodes.filter(ep => ep.category === cat);
-      if (matchingEpisodes.length > 0 && (!activeEpisode || (cat !== 'all' && activeEpisode.category !== cat))) {
-        loadEpisodeIntoPlayer(matchingEpisodes[0], false);
+      if (matchingEpisodes.length > 0) {
+        loadEpisodeIntoPlayer(matchingEpisodes[0], isPlaying);
       }
       renderFeed();
     }
