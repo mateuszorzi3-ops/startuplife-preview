@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Startup Life — Dark & Light Theme System
+   ========================================================================== */
+
+:root {
+  --sl-bg-page: #FFFFFF;
+  --sl-text-primary: #0A192F;
+  --sl-text-secondary: #475569;
+  --sl-text-muted: #64748B;
+  --sl-border-subtle: #E2E8F0;
+  --sl-card-bg: #FFFFFF;
+  --sl-hero-bg: #F8FAFC;
+}
+
+/* Dark Theme Variables & Styles */
+html.theme-dark {
+  color-scheme: dark;
+  --sl-bg-page: #050B14;
+  --sl-text-primary: #F8FAFC;
+  --sl-text-secondary: #CBD5E1;
+  --sl-text-muted: #94A3B8;
+  --sl-border-subtle: rgba(51, 65, 85, 0.7);
+  --sl-card-bg: #0B1628;
+  --sl-hero-bg: #081220;
+}
+
+/* Base Body Styles */
+html.theme-dark body {
+  background-color: var(--sl-bg-page) !important;
+  color: var(--sl-text-primary) !important;
+}
+
+/* Logos switching */
+html.theme-dark .logo-light {
+  display: none !important;
+}
+html.theme-dark .logo-dark {
+  display: block !important;
+}
+html:not(.theme-dark) .logo-dark {
+  display: none !important;
+}
+html:not(.theme-dark) .logo-light {
+  display: block !important;
+}
+
+/* Header */
+html.theme-dark header {
+  background-color: rgba(5, 11, 20, 0.94) !important;
+  border-bottom-color: rgba(30, 41, 59, 0.8) !important;
+}
+html.theme-dark header nav a {
+  color: #94A3B8 !important;
+}
+html.theme-dark header nav a:hover,
+html.theme-dark header nav a.active {
+  color: #FFFFFF !important;
+}
+
+/* Background overrides in Dark Mode */
+html.theme-dark .bg-white {
+  background-color: #0B1628 !important;
+}
+html.theme-dark .bg-\[\#F8FAFC\] {
+  background-color: #081220 !important;
+}
+html.theme-dark .bg-slate-50 {
+  background-color: #0B1628 !important;
+}
+html.theme-dark .bg-slate-100 {
+  background-color: #132238 !important;
+}
+
+/* Borders */
+html.theme-dark .border-slate-100,
+html.theme-dark .border-slate-200,
+html.theme-dark .border-slate-200\/90,
+html.theme-dark .border-slate-200\/80,
+html.theme-dark .border-slate-200\/70 {
+  border-color: rgba(51, 65, 85, 0.6) !important;
+}
+
+/* Typography Overrides */
+html.theme-dark .text-\[\#0A192F\],
+html.theme-dark h1,
+html.theme-dark h2,
+html.theme-dark h3 {
+  color: #F8FAFC !important;
+}
+html.theme-dark .text-slate-700,
+html.theme-dark .text-slate-600 {
+  color: #CBD5E1 !important;
+}
+html.theme-dark .text-slate-500 {
+  color: #94A3B8 !important;
+}
+html.theme-dark .text-slate-400 {
+  color: #64748B !important;
+}
+
+/* Card Articles & Boxes */
+html.theme-dark article.bg-white,
+html.theme-dark div.bg-white.rounded-3xl,
+html.theme-dark div.bg-white.rounded-2xl {
+  background-color: #0B1628 !important;
+  border-color: rgba(51, 65, 85, 0.7) !important;
+}
+html.theme-dark article.bg-white:hover {
+  border-color: rgba(59, 130, 246, 0.5) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Fast-Facts Box & Micro Metadata */
+html.theme-dark .bg-\[\#F8FAFC\].rounded-xl {
+  background-color: #070F1E !important;
+  border-color: rgba(51, 65, 85, 0.6) !important;
+}
+html.theme-dark .bg-\[\#F8FAFC\].rounded-xl .text-slate-400 {
+  color: #64748B !important;
+}
+html.theme-dark .bg-\[\#F8FAFC\].rounded-xl .text-\[\#0A192F\] {
+  color: #F1F5F9 !important;
+}
+
+/* Pills & Tags */
+html.theme-dark span.bg-\[\#F8FAFC\] {
+  background-color: #0F1E36 !important;
+  border-color: rgba(51, 65, 85, 0.7) !important;
+  color: #CBD5E1 !important;
+}
+
+/* Feed Search Input & Buttons */
+html.theme-dark input#search-input {
+  background-color: #0B1628 !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+  color: #FFFFFF !important;
+}
+html.theme-dark #program-filters button {
+  background-color: #0B1628 !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+  color: #94A3B8 !important;
+}
+html.theme-dark #program-filters button:hover {
+  border-color: #3B82F6 !important;
+  color: #FFFFFF !important;
+}
+html.theme-dark #program-filters button.active,
+html.theme-dark #program-filters button[class*="bg-[#0A192F]"] {
+  background-color: #2563EB !important;
+  border-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+/* Feed Grid Cards */
+html.theme-dark .group.rounded-2xl {
+  border-color: rgba(51, 65, 85, 0.5) !important;
+}
+html.theme-dark .group.rounded-2xl:hover {
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+/* Hover effects */
+html.theme-dark .hover\:bg-slate-100:hover {
+  background-color: #132238 !important;
+}
+html.theme-dark .hover\:bg-\[\#F8FAFC\]:hover {
+  background-color: #081220 !important;
+}
+
+/* Footer */
+html.theme-dark footer {
+  background-color: #050B14 !important;
+  border-top-color: rgba(30, 41, 59, 0.8) !important;
+}
+html.theme-dark footer .text-slate-600 {
+  color: #94A3B8 !important;
+}
+html.theme-dark footer a:hover {
+  color: #FFFFFF !important;
+}
+
+/* Theme Toggle Button icon states */
+html.theme-dark #theme-sun-icon {
+  display: block !important;
+}
+html.theme-dark #theme-moon-icon {
+  display: none !important;
+}
+html:not(.theme-dark) #theme-sun-icon {
+  display: none !important;
+}
+html:not(.theme-dark) #theme-moon-icon {
+  display: block !important;
+}
+
+/* Scrollbars */
+html.theme-dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html.theme-dark ::-webkit-scrollbar-track {
+  background: #050B14;
+}
+html.theme-dark ::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+html.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

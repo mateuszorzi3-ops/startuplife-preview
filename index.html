@@ -183,6 +183,18 @@
       width: 100%;
     }
   </style>
+  <link rel="stylesheet" href="assets/theme.css" />
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sl_theme');
+      var isDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (isDark) {
+        document.documentElement.classList.add('theme-dark');
+      } else {
+        document.documentElement.classList.remove('theme-dark');
+      }
+    })();
+  </script>
   <script src="assets/feed-data.js"></script>
 </head>
 <body class="bg-white text-[#0A192F] selection:bg-[#0A192F] selection:text-white">
@@ -200,7 +212,8 @@
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24 h-20 flex items-center justify-between">
       <div class="flex items-center gap-10 lg:gap-12">
         <a href="#" class="flex items-center">
-          <img src="assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
+          <img src="assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-light h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
+          <img src="assets/logo.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-dark h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
         </a>
 
         <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-xs lg:text-sm font-medium text-slate-500">
@@ -246,16 +259,30 @@
         </div>
 
         <!-- Dark Mode Toggle (sem frame, sem texto, à direita do YouTube) -->
-        <a 
-          href="dark.html" 
-          title="Modo Escuro" 
-          aria-label="Ativar Modo Escuro"
+        <button 
+          id="theme-toggle-btn" 
+          onclick="toggleTheme()" 
+          title="Alternar entre modo claro e escuro" 
+          aria-label="Alternar entre modo claro e escuro"
           class="p-2 text-slate-500 hover:text-[#0A192F] transition-colors cursor-pointer flex items-center justify-center group"
         >
-          <svg class="w-5 h-5 fill-none stroke-current transition-transform group-hover:scale-110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <!-- Moon icon (light mode) -->
+          <svg id="theme-moon-icon" class="w-5 h-5 fill-none stroke-current transition-transform group-hover:scale-110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-        </a>
+          <!-- Sun icon (dark mode) -->
+          <svg id="theme-sun-icon" class="w-5 h-5 fill-none stroke-current text-amber-400 transition-transform group-hover:scale-110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
@@ -322,7 +349,7 @@
               title="Programa: Trends SL"
               class="group absolute -right-2 sm:-right-8 top-6 sm:top-8 w-60 h-60 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] rounded-2xl overflow-hidden shadow-2xl rotate-6 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20 cursor-pointer"
             >
-              <img src="assets/cover-trendssl.png?v=2" alt="Trends SL Capa" width="320" height="320" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <img src="assets/cover-trendssl.png?v=3" alt="Trends SL Capa" width="320" height="320" loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
               <div class="absolute bottom-3 left-3 right-3 flex items-center justify-end">
                 <span class="px-2.5 py-1 rounded-md bg-[#0A192F]/90 text-white font-mono-geist text-[11px] font-medium backdrop-blur-xs shadow-xs">
@@ -617,7 +644,7 @@
         <div onclick="selectHeroProgram('Trends SL')" class="bg-white border border-slate-200/80 hover:border-[#0A192F] rounded-2xl p-6 lg:p-7 transition-all cursor-pointer flex flex-col justify-between group shadow-2xs hover:shadow-md">
           <div>
             <div class="aspect-square w-full rounded-2xl overflow-hidden mb-5 bg-[#0A192F] shadow-sm">
-              <img src="assets/cover-trendssl.png?v=2" alt="Trends SL" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/cover-trendssl.png?v=3" alt="Trends SL" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-base lg:text-lg font-semibold text-[#0A192F] group-hover:text-blue-600 transition-colors">Trends SL</span>
@@ -879,6 +906,7 @@
     </div>
   </div>
 
+  <script src="assets/player-core.js"></script>
   <script>
     function generateStudioThumbDataUri(ep, aspect = '1:1') {
       const w = aspect === '1:1' ? 400 : 480;

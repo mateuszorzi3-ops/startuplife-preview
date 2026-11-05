@@ -188,9 +188,29 @@
       letter-spacing: -0.04em;
     }
   </style>
+  <link rel="stylesheet" href="assets/theme.css" />
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sl_theme');
+      var isDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (isDark) {
+        document.documentElement.classList.add('theme-dark');
+      } else {
+        document.documentElement.classList.remove('theme-dark');
+      }
+    })();
+  </script>
+  <script src="assets/feed-data.js"></script>
 </head>
 <body class="bg-white text-[#0A192F] selection:bg-[#0A192F] selection:text-white">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-xl focus:shadow-lg focus:outline-none">Pular para o conteúdo principal</a>
+
+  <!-- Audio element (Real Audio Stream) -->
+  <audio id="real-podcast-audio" preload="none"></audio>
+  <div class="fixed -left-[9999px] -top-[9999px] w-px h-px overflow-hidden pointer-events-none opacity-0" aria-hidden="true">
+    <div id="bg-yt-audio-player"></div>
+  </div>
+  <script src="https://www.youtube.com/iframe_api"></script>
 
 
   <!-- Minimal Header (Consistent with Main Site) -->
@@ -200,7 +220,8 @@
       <div class="flex items-center gap-10 lg:gap-14">
         <!-- Logo -->
         <a href="index.html" class="flex items-center gap-3 shrink-0" title="Voltar para a página inicial">
-          <img src="assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
+          <img src="assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-light h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
+          <img src="assets/logo.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-dark h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
         </a>
 
         <!-- Navigation Links -->
@@ -215,6 +236,31 @@
 
       <!-- Quick Back & Channels CTA -->
       <div class="flex items-center gap-2.5">
+        <button 
+          id="theme-toggle-btn" 
+          onclick="toggleTheme()" 
+          title="Alternar entre modo claro e escuro" 
+          aria-label="Alternar entre modo claro e escuro"
+          class="p-2 text-slate-500 hover:text-[#0A192F] transition-colors cursor-pointer flex items-center justify-center group"
+        >
+          <!-- Moon icon (light mode) -->
+          <svg id="theme-moon-icon" class="w-5 h-5 fill-none stroke-current transition-transform group-hover:scale-110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun icon (dark mode) -->
+          <svg id="theme-sun-icon" class="w-5 h-5 fill-none stroke-current text-amber-400 transition-transform group-hover:scale-110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
         <a 
           href="index.html" 
           class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 text-xs lg:text-sm font-medium text-slate-600 hover:text-[#0A192F] hover:border-[#0A192F] transition-all"
@@ -289,8 +335,8 @@
   </section>
 
   <!-- Main Hosts Section: Side-by-Side (Photo Left, Extensive Text Right) -->
-  <main class="pt-6 pb-16 lg:pt-8 lg:pb-20">
-    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24 space-y-16 lg:space-y-24">
+  <div class="pt-6 pb-12 lg:pt-8 lg:pb-16">
+    <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24 space-y-8 lg:space-y-12">
 
       <!-- ===================================================================== -->
       <!-- HOST 1: LAYON LOPES                                                  -->
@@ -640,7 +686,7 @@
       <!-- ===================================================================== -->
       <!-- SEÇÃO: DIRETORIA DE PRODUÇÃO & APRESENTAÇÃO TRENDS SL (LADO A LADO)  -->
       <!-- ===================================================================== -->
-      <section id="producao-e-trends" class="pt-10 border-t border-slate-200/90">
+      <section id="producao-e-trends" class="pt-6 border-t border-slate-200/90">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
 
           <!-- CARD 1: MATEUS ZORZI -->
@@ -735,7 +781,7 @@
       </section>
 
     </div>
-  </main>
+  </div>
 
   <!-- CTA Box: Sugerir pauta ou Convidado -->
   <section class="py-12 bg-[#F8FAFC] border-y border-slate-200/80">
@@ -770,7 +816,6 @@
   </section>
 
   <!-- Footer (Clean & Unified) -->
-  </main>
 
 
   <footer class="pt-16 pb-12 bg-white text-slate-500 text-xs">
@@ -778,7 +823,8 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12 border-b border-slate-100">
         
         <div class="space-y-3">
-          <img src="assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="h-7 w-auto object-contain" fetchpriority="high" />
+          <img src="assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-light h-7 w-auto object-contain" fetchpriority="high" />
+          <img src="assets/logo.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-dark h-7 w-auto object-contain" fetchpriority="high" />
           <p class="text-slate-400 max-w-md text-xs sm:text-sm">
             O seu podcast sobre negócios, tecnologia e inovação. Uma iniciativa Silva Lopes Advogados.
           </p>
@@ -805,5 +851,77 @@
     </div>
   </footer>
 
+
+  <!-- Sticky Bottom Player Bar -->
+  <div id="sticky-mini-player" class="fixed bottom-0 inset-x-0 z-40 bg-[#0A192F] text-white border-t border-white/10 shadow-2xl">
+    <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-16 2xl:px-24 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6">
+      
+      <!-- Left: Mini Thumb + Title -->
+      <div class="flex items-center gap-3 min-w-0 w-full sm:w-1/4">
+        <img id="mini-ep-thumb" src="assets/cover-startuplife.jpg" alt="" class="w-10 h-10 rounded-lg object-cover bg-slate-800 shrink-0 border border-white/10" />
+        <div class="min-w-0 flex-1">
+          <div id="mini-ep-program" class="font-mono-geist text-[10px] text-blue-300 uppercase truncate">Startup Life</div>
+          <div id="mini-ep-title" class="text-xs sm:text-sm font-medium text-white truncate">Carregando episódio...</div>
+        </div>
+      </div>
+
+      <!-- Center: -15 / Play / +15 + Interactive Timeline -->
+      <div class="flex flex-col items-center w-full sm:flex-1 max-w-2xl gap-1.5">
+        <div class="flex items-center gap-3">
+          <button onclick="skipSeconds(-15)" class="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-mono-geist text-xs transition-colors cursor-pointer">
+            -15
+          </button>
+
+          <button onclick="togglePlay()" class="w-8 h-8 rounded-lg bg-white text-[#0A192F] hover:bg-slate-100 flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer">
+            <svg id="mini-play-icon" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+
+          <button onclick="skipSeconds(15)" class="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-mono-geist text-xs transition-colors cursor-pointer">
+            +15
+          </button>
+        </div>
+
+        <!-- Timeline with what has already passed -->
+        <div class="w-full flex items-center gap-3">
+          <span id="mini-current-time" class="font-mono-geist text-[11px] text-blue-300 w-10 text-right shrink-0">00:00</span>
+          
+          <div class="relative flex-1 h-2 bg-white/15 rounded-full cursor-pointer group flex items-center" onclick="scrubFromStickyBar(event)">
+            <!-- Elapsed Bar -->
+            <div id="mini-progress-bar" class="h-full bg-blue-400 rounded-full relative transition-all duration-150" style="width: 0%">
+              <div class="w-3 h-3 rounded-full bg-white shadow-md absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2"></div>
+            </div>
+          </div>
+
+          <span id="mini-total-time" class="font-mono-geist text-[11px] text-slate-400 w-10 shrink-0">45:00</span>
+        </div>
+      </div>
+
+      <!-- Right: Speed Control & Continue on Spotify -->
+      <div class="hidden sm:flex items-center justify-end gap-2 w-auto sm:w-1/4 shrink-0">
+        <button id="mini-speed-btn" onclick="cycleSpeed()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-mono-geist text-xs text-white transition-colors cursor-pointer">
+          1.0x
+        </button>
+        <a
+          id="mini-sp-open-btn"
+          href="https://open.spotify.com/show/1a13foC0FSy4dkoF7jWoPU"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Continuar ouvindo no Spotify"
+          class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 fill-[#1DB954] shrink-0" viewBox="0 0 24 24">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+          <span class="hidden lg:inline">No Spotify</span>
+          <span class="text-white/60 text-[11px]">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="assets/player-core.js"></script>
 </body>
 </html>
