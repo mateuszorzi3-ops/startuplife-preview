@@ -182,6 +182,16 @@
       aspect-ratio: 16 / 9;
       width: 100%;
     }
+
+    /* Posicionamento preciso das âncoras no limite das seções, compensando o header sticky */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    section[id], article[id], div[id].scroll-target {
+      scroll-margin-top: 80px;
+    }
   </style>
   <link rel="stylesheet" href="/assets/theme.css?v=5" />
   <script>
@@ -297,7 +307,7 @@
   <main id="main-content">
 
   <!-- Seção Hero (Opção 5: Vitrine / Stack 3D de Capas dos Programas) -->
-  <section id="hero" class="py-6 lg:py-8 bg-[#F8FAFC] border-b border-slate-200/80">
+  <section id="hero" class="py-6 lg:py-8 bg-[#F8FAFC] border-b border-slate-200/80 scroll-mt-20">
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         
@@ -391,7 +401,7 @@
   </section>
 
   <!-- Clean Home Player Section -->
-  <section id="player-hero" class="pt-2 pb-6 border-b border-slate-100 scroll-mt-24">
+  <section id="player-hero" class="pt-2 pb-6 border-b border-slate-100 scroll-mt-20">
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
 
       <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200/70 p-5 sm:p-6 lg:p-8">
@@ -501,7 +511,7 @@
   </section>
 
   <!-- Clean Feed Section (Paginated: 9 episodes per page) -->
-  <section id="feed-section" class="py-6 lg:py-8 border-b border-slate-100">
+  <section id="feed-section" class="py-6 lg:py-8 border-b border-slate-100 scroll-mt-20">
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
       
       <!-- Filter & Search Bar -->
@@ -551,7 +561,7 @@
   </section>
 
   <!-- SEÇÃO SOBRE -->
-  <section id="sobre" class="py-8 lg:py-12 border-b border-slate-100">
+  <section id="sobre" class="py-8 lg:py-12 border-b border-slate-100 scroll-mt-20">
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-start">
         
@@ -596,7 +606,7 @@
   </section>
 
   <!-- SEÇÃO PROGRAMAS (Startup Life, Versão Final (2), Trends SL) -->
-  <section id="formatos" class="py-8 lg:py-12 border-b border-slate-100 bg-[#F8FAFC]">
+  <section id="formatos" class="py-8 lg:py-12 border-b border-slate-100 bg-[#F8FAFC] scroll-mt-20">
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
       <div class="mb-5 lg:mb-6">
         <span class="font-mono-geist text-xs lg:text-sm text-slate-400 uppercase tracking-wider block mb-1">Programas</span>
@@ -672,7 +682,7 @@
   </section>
 
   <!-- SEÇÃO HOSTS (Layon Lopes, Lucas Euzébio e Matheus Frozzi com link para a página dedicada) -->
-  <section id="hosts" class="py-8 lg:py-12 border-b border-slate-100">
+  <section id="hosts" class="py-8 lg:py-12 border-b border-slate-100 scroll-mt-20">
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 lg:mb-6">
         <div>
@@ -759,7 +769,7 @@
   <!-- ========================================================================= -->
   <!-- SEÇÃO: PARCERIAS B2B & INDICAÇÃO DE PAUTAS (PROPOSTA & PAUTAS)           -->
   <!-- ========================================================================= -->
-  <section id="parcerias" class="py-8 lg:py-10 bg-[#F8FAFC]">
+  <section id="parcerias" class="py-8 lg:py-10 bg-[#F8FAFC] scroll-mt-20">
     <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24">
       
       <div class="flex items-center gap-2 mb-4 font-mono-geist text-[11px] text-blue-600 uppercase font-semibold">
@@ -1551,10 +1561,11 @@
     function scrollToPlayerSection() {
       const playerHero = document.getElementById('player-hero');
       if (!playerHero) return;
-      const headerOffset = 90; // altura do header sticky (80px) + respiro (10px)
+      const header = document.querySelector('header');
+      const headerOffset = header ? header.getBoundingClientRect().height : 80;
       const elementPosition = playerHero.getBoundingClientRect().top + window.pageYOffset;
       window.scrollTo({
-        top: Math.max(0, elementPosition - headerOffset),
+        top: Math.max(0, Math.round(elementPosition - headerOffset)),
         behavior: 'smooth'
       });
     }
@@ -1665,7 +1676,17 @@
     function goToPage(page) {
       currentPage = page;
       renderFeed();
-      document.getElementById('feed-section').scrollIntoView({ behavior: 'smooth' });
+      if (typeof window.scrollToHash === 'function') {
+        window.scrollToHash('#feed-section');
+      } else {
+        var sec = document.getElementById('feed-section');
+        if (sec) {
+          var header = document.querySelector('header');
+          var h = header ? header.getBoundingClientRect().height : 80;
+          var pos = sec.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({ top: Math.max(0, Math.round(pos - h)), behavior: 'smooth' });
+        }
+      }
     }
 
     function renderPagination(totalItems) {

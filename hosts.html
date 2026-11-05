@@ -187,6 +187,16 @@
     .tracking-display {
       letter-spacing: -0.04em;
     }
+
+    /* Posicionamento preciso das âncoras no limite das seções, compensando o header sticky */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    section[id], article[id], div[id].scroll-target {
+      scroll-margin-top: 80px;
+    }
   </style>
   <link rel="stylesheet" href="/assets/theme.css?v=5" />
   <script>
@@ -237,7 +247,7 @@
           <a href="/#sobre" class="hover:text-[#0A192F] transition-colors">Sobre</a>
           <a href="/#formatos" class="hover:text-[#0A192F] transition-colors">Programas</a>
           <a href="/hosts" class="text-[#0A192F] font-semibold border-b-2 border-[#0A192F] pb-0.5">Hosts</a>
-          <a href="/#ecossistema" class="hover:text-[#0A192F] transition-colors">Canais</a>
+          <a href="/#parcerias" class="hover:text-[#0A192F] transition-colors">Parcerias</a>
         </nav>
       </div>
 
@@ -341,7 +351,7 @@
       <!-- ===================================================================== -->
       <!-- HOST 1: LAYON LOPES                                                  -->
       <!-- ===================================================================== -->
-      <article id="layon-lopes" class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 lg:p-14 shadow-xs hover:border-slate-300 transition-all">
+      <article id="layon-lopes" class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 lg:p-14 shadow-xs hover:border-slate-300 transition-all scroll-mt-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           
           <!-- Left: Large Portrait Photo -->
@@ -467,7 +477,7 @@
       <!-- ===================================================================== -->
       <!-- HOST 2: LUCAS EUZÉBIO                                                -->
       <!-- ===================================================================== -->
-      <article id="lucas-euzebio" class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 lg:p-14 shadow-xs hover:border-slate-300 transition-all">
+      <article id="lucas-euzebio" class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 lg:p-14 shadow-xs hover:border-slate-300 transition-all scroll-mt-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           
           <!-- Left: Large Portrait Photo -->
@@ -590,7 +600,7 @@
       <!-- ===================================================================== -->
       <!-- HOST 3: MATHEUS FROZZI                                               -->
       <!-- ===================================================================== -->
-      <article id="matheus-frozzi" class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 lg:p-14 shadow-xs hover:border-slate-300 transition-all">
+      <article id="matheus-frozzi" class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 lg:p-14 shadow-xs hover:border-slate-300 transition-all scroll-mt-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           
           <!-- Left: Large Portrait Photo -->
@@ -709,11 +719,11 @@
       <!-- ===================================================================== -->
       <!-- SEÇÃO: DIRETORIA DE PRODUÇÃO & APRESENTAÇÃO TRENDS SL (LADO A LADO)  -->
       <!-- ===================================================================== -->
-      <section id="producao-e-trends" class="pt-6 border-t border-slate-200/90">
+      <section id="producao-e-trends" class="pt-6 border-t border-slate-200/90 scroll-mt-20">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
 
           <!-- CARD 1: MATEUS ZORZI -->
-          <article id="mateus-zorzi" class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-8 lg:p-10 shadow-xs hover:border-slate-300 hover:shadow-md transition-all flex flex-col justify-between">
+          <article id="mateus-zorzi" class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-8 lg:p-10 shadow-xs hover:border-slate-300 hover:shadow-md transition-all flex flex-col justify-between scroll-mt-20">
             <div>
               <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 mb-6">
                 <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shadow-md border border-slate-200/80 bg-[#0A192F] shrink-0">
@@ -752,7 +762,7 @@
           </article>
 
           <!-- CARD 2: TIELE PIETRA -->
-          <article id="tiele-pietra" class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-8 lg:p-10 shadow-xs hover:border-slate-300 hover:shadow-md transition-all flex flex-col justify-between">
+          <article id="tiele-pietra" class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-8 lg:p-10 shadow-xs hover:border-slate-300 hover:shadow-md transition-all flex flex-col justify-between scroll-mt-20">
             <div>
               <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 mb-6">
                 <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shadow-md border border-slate-200/80 bg-[#0A192F] shrink-0">

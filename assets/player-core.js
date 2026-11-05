@@ -65,11 +65,20 @@
     var targetId = hash.replace(/^#/, '');
     var el = document.getElementById(targetId);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      var header = document.querySelector('header');
+      var headerHeight = header ? header.getBoundingClientRect().height : 80;
+      var elPosition = el.getBoundingClientRect().top + window.pageYOffset;
+      // Posiciona exatamente no limite superior da seção, compensando a altura exata do header
+      var targetScrollTop = Math.max(0, Math.round(elPosition - headerHeight));
+      window.scrollTo({
+        top: targetScrollTop,
+        behavior: 'smooth'
+      });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
+  window.scrollToHash = scrollToHash;
 
   function updateHeaderNavState(activePath) {
     var isHosts = activePath === '/hosts';
@@ -155,9 +164,11 @@
       }
 
       if (targetHash) {
-        setTimeout(function () {
-          scrollToHash(targetHash);
-        }, 60);
+        requestAnimationFrame(function () {
+          setTimeout(function () {
+            scrollToHash(targetHash);
+          }, 80);
+        });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -313,9 +324,17 @@
       if (typeof window.setFeedSource === 'function') {
         window.setFeedSource(source);
       }
-      var sec = document.getElementById('feed-section');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+      scrollToHash('#feed-section');
     }
   };
+
+  // 5. Initial load with hash alignment
+  if (window.location.hash) {
+    window.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        scrollToHash(window.location.hash);
+      }, 100);
+    });
+  }
 
 })();
