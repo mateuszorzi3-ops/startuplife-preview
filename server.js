@@ -848,7 +848,7 @@ const server = http.createServer(async (req, res) => {
       }
       sendCompressedResponse(req, res, 200, {
         'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400'
+        'Cache-Control': 'no-cache, no-store, must-revalidate'
       }, content);
     });
   }
@@ -863,7 +863,7 @@ const server = http.createServer(async (req, res) => {
       }
       sendCompressedResponse(req, res, 200, {
         'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400'
+        'Cache-Control': 'no-cache, no-store, must-revalidate'
       }, content);
     });
   }
@@ -877,7 +877,7 @@ const server = http.createServer(async (req, res) => {
     }
     sendCompressedResponse(req, res, 200, {
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400'
+      'Cache-Control': 'no-cache, no-store, must-revalidate'
     }, content);
   });
 });
