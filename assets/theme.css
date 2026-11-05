@@ -169,7 +169,7 @@ html.theme-dark .hover\:bg-\[\#F8FAFC\]:hover {
 
 /* Footer */
 footer {
-  padding-bottom: max(3.75rem, env(safe-area-inset-bottom, 0px) + 3rem) !important;
+  padding-bottom: max(5.5rem, env(safe-area-inset-bottom, 0px) + 4.5rem) !important;
 }
 html.theme-dark footer {
   background-color: #050B14 !important;
