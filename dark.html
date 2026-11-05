@@ -269,14 +269,16 @@
           </button>
         </div>
 
-        <!-- Light Mode Toggle (sem frame, sem texto, à direita do YouTube) -->
-        <a 
-          href="index.html" 
-          title="Modo Claro" 
-          aria-label="Ativar Modo Claro"
-          class="p-2 text-slate-400 hover:text-amber-300 transition-colors cursor-pointer flex items-center justify-center group"
+        <!-- Theme Toggle Button (À DIREITA DO YOUTUBE) -->
+        <button 
+          id="theme-toggle-btn" 
+          onclick="toggleTheme()" 
+          title="Alternar entre modo claro e escuro" 
+          aria-label="Alternar entre modo claro e escuro"
+          class="p-2 text-slate-400 hover:text-white transition-colors cursor-pointer flex items-center justify-center group"
         >
-          <svg class="w-5 h-5 fill-none stroke-current transition-transform group-hover:scale-110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <!-- Sun icon (active in dark mode) -->
+          <svg id="theme-sun-icon" class="w-5 h-5 fill-none stroke-current text-amber-400 transition-transform group-hover:scale-110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -287,7 +289,7 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-        </a>
+        </button>
       </div>
     </div>
   </header>
