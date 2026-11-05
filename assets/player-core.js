@@ -313,20 +313,18 @@
 
     var currentPath = getCurrentPath();
     if (currentPath === '/hosts') {
-      // Transition seamlessly to Home and scroll to feed section
-      window.navigateSeamlessly('/#feed-section', function () {
+      // Transition seamlessly to Home and scroll to the player section above
+      window.navigateSeamlessly('/#player-hero', function () {
         if (typeof window.setFeedSource === 'function') {
           window.setFeedSource(source);
         }
       });
     } else {
-      // Already on Home
+      // Already on Home: switch feed source and scroll smoothly to the player section above
       if (typeof window.setFeedSource === 'function') {
         window.setFeedSource(source);
       }
-      if (window.pageYOffset > 400) {
-        scrollToHash('#feed-section');
-      }
+      scrollToHash('#player-hero');
     }
   };
 
