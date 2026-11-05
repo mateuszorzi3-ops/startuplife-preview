@@ -812,7 +812,7 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // Static Assets with immutable long-term caching
+  // Static Assets (no-cache for js/css to prevent stale scripts; immutable for images/fonts)
   if (req.url.startsWith('/assets/')) {
     const rawPath = req.url.split('?')[0].replace('/assets/', '');
     const safePath = path.normalize(rawPath).replace(/^(\.\.[\/\\])+/, '');
@@ -823,9 +823,11 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(404);
         return res.end('Asset not found');
       }
+      const isCode = ext === '.js' || ext === '.css';
+      const cacheControl = isCode ? 'no-cache, no-store, must-revalidate' : 'public, max-age=31536000, immutable';
       sendCompressedResponse(req, res, 200, { 
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-        'Cache-Control': 'public, max-age=31536000, immutable'
+        'Cache-Control': cacheControl
       }, content);
     });
   }

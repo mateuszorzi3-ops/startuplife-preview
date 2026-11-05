@@ -207,7 +207,26 @@
       background: #334155;
     }
   </style>
-  <script src="assets/feed-data.js"></script>
+  <link rel="stylesheet" href="/assets/theme.css?v=5" />
+  <script>
+    window.initTheme = function() {
+      var saved = localStorage.getItem('sl_theme');
+      var isDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (isDark) {
+        document.documentElement.classList.add('theme-dark');
+      } else {
+        document.documentElement.classList.remove('theme-dark');
+      }
+    };
+    window.toggleTheme = function() {
+      var isDark = document.documentElement.classList.toggle('theme-dark');
+      try {
+        localStorage.setItem('sl_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    };
+    window.initTheme();
+  </script>
+  <script src="/assets/feed-data.js?v=5"></script>
 </head>
 <body class="theme-dark bg-[#050B14] text-[#F1F5F9] selection:bg-blue-600 selection:text-white">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-xl focus:shadow-lg focus:outline-none">Pular para o conteúdo principal</a>
