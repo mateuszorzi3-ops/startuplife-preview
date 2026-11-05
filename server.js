@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-const PORT = parseInt(process.env.PORT, 10) || 8080;
+const PORT = parseInt(process.env.PORT, 10) || 3000;
 
 function fetchUrl(url, redirectCount = 0) {
   return new Promise((resolve, reject) => {
