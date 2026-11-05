@@ -437,4 +437,106 @@
     initVolume();
   }
 
+  // 7. Ensure sticky mini player works even on pages without full feed script (e.g. direct load of /hosts)
+  function initStandaloneMiniPlayer() {
+    if (typeof window.togglePlay === 'function') return;
+
+    var audioEl = document.getElementById('real-podcast-audio');
+    if (!audioEl) return;
+
+    var episodes = (window.STATIC_FEED_DATA && window.STATIC_FEED_DATA.spotifyEpisodes) ? window.STATIC_FEED_DATA.spotifyEpisodes : [];
+    if (!episodes.length) return;
+    var activeEp = episodes[0];
+    var isPlaying = false;
+    var currentSec = 0;
+    var playbackSpeed = 1.0;
+
+    function formatTime(sec) {
+      var sTotal = Math.max(0, Math.floor(sec || 0));
+      var m = Math.floor(sTotal / 60);
+      var s = Math.floor(sTotal % 60);
+      return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function updateMiniUI() {
+      var miniCurTime = document.getElementById('mini-current-time');
+      if (miniCurTime) miniCurTime.textContent = formatTime(currentSec);
+      var miniTotalTime = document.getElementById('mini-total-time');
+      if (miniTotalTime) miniTotalTime.textContent = activeEp.duration || formatTime(activeEp.durationSec);
+      var miniProgressBar = document.getElementById('mini-progress-bar');
+      if (miniProgressBar && activeEp.durationSec > 0) {
+        var ratio = Math.min(1, currentSec / activeEp.durationSec);
+        miniProgressBar.style.width = (ratio * 100).toFixed(1) + '%';
+      }
+      var miniIcon = document.getElementById('mini-play-icon');
+      if (miniIcon) {
+        miniIcon.innerHTML = isPlaying
+          ? '<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+      }
+    }
+
+    // Populate mini player initial data
+    var miniThumb = document.getElementById('mini-ep-thumb');
+    if (miniThumb && activeEp.thumbUrl) miniThumb.src = activeEp.thumbUrl;
+    var miniProg = document.getElementById('mini-ep-program');
+    if (miniProg) miniProg.textContent = activeEp.program || 'Startup Life';
+    var miniTitle = document.getElementById('mini-ep-title');
+    if (miniTitle) miniTitle.textContent = activeEp.title || '';
+    updateMiniUI();
+
+    window.togglePlay = function() {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        if (!audioEl.src && activeEp.audioUrl) {
+          audioEl.src = activeEp.audioUrl;
+          audioEl.currentTime = currentSec;
+        }
+        audioEl.play().catch(function(){});
+      } else {
+        audioEl.pause();
+      }
+      updateMiniUI();
+    };
+
+    window.skipSeconds = function(delta) {
+      currentSec = Math.max(0, Math.min(activeEp.durationSec || 300, currentSec + delta));
+      if (audioEl.src) audioEl.currentTime = currentSec;
+      updateMiniUI();
+    };
+
+    window.cycleSpeed = function() {
+      var speeds = [1.0, 1.25, 1.5, 2.0];
+      playbackSpeed = speeds[(speeds.indexOf(playbackSpeed) + 1) % speeds.length];
+      audioEl.playbackRate = playbackSpeed;
+      var label = playbackSpeed.toFixed(playbackSpeed % 1 === 0 ? 1 : 2) + 'x';
+      var miniSpeedBtn = document.getElementById('mini-speed-btn');
+      if (miniSpeedBtn) miniSpeedBtn.textContent = label;
+    };
+
+    window.scrubFromStickyBar = function(e) {
+      var rect = e.currentTarget.getBoundingClientRect();
+      var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      currentSec = Math.floor(ratio * (activeEp.durationSec || 300));
+      if (audioEl.src) audioEl.currentTime = currentSec;
+      updateMiniUI();
+    };
+
+    audioEl.addEventListener('timeupdate', function() {
+      if (!audioEl.paused) {
+        currentSec = Math.floor(audioEl.currentTime);
+        if (audioEl.duration && !isNaN(audioEl.duration) && audioEl.duration > 120) {
+          activeEp.durationSec = Math.floor(audioEl.duration);
+        }
+        updateMiniUI();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStandaloneMiniPlayer);
+  } else {
+    initStandaloneMiniPlayer();
+  }
+
 })();

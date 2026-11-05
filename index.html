@@ -1326,9 +1326,11 @@
 
       const matchingEpisodes = currentCategory === 'all' ? episodes : episodes.filter(ep => ep.category === currentCategory);
       const initialEp = matchingEpisodes.length > 0 ? matchingEpisodes[0] : episodes[0];
-      if (initialEp) {
-        // Atualiza automaticamente o player para o programa do feed selecionado (Spotify ou YouTube)
+      if (initialEp && (!activeEpisode || activeEpisode.sourceType !== feedSource)) {
+        // Atualiza automaticamente o player apenas se não houver episódio ativo ou trocou de tipo de fonte
         loadEpisodeIntoPlayer(initialEp, isPlaying);
+      } else if (activeEpisode) {
+        syncHeroWithActiveEpisode(activeEpisode);
       }
       renderFeed();
       syncPlayIcons();
@@ -1336,6 +1338,7 @@
 
     function updateGridColumns() {
       const container = document.getElementById('episodes-feed-container');
+      if (!container) return;
       if (feedLayout === 'list') {
         container.className = 'space-y-3';
       } else if (feedSource === 'spotify') {
@@ -1399,20 +1402,33 @@
       const progressRatio = activeEpisode.durationSec > 0 ? Math.min(1, currentSec / activeEpisode.durationSec) : 0;
       const activeBarIndex = Math.floor(progressRatio * bars.length);
 
-      container.innerHTML = bars.map((heightPct, idx) => {
-        const isPast = idx <= activeBarIndex;
-        const barColor = isPast ? 'bg-[#0A192F]' : 'bg-slate-200 hover:bg-slate-300';
-        return `<div onclick="scrubToBar(${idx}, ${bars.length})" class="flex-1 rounded-full transition-all duration-150 ${barColor}" style="height: ${heightPct}%"></div>`;
-      }).join('');
+      if (container) {
+        container.innerHTML = bars.map((heightPct, idx) => {
+          const isPast = idx <= activeBarIndex;
+          const barColor = isPast ? 'bg-[#0A192F]' : 'bg-slate-200 hover:bg-slate-300';
+          return `<div onclick="scrubToBar(${idx}, ${bars.length})" class="flex-1 rounded-full transition-all duration-150 ${barColor}" style="height: ${heightPct}%"></div>`;
+        }).join('');
+      }
 
       const formattedCurrent = formatTime(currentSec);
       const formattedTotal = activeEpisode.duration || formatTime(activeEpisode.durationSec);
 
-      document.getElementById('current-time-display').textContent = formattedCurrent;
-      document.getElementById('total-time-display').textContent = formattedTotal;
-      document.getElementById('mini-current-time').textContent = formattedCurrent;
-      document.getElementById('mini-total-time').textContent = formattedTotal;
-      document.getElementById('mini-progress-bar').style.width = `${(progressRatio * 100).toFixed(1)}%`;
+      const curTimeDisplay = document.getElementById('current-time-display');
+      if (curTimeDisplay) curTimeDisplay.textContent = formattedCurrent;
+
+      const totalTimeDisplay = document.getElementById('total-time-display');
+      if (totalTimeDisplay) totalTimeDisplay.textContent = formattedTotal;
+
+      const miniCurTime = document.getElementById('mini-current-time');
+      if (miniCurTime) miniCurTime.textContent = formattedCurrent;
+
+      const miniTotalTime = document.getElementById('mini-total-time');
+      if (miniTotalTime) miniTotalTime.textContent = formattedTotal;
+
+      const miniProgressBar = document.getElementById('mini-progress-bar');
+      if (miniProgressBar) {
+        miniProgressBar.style.width = `${(progressRatio * 100).toFixed(1)}%`;
+      }
     }
 
     function scrubToBar(index, total) {
@@ -1445,13 +1461,13 @@
       const miniIcon = document.getElementById('mini-play-icon');
 
       if (isPlaying) {
-        mainIcon.innerHTML = '<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>';
-        miniIcon.innerHTML = '<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>';
-        mainLabel.textContent = 'Pausar';
+        if (mainIcon) mainIcon.innerHTML = '<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>';
+        if (miniIcon) miniIcon.innerHTML = '<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>';
+        if (mainLabel) mainLabel.textContent = 'Pausar';
       } else {
-        mainIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-        miniIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-        mainLabel.textContent = 'Ouvir';
+        if (mainIcon) mainIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        if (miniIcon) miniIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        if (mainLabel) mainLabel.textContent = 'Ouvir';
       }
     }
 
@@ -1466,30 +1482,38 @@
       const stickyMiniPlayer = document.getElementById('sticky-mini-player');
 
       if (isYoutube) {
-        spLayout.classList.add('hidden');
-        ytLayout.classList.remove('hidden');
-        ytLayout.classList.add('flex');
-        stickyMiniPlayer.classList.add('hidden');
+        if (spLayout) spLayout.classList.add('hidden');
+        if (ytLayout) {
+          ytLayout.classList.remove('hidden');
+          ytLayout.classList.add('flex');
+        }
+        if (stickyMiniPlayer) stickyMiniPlayer.classList.add('hidden');
 
-        document.getElementById('yt-ep-program').textContent = ep.program || 'Startup Life';
-        document.getElementById('yt-ep-date').textContent = ep.date;
-        document.getElementById('yt-ep-title').textContent = ep.title;
-        document.getElementById('yt-ep-desc').textContent = ep.summary;
+        const ytProg = document.getElementById('yt-ep-program');
+        if (ytProg) ytProg.textContent = ep.program || 'Startup Life';
+        const ytDate = document.getElementById('yt-ep-date');
+        if (ytDate) ytDate.textContent = ep.date;
+        const ytTitle = document.getElementById('yt-ep-title');
+        if (ytTitle) ytTitle.textContent = ep.title;
+        const ytDesc = document.getElementById('yt-ep-desc');
+        if (ytDesc) ytDesc.textContent = ep.summary;
 
         const ytStage = document.getElementById('hero-yt-stage');
-        if (ep.youtubeVideoId) {
-          ytStage.innerHTML = `
-            <iframe 
-              class="w-full h-full"
-              src="https://www.youtube.com/embed/${ep.youtubeVideoId}?autoplay=${autoPlay ? 1 : 0}&rel=0" 
-              title="${(ep.title || '').replace(/"/g, '&quot;')}"
-              frameborder="0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-              allowfullscreen>
-            </iframe>
-          `;
-        } else {
-          ytStage.innerHTML = renderEpisodeThumbnailHTML(ep);
+        if (ytStage) {
+          if (ep.youtubeVideoId) {
+            ytStage.innerHTML = `
+              <iframe 
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/${ep.youtubeVideoId}?autoplay=${autoPlay ? 1 : 0}&rel=0" 
+                title="${(ep.title || '').replace(/"/g, '&quot;')}"
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+              </iframe>
+            `;
+          } else {
+            ytStage.innerHTML = renderEpisodeThumbnailHTML(ep);
+          }
         }
         audioEl.pause();
         audioEl.removeAttribute('src');
@@ -1498,22 +1522,33 @@
         }
         isPlaying = false;
       } else {
-        ytLayout.classList.add('hidden');
-        ytLayout.classList.remove('flex');
-        spLayout.classList.remove('hidden');
-        stickyMiniPlayer.classList.remove('hidden');
-        document.getElementById('hero-yt-stage').innerHTML = '';
+        if (ytLayout) {
+          ytLayout.classList.add('hidden');
+          ytLayout.classList.remove('flex');
+        }
+        if (spLayout) spLayout.classList.remove('hidden');
+        if (stickyMiniPlayer) stickyMiniPlayer.classList.remove('hidden');
+        const ytStage = document.getElementById('hero-yt-stage');
+        if (ytStage) ytStage.innerHTML = '';
 
-        document.getElementById('sp-ep-program').textContent = ep.program || 'Startup Life';
-        document.getElementById('sp-ep-date').textContent = ep.date;
-        document.getElementById('sp-ep-duration').textContent = ep.duration;
-        document.getElementById('sp-ep-title').textContent = ep.title;
-        document.getElementById('sp-ep-desc').textContent = ep.summary;
+        const spProg = document.getElementById('sp-ep-program');
+        if (spProg) spProg.textContent = ep.program || 'Startup Life';
+        const spDate = document.getElementById('sp-ep-date');
+        if (spDate) spDate.textContent = ep.date;
+        const spDur = document.getElementById('sp-ep-duration');
+        if (spDur) spDur.textContent = ep.duration;
+        const spTitle = document.getElementById('sp-ep-title');
+        if (spTitle) spTitle.textContent = ep.title;
+        const spDesc = document.getElementById('sp-ep-desc');
+        if (spDesc) spDesc.textContent = ep.summary;
 
         const fallbackSvg = generateStudioThumbDataUri(ep, '1:1');
-        document.getElementById('mini-ep-thumb').src = ep.thumbUrl || fallbackSvg;
-        document.getElementById('mini-ep-program').textContent = ep.program || 'Startup Life';
-        document.getElementById('mini-ep-title').textContent = ep.title;
+        const miniThumb = document.getElementById('mini-ep-thumb');
+        if (miniThumb) miniThumb.src = ep.thumbUrl || fallbackSvg;
+        const miniProg = document.getElementById('mini-ep-program');
+        if (miniProg) miniProg.textContent = ep.program || 'Startup Life';
+        const miniTitle = document.getElementById('mini-ep-title');
+        if (miniTitle) miniTitle.textContent = ep.title;
 
         const targetSpotifyUrl = ep.spotifyUrl || (ep.program === 'Versão Final (2)'
           ? 'https://open.spotify.com/show/46eyQfHyBXKM3DQJW8sfSp'
@@ -1523,7 +1558,8 @@
         const miniSpOpenBtn = document.getElementById('mini-sp-open-btn');
         if (miniSpOpenBtn) miniSpOpenBtn.href = targetSpotifyUrl;
 
-        document.getElementById('hero-sp-thumb').innerHTML = renderEpisodeThumbnailHTML(ep);
+        const heroSpThumb = document.getElementById('hero-sp-thumb');
+        if (heroSpThumb) heroSpThumb.innerHTML = renderEpisodeThumbnailHTML(ep);
 
         if (ep.youtubeAudioId) {
           audioEl.pause();
@@ -1563,7 +1599,7 @@
         }
 
         syncPlayIcons();
-        document.getElementById('hero-sp-thumb').innerHTML = renderEpisodeThumbnailHTML(ep);
+        if (heroSpThumb) heroSpThumb.innerHTML = renderEpisodeThumbnailHTML(ep);
         renderWaveform();
       }
 
@@ -1607,7 +1643,10 @@
       }
 
       syncPlayIcons();
-      document.getElementById('hero-sp-thumb').innerHTML = renderEpisodeThumbnailHTML(activeEpisode);
+      const heroThumb = document.getElementById('hero-sp-thumb');
+      if (heroThumb && typeof renderEpisodeThumbnailHTML === 'function') {
+        heroThumb.innerHTML = renderEpisodeThumbnailHTML(activeEpisode);
+      }
       renderFeed();
     }
 
@@ -1631,8 +1670,10 @@
         bgYtPlayer.setPlaybackRate(playbackSpeed);
       }
       const label = `${playbackSpeed.toFixed(playbackSpeed % 1 === 0 ? 1 : 2)}x`;
-      document.getElementById('speed-btn').textContent = label;
-      document.getElementById('mini-speed-btn').textContent = label;
+      const speedBtn = document.getElementById('speed-btn');
+      if (speedBtn) speedBtn.textContent = label;
+      const miniSpeedBtn = document.getElementById('mini-speed-btn');
+      if (miniSpeedBtn) miniSpeedBtn.textContent = label;
     }
 
     function scrollToPlayerSection() {
@@ -1747,12 +1788,14 @@
       const listBtn = document.getElementById('view-list-btn');
       const gridBtn = document.getElementById('view-grid-btn');
 
-      if (layout === 'grid') {
-        gridBtn.className = 'p-1.5 rounded-lg bg-white text-[#0A192F] shadow-2xs transition-colors cursor-pointer';
-        listBtn.className = 'p-1.5 rounded-lg text-slate-400 hover:text-[#0A192F] transition-colors cursor-pointer';
-      } else {
-        listBtn.className = 'p-1.5 rounded-lg bg-white text-[#0A192F] shadow-2xs transition-colors cursor-pointer';
-        gridBtn.className = 'p-1.5 rounded-lg text-slate-400 hover:text-[#0A192F] transition-colors cursor-pointer';
+      if (listBtn && gridBtn) {
+        if (layout === 'grid') {
+          gridBtn.className = 'p-1.5 rounded-lg bg-white text-[#0A192F] shadow-2xs transition-colors cursor-pointer';
+          listBtn.className = 'p-1.5 rounded-lg text-slate-400 hover:text-[#0A192F] transition-colors cursor-pointer';
+        } else {
+          listBtn.className = 'p-1.5 rounded-lg bg-white text-[#0A192F] shadow-2xs transition-colors cursor-pointer';
+          gridBtn.className = 'p-1.5 rounded-lg text-slate-400 hover:text-[#0A192F] transition-colors cursor-pointer';
+        }
       }
       updateGridColumns();
       renderFeed();
@@ -1776,6 +1819,7 @@
 
     function renderPagination(totalItems) {
       const paginationEl = document.getElementById('feed-pagination');
+      if (!paginationEl) return;
       const perPage = getEpisodesPerPage();
       const totalPages = Math.ceil(totalItems / perPage);
 
@@ -1837,6 +1881,7 @@
 
     function renderFeed() {
       const container = document.getElementById('episodes-feed-container');
+      if (!container) return;
       const filtered = episodes.filter(ep => {
         const matchesCat = currentCategory === 'all' || ep.category === currentCategory;
         const matchesSearch = !searchQuery || 
