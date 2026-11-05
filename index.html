@@ -1680,11 +1680,11 @@
       const cardVf = document.getElementById('hero-card-vf');
       const cardTs = document.getElementById('hero-card-ts');
 
-      // Animação 3D do baralho de capas no Hero (rotaciona e traz à frente com destaque)
+      // Animação 3D do baralho de capas no Hero (rotaciona e traz à frente com destaque, mantendo 100% de opacidade)
       if (prog === 'Startup Life') {
         if (cardSl) { cardSl.style.zIndex = '25'; cardSl.style.transform = 'scale(1.06) rotate(0deg)'; cardSl.style.opacity = '1'; }
-        if (cardVf) { cardVf.style.zIndex = '5'; cardVf.style.transform = 'rotate(-6deg) scale(0.96)'; cardVf.style.opacity = '0.9'; }
-        if (cardTs) { cardTs.style.zIndex = '5'; cardTs.style.transform = 'rotate(6deg) scale(0.96)'; cardTs.style.opacity = '0.9'; }
+        if (cardVf) { cardVf.style.zIndex = '5'; cardVf.style.transform = 'rotate(-6deg) scale(0.96)'; cardVf.style.opacity = '1'; }
+        if (cardTs) { cardTs.style.zIndex = '5'; cardTs.style.transform = 'rotate(6deg) scale(0.96)'; cardTs.style.opacity = '1'; }
         if (feedSource !== 'youtube') {
           setFeedSource('youtube');
         }
@@ -1695,8 +1695,8 @@
         }
       } else if (prog === 'Versão Final (2)') {
         if (cardVf) { cardVf.style.zIndex = '25'; cardVf.style.transform = 'scale(1.06) rotate(0deg)'; cardVf.style.opacity = '1'; }
-        if (cardSl) { cardSl.style.zIndex = '10'; cardSl.style.transform = 'rotate(4deg) scale(0.96)'; cardSl.style.opacity = '0.9'; }
-        if (cardTs) { cardTs.style.zIndex = '5'; cardTs.style.transform = 'rotate(8deg) scale(0.92)'; cardTs.style.opacity = '0.85'; }
+        if (cardSl) { cardSl.style.zIndex = '10'; cardSl.style.transform = 'rotate(4deg) scale(0.96)'; cardSl.style.opacity = '1'; }
+        if (cardTs) { cardTs.style.zIndex = '5'; cardTs.style.transform = 'rotate(8deg) scale(0.92)'; cardTs.style.opacity = '1'; }
         if (feedSource !== 'spotify') {
           setFeedSource('spotify');
         }
@@ -1716,8 +1716,8 @@
         }
       } else if (prog === 'Trends SL') {
         if (cardTs) { cardTs.style.zIndex = '25'; cardTs.style.transform = 'scale(1.06) rotate(0deg)'; cardTs.style.opacity = '1'; }
-        if (cardSl) { cardSl.style.zIndex = '10'; cardSl.style.transform = 'rotate(-4deg) scale(0.96)'; cardSl.style.opacity = '0.9'; }
-        if (cardVf) { cardVf.style.zIndex = '5'; cardVf.style.transform = 'rotate(-8deg) scale(0.92)'; cardVf.style.opacity = '0.85'; }
+        if (cardSl) { cardSl.style.zIndex = '10'; cardSl.style.transform = 'rotate(-4deg) scale(0.96)'; cardSl.style.opacity = '1'; }
+        if (cardVf) { cardVf.style.zIndex = '5'; cardVf.style.transform = 'rotate(-8deg) scale(0.92)'; cardVf.style.opacity = '1'; }
         if (feedSource !== 'spotify') {
           setFeedSource('spotify');
         }
