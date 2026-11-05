@@ -933,8 +933,47 @@
         </div>
       </div>
 
-      <!-- Right: Speed Control & Continue on Spotify -->
+      <!-- Right: Volume, Speed Control & Continue on Spotify -->
       <div class="hidden sm:flex items-center justify-end gap-2 w-auto sm:w-1/4 shrink-0">
+        <!-- Sticky Mini Volume Control -->
+        <div class="relative volume-control-wrap flex items-center">
+          <button 
+            id="mini-volume-btn" 
+            onclick="toggleVolumePopover('mini', event)" 
+            class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+            title="Volume do Player"
+            aria-label="Ajustar volume"
+          >
+            <svg id="mini-volume-icon" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+          </button>
+
+          <!-- Popover com a Escala de Volume do Mini Player -->
+          <div 
+            id="mini-volume-popover" 
+            onclick="event.stopPropagation()" 
+            class="volume-popover hidden absolute bottom-full mb-3 right-0 sm:left-1/2 sm:-translate-x-1/2 bg-[#0A192F] text-white rounded-2xl p-3 shadow-2xl border border-white/20 z-50 flex items-center gap-2.5 w-44 sm:w-48"
+          >
+            <button onclick="toggleMute()" class="text-blue-300 hover:text-white transition-colors cursor-pointer shrink-0" title="Mudo / Ativar som">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+              </svg>
+            </button>
+            <input 
+              type="range" 
+              id="mini-volume-slider" 
+              min="0" 
+              max="100" 
+              value="100" 
+              oninput="setAudioVolume(this.value)" 
+              class="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer accent-blue-400"
+              aria-label="Escala de volume"
+            />
+            <span id="mini-volume-label" class="font-mono-geist text-xs text-blue-300 w-9 text-right font-medium">100%</span>
+          </div>
+        </div>
+
         <button id="mini-speed-btn" onclick="cycleSpeed()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-mono-geist text-xs text-white transition-colors cursor-pointer">
           1.0x
         </button>

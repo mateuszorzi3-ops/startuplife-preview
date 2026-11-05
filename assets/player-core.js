@@ -339,4 +339,104 @@
     });
   }
 
+  // 6. Interactive Volume Control System
+  var currentVolume = 100;
+  var previousVolume = 100;
+
+  function getVolumeIconSvg(val) {
+    if (val === 0) {
+      return '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>';
+    } else if (val < 50) {
+      return '<path d="M18.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5z"/>';
+    } else {
+      return '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+    }
+  }
+
+  function updateVolumeUI(val) {
+    var iconSvg = getVolumeIconSvg(val);
+    var label = val + '%';
+
+    ['main', 'mini'].forEach(function(prefix) {
+      var slider = document.getElementById(prefix + '-volume-slider');
+      if (slider) slider.value = val;
+      var lbl = document.getElementById(prefix + '-volume-label');
+      if (lbl) lbl.textContent = label;
+      var icon = document.getElementById(prefix + '-volume-icon');
+      if (icon) icon.innerHTML = iconSvg;
+    });
+  }
+
+  window.setAudioVolume = function (val) {
+    val = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+    currentVolume = val;
+    try {
+      localStorage.setItem('sl_audio_volume', val);
+    } catch (e) {}
+
+    var audioEl = document.getElementById('real-podcast-audio');
+    if (audioEl) {
+      audioEl.volume = val / 100;
+      audioEl.muted = (val === 0);
+    }
+
+    if (window.bgYtPlayer && typeof window.bgYtPlayer.setVolume === 'function') {
+      window.bgYtPlayer.setVolume(val);
+      if (val === 0) {
+        window.bgYtPlayer.mute();
+      } else {
+        window.bgYtPlayer.unMute();
+      }
+    }
+
+    updateVolumeUI(val);
+  };
+
+  window.toggleMute = function () {
+    if (currentVolume > 0) {
+      previousVolume = currentVolume;
+      window.setAudioVolume(0);
+    } else {
+      window.setAudioVolume(previousVolume > 0 ? previousVolume : 80);
+    }
+  };
+
+  window.toggleVolumePopover = function (prefix, event) {
+    if (event) event.stopPropagation();
+    var popover = document.getElementById(prefix + '-volume-popover');
+    if (!popover) return;
+    var isHidden = popover.classList.contains('hidden');
+    document.querySelectorAll('.volume-popover').forEach(function(p) {
+      p.classList.add('hidden');
+    });
+    if (isHidden) {
+      popover.classList.remove('hidden');
+    }
+  };
+
+  // Close volume popover when clicking anywhere outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.volume-control-wrap')) {
+      document.querySelectorAll('.volume-popover').forEach(function(p) {
+        p.classList.add('hidden');
+      });
+    }
+  });
+
+  // Initialize volume on load
+  function initVolume() {
+    var savedVol = 100;
+    try {
+      var v = localStorage.getItem('sl_audio_volume');
+      if (v !== null) savedVol = parseInt(v, 10);
+    } catch(e) {}
+    window.setAudioVolume(savedVol);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initVolume);
+  } else {
+    initVolume();
+  }
+
 })();
