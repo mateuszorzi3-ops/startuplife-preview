@@ -200,22 +200,72 @@
   </style>
   <link rel="stylesheet" href="/assets/theme.css?v=5" />
   <script>
-    window.initTheme = function() {
-      var saved = localStorage.getItem('sl_theme');
-      var isDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      if (isDark) {
-        document.documentElement.classList.add('theme-dark');
-      } else {
-        document.documentElement.classList.remove('theme-dark');
+    (function() {
+      function getSystemTheme() {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
       }
-    };
-    window.toggleTheme = function() {
-      var isDark = document.documentElement.classList.toggle('theme-dark');
-      try {
-        localStorage.setItem('sl_theme', isDark ? 'dark' : 'light');
-      } catch (e) {}
-    };
-    window.initTheme();
+
+      function getEffectiveTheme() {
+        try {
+          var manual = localStorage.getItem('sl_manual_theme');
+          if (manual === 'dark' || manual === 'light') {
+            return manual;
+          }
+        } catch (e) {}
+        return getSystemTheme();
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          document.documentElement.classList.add('theme-dark');
+        } else {
+          document.documentElement.classList.remove('theme-dark');
+        }
+      }
+
+      window.initTheme = function() {
+        applyTheme(getEffectiveTheme());
+      };
+
+      window.toggleTheme = function() {
+        var isDark = document.documentElement.classList.contains('theme-dark');
+        var newTheme = isDark ? 'light' : 'dark';
+        applyTheme(newTheme);
+        try {
+          var sysTheme = getSystemTheme();
+          if (newTheme === sysTheme) {
+            localStorage.removeItem('sl_manual_theme');
+          } else {
+            localStorage.setItem('sl_manual_theme', newTheme);
+          }
+          localStorage.setItem('sl_theme', newTheme);
+        } catch (e) {}
+      };
+
+      // Apply immediately in head to avoid FOUC
+      applyTheme(getEffectiveTheme());
+
+      // Listen to OS theme changes if user hasn't explicitly chosen a manual theme
+      if (window.matchMedia) {
+        var mql = window.matchMedia('(prefers-color-scheme: dark)');
+        var onSystemThemeChange = function(e) {
+          try {
+            var manual = localStorage.getItem('sl_manual_theme');
+            if (!manual) {
+              applyTheme(e.matches ? 'dark' : 'light');
+            }
+          } catch (err) {}
+        };
+        if (mql.addEventListener) {
+          mql.addEventListener('change', onSystemThemeChange);
+        } else if (mql.addListener) {
+          mql.addListener(onSystemThemeChange);
+        }
+      }
+    })();
   </script>
   <script src="/assets/feed-data.js?v=5"></script>
 </head>

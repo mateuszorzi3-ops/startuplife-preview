@@ -7,26 +7,71 @@
 (function () {
   'use strict';
 
-  // 1. Theme System
-  window.initTheme = function () {
-    var saved = localStorage.getItem('sl_theme');
-    var isDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    if (isDark) {
+  // 1. Theme System (Defaults to system theme, only overridden by user interaction with theme toggle button)
+  function getSystemTheme() {
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+    return 'light';
+  }
+
+  function getEffectiveTheme() {
+    try {
+      var manual = localStorage.getItem('sl_manual_theme');
+      if (manual === 'dark' || manual === 'light') {
+        return manual;
+      }
+    } catch (e) {}
+    return getSystemTheme();
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
       document.documentElement.classList.add('theme-dark');
     } else {
       document.documentElement.classList.remove('theme-dark');
     }
+  }
+
+  window.initTheme = function () {
+    applyTheme(getEffectiveTheme());
   };
 
   window.toggleTheme = function () {
-    var isDark = document.documentElement.classList.toggle('theme-dark');
+    var isDark = document.documentElement.classList.contains('theme-dark');
+    var newTheme = isDark ? 'light' : 'dark';
+    applyTheme(newTheme);
     try {
-      localStorage.setItem('sl_theme', isDark ? 'dark' : 'light');
+      var sysTheme = getSystemTheme();
+      if (newTheme === sysTheme) {
+        localStorage.removeItem('sl_manual_theme');
+      } else {
+        localStorage.setItem('sl_manual_theme', newTheme);
+      }
+      localStorage.setItem('sl_theme', newTheme);
     } catch (e) {}
   };
 
   // Run theme immediately
   window.initTheme();
+
+  // Listen to OS theme changes if user hasn't chosen a manual theme
+  if (window.matchMedia) {
+    var mql = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystemThemeChange = function(e) {
+      try {
+        var manual = localStorage.getItem('sl_manual_theme');
+        if (!manual) {
+          applyTheme(e.matches ? 'dark' : 'light');
+        }
+      } catch (err) {}
+    };
+    if (mql.addEventListener) {
+      mql.addEventListener('change', onSystemThemeChange);
+    } else if (mql.addListener) {
+      mql.addListener(onSystemThemeChange);
+    }
+  }
 
   // 2. Seamless PJAX Page Cache & Router
   var pageCache = {};
