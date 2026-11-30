@@ -406,20 +406,57 @@ async function fetchYouTubeChannelEpisodes(handle, forcedProgram = null, idBase 
   };
 }
 
+// IDs fixos dos canais: o RSS por channel_id é mais estável que raspar a página do canal
+const YT_CHANNEL_IDS = {
+  '@startup-life-podcast': 'UCFzpjCsvQUYS9hRNrh3T1qw',
+  '@Versao-Final-2-Podcast': 'UChXN9a1mp-YeHPWJJNtSaCA'
+};
+
+async function fetchYouTubeRss(xmlFeedUrl, forcedProgram, idBase) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const xmlRes = await fetchUrl(xmlFeedUrl);
+      if (xmlRes.status === 200 && xmlRes.body.includes('<entry>')) {
+        const entries = parseYouTubeAtomFeed(xmlRes.body, forcedProgram, idBase);
+        if (entries.length > 0) return entries;
+      } else {
+        console.warn(`[feed] YouTube RSS respondeu ${xmlRes.status} (tentativa ${attempt + 1}): ${xmlFeedUrl}`);
+      }
+    } catch (e) {
+      console.warn(`[feed] Falha no YouTube RSS (tentativa ${attempt + 1}): ${xmlFeedUrl}`, e.message);
+    }
+  }
+  return [];
+}
+
+async function fetchYouTubeChannel(handle, forcedProgram = null, idBase = 2000) {
+  const knownId = YT_CHANNEL_IDS[handle];
+  if (knownId) {
+    const xmlFeedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${knownId}`;
+    const entries = await fetchYouTubeRss(xmlFeedUrl, forcedProgram, idBase);
+    if (entries.length > 0) return { channelId: knownId, feedUrl: xmlFeedUrl, episodes: entries };
+  }
+  // Plano B: descobrir o canal pela página (método antigo)
+  return fetchYouTubeChannelEpisodes(handle, forcedProgram, idBase);
+}
+
+// Última lista boa do YouTube e cópia salva em assets/feed-data.js, para o YouTube nunca ficar vazio
+let lastGoodYoutube = null;
+function loadStaticYoutubeEpisodes() {
+  try {
+    const raw = fs.readFileSync(path.join(__dirname, 'assets', 'feed-data.js'), 'utf8');
+    const data = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+    return Array.isArray(data.youtubeEpisodes) ? data.youtubeEpisodes : [];
+  } catch (e) {
+    console.warn('[feed] Não foi possível ler a cópia salva do YouTube:', e.message);
+    return [];
+  }
+}
+
 async function fetchYouTubePlaylistEpisodes(playlistId, forcedProgram = 'Fintech Life', idBase = 6000) {
   const xmlFeedUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=${playlistId}`;
-  try {
-    const xmlRes = await fetchUrl(xmlFeedUrl);
-    if (xmlRes.status === 200 && xmlRes.body.includes('<entry>')) {
-      const atomEntries = parseYouTubeAtomFeed(xmlRes.body, forcedProgram, idBase);
-      if (atomEntries.length > 0) {
-        return { playlistId, feedUrl: xmlFeedUrl, episodes: atomEntries };
-      }
-    }
-  } catch (e) {
-    console.error('Error fetching playlist XML feed:', e);
-  }
-  return { playlistId, feedUrl: xmlFeedUrl, episodes: [] };
+  const atomEntries = await fetchYouTubeRss(xmlFeedUrl, forcedProgram, idBase);
+  return { playlistId, feedUrl: xmlFeedUrl, episodes: atomEntries };
 }
 
 function fetchSpotifyShowHtml(url, redirectCount = 0) {
@@ -645,8 +682,8 @@ async function getLiveFeedData() {
 
   // 2. Fetch YouTube channels and Fintech Life playlist in parallel
   const [slYtData, vfYtData, ftlYtData] = await Promise.all([
-    fetchYouTubeChannelEpisodes('@startup-life-podcast', null, 2000),
-    fetchYouTubeChannelEpisodes('@Versao-Final-2-Podcast', 'Versão Final (2)', 4000),
+    fetchYouTubeChannel('@startup-life-podcast', null, 2000),
+    fetchYouTubeChannel('@Versao-Final-2-Podcast', 'Versão Final (2)', 4000),
     fetchYouTubePlaylistEpisodes('PLHA9dlpmDGwJtCFvw0bjPWS-VoLAUz5Jg', 'Fintech Life', 6000)
   ]);
 
@@ -682,6 +719,18 @@ async function getLiveFeedData() {
   const allSpotify = [...slSpotifyEpisodes, ...vfSpotifyEpisodes].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
   allYoutube.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
+  console.log(`[feed] YouTube: Startup Life ${slYtData.episodes.length}, Versão Final ${vfYtData.episodes.length}, Fintech Life ${ftlYtData.episodes.length}`);
+  let youtubeFromBackup = false;
+  if (allYoutube.length > 0) {
+    lastGoodYoutube = allYoutube.slice();
+  } else {
+    // YouTube não respondeu: usa a última lista boa ou a cópia salva
+    const backup = (lastGoodYoutube && lastGoodYoutube.length) ? lastGoodYoutube : loadStaticYoutubeEpisodes();
+    allYoutube.push(...backup);
+    youtubeFromBackup = true;
+    console.warn(`[feed] YouTube veio vazio; usando ${allYoutube.length} episódios da cópia de segurança`);
+  }
+
   return {
     rssSource: rssFeedUrl,
     youtubeSource: slYtData.feedUrl,
@@ -692,6 +741,7 @@ async function getLiveFeedData() {
     channelImage: rssChannelImg,
     spotifyCount: allSpotify.length,
     youtubeCount: allYoutube.length,
+    youtubeFromBackup,
     spotifyEpisodes: allSpotify,
     youtubeEpisodes: allYoutube
   };
@@ -835,8 +885,9 @@ const server = http.createServer(async (req, res) => {
   // Live Feed API
   if (req.url.startsWith('/api/feed')) {
     try {
-      const forceRefresh = req.url.includes('refresh=1');
       const now = Date.now();
+      // ?refresh=1 só força nova busca se o cache tiver mais de 60s (evita que visitantes martelem os feeds)
+      const forceRefresh = req.url.includes('refresh=1') && now - lastFetchTime > 60 * 1000;
       if (forceRefresh || !cachedFeed || now - lastFetchTime > 5 * 60 * 1000) {
         cachedFeed = await getLiveFeedData();
         lastFetchTime = now;
@@ -846,9 +897,10 @@ const server = http.createServer(async (req, res) => {
         'Cache-Control': 'public, max-age=180, stale-while-revalidate=300'
       }, JSON.stringify(cachedFeed));
     } catch (err) {
+      console.error('Falha ao montar o feed:', err);
       return sendCompressedResponse(req, res, 500, {
         'Content-Type': 'application/json; charset=utf-8'
-      }, JSON.stringify({ error: err.message }));
+      }, JSON.stringify({ error: 'Feed temporariamente indisponível' }));
     }
   }
 

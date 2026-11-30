@@ -122,32 +122,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @font-face {
       font-family: 'Geist Local';
-      src: url('assets/fonts/Geist-VariableFont_wght.ttf') format('truetype');
+      src: url('assets/fonts/Geist-VariableFont_wght.woff2') format('woff2');
       font-weight: 100 900;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Google Sans Local';
-      src: url('assets/fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
+      src: url('assets/fonts/GoogleSans-VariableFont_GRAD-opsz-wght.woff2') format('woff2');
       font-weight: 100 900;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Plus Jakarta Sans Local';
-      src: url('assets/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+      src: url('assets/fonts/PlusJakartaSans-VariableFont_wght.woff2') format('woff2');
       font-weight: 200 800;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Rubik Local';
-      src: url('assets/fonts/Rubik-VariableFont_wght.ttf') format('truetype');
+      src: url('assets/fonts/Rubik-VariableFont_wght.woff2') format('woff2');
       font-weight: 300 900;
       font-style: normal;
       font-display: swap;
@@ -157,7 +156,7 @@
       --font-googlesans: 'Google Sans Local', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-jakartasans: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-rubik: 'Rubik Local', 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
       /* Blend Oficial: Títulos em Plus Jakarta Sans, Textos em Google Sans */
       --font-display: var(--font-jakartasans);
@@ -198,7 +197,7 @@
       scroll-margin-top: 80px;
     }
   </style>
-  <link rel="stylesheet" href="/assets/theme.css?v=5" />
+  <link rel="stylesheet" href="assets/theme.css?v=7" />
   <script>
     (function() {
       function getSystemTheme() {
@@ -267,7 +266,9 @@
       }
     })();
   </script>
-  <script src="/assets/feed-data.js?v=5"></script>
+  <script src="assets/feed-data.js?v=7"></script>
+  <!-- Tailwind por último, como o CDN fazia: as classes utilitárias têm precedência sobre os estilos da página -->
+  <link rel="stylesheet" href="assets/tailwind.css?v=8" />
 </head>
 <body class="bg-white text-[#0A192F] selection:bg-[#0A192F] selection:text-white" data-page="hosts">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-xl focus:shadow-lg focus:outline-none">Pular para o conteúdo principal</a>
@@ -286,26 +287,26 @@
       
       <div class="flex items-center gap-10 lg:gap-14">
         <!-- Logo -->
-        <a href="/" class="flex items-center gap-3 shrink-0" title="Voltar para a página inicial">
-          <img src="/assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-light h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
-          <img src="/assets/logo.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-dark h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
+        <a href="index.html" class="flex items-center gap-3 shrink-0" title="Voltar para a página inicial">
+          <img src="assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-light h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
+          <img src="assets/logo.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-dark h-8 sm:h-9 lg:h-10 w-auto object-contain" fetchpriority="high" />
         </a>
 
         <!-- Navigation Links -->
-        <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-xs lg:text-sm font-medium text-slate-500">
-          <a href="/#feed-section" class="hover:text-[#0A192F] transition-colors">Episódios</a>
-          <a href="/#sobre" class="hover:text-[#0A192F] transition-colors">Sobre</a>
-          <a href="/#formatos" class="hover:text-[#0A192F] transition-colors">Programas</a>
-          <a href="/hosts" class="text-[#0A192F] font-semibold border-b-2 border-[#0A192F] pb-0.5">Hosts</a>
-          <a href="/#parcerias" class="hover:text-[#0A192F] transition-colors">Parcerias</a>
+        <nav class="hidden xl:flex items-center gap-7 lg:gap-9 text-xs lg:text-sm font-medium text-slate-500">
+          <a href="index.html#feed-section" class="hover:text-[#0A192F] transition-colors">Episódios</a>
+          <a href="index.html#sobre" class="hover:text-[#0A192F] transition-colors">Sobre</a>
+          <a href="index.html#formatos" class="hover:text-[#0A192F] transition-colors">Programas</a>
+          <a href="hosts.html" class="text-[#0A192F] font-semibold border-b-2 border-[#0A192F] pb-0.5">Hosts</a>
+          <a href="index.html#parcerias" class="hover:text-[#0A192F] transition-colors">Parcerias</a>
         </nav>
       </div>
 
       <!-- Quick Back & Channels CTA -->
       <div class="flex items-center gap-2.5 sm:gap-3">
         <a 
-          href="/" 
-          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 text-xs lg:text-sm font-medium text-slate-600 hover:text-[#0A192F] hover:border-[#0A192F] transition-all"
+          href="index.html" 
+          class="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 text-xs lg:text-sm font-medium text-slate-600 hover:text-[#0A192F] hover:border-[#0A192F] transition-all whitespace-nowrap"
         >
           <span>←</span>
           <span>Voltar ao Player</span>
@@ -318,7 +319,7 @@
           rel="noopener noreferrer" 
           title="Instagram @startuplife_podcast"
           aria-label="Instagram Oficial"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 hover:text-[#E4405F] flex items-center justify-center transition-all cursor-pointer shadow-2xs group"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 hover:text-[#E4405F] hidden sm:flex items-center justify-center transition-all cursor-pointer shadow-2xs group"
         >
           <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-current transition-transform group-hover:scale-110" viewBox="0 0 24 24">
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
@@ -327,17 +328,17 @@
 
         <!-- Clean Source Switcher with Official Logos (Switches feed on Home) -->
         <div class="inline-flex items-center rounded-xl bg-slate-100 p-1 text-xs lg:text-sm font-medium">
-          <button id="src-sp-btn" onclick="switchFeedSource('spotify')" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0A192F] text-white transition-all cursor-pointer shadow-xs">
+          <button id="src-sp-btn" aria-label="Episódios no Spotify" onclick="switchFeedSource('spotify')" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0A192F] text-white transition-all cursor-pointer shadow-xs">
             <svg class="w-4 h-4 fill-current text-[#1DB954] shrink-0" viewBox="0 0 24 24">
               <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
             </svg>
-            <span>Spotify</span>
+            <span class="hidden sm:inline">Spotify</span>
           </button>
-          <button id="src-yt-btn" onclick="switchFeedSource('youtube')" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-[#0A192F] transition-all cursor-pointer">
+          <button id="src-yt-btn" aria-label="Episódios no YouTube" onclick="switchFeedSource('youtube')" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-[#0A192F] transition-all cursor-pointer">
             <svg class="w-4 h-4 fill-[#FF0000] shrink-0" viewBox="0 0 24 24">
               <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
             </svg>
-            <span>YouTube</span>
+            <span class="hidden sm:inline">YouTube</span>
           </button>
         </div>
 
@@ -366,9 +367,31 @@
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
         </button>
+        <!-- Menu do celular -->
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="xl:hidden w-10 h-10 rounded-xl bg-slate-100 text-[#0A192F] flex items-center justify-center cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
       </div>
 
     </div>
+    <nav id="mobile-menu" class="hidden xl:hidden border-t border-slate-100 bg-white" aria-label="Menu principal">
+      <div class="px-6 sm:px-10 py-2 flex flex-col text-base font-medium text-[#0A192F]">
+        <a href="index.html#feed-section" class="py-3 border-b border-slate-100">Episódios</a>
+        <a href="index.html#sobre" class="py-3 border-b border-slate-100">Sobre</a>
+        <a href="index.html#formatos" class="py-3 border-b border-slate-100">Programas</a>
+        <a href="hosts.html" class="py-3 border-b border-slate-100" aria-current="page">Hosts</a>
+        <a href="index.html#parcerias" class="py-3 border-b border-slate-100">Parcerias</a>
+        <a href="https://www.instagram.com/startuplife_podcast/" target="_blank" rel="noopener noreferrer" class="py-3">Instagram ↗</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main-content">
@@ -387,7 +410,7 @@
         </h1>
 
         <p class="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl">
-          <strong>O seu podcast sobre negócios, tecnologia e inovação.</strong> Uma bancada formada por quem vive na prática a construção, o financiamento, a tecnologia e a estruturação jurídica das empresas que estão transformando o mercado brasileiro.
+          Uma bancada formada por quem vive na prática a construção, o financiamento, a tecnologia e a estruturação jurídica das empresas que estão transformando o mercado brasileiro.
         </p>
       </div>
 
@@ -410,29 +433,29 @@
               <img src="assets/layon.jpg?v=2" alt="Layon Lopes" width="96" height="96" loading="lazy" decoding="async" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/60 via-transparent to-transparent pointer-events-none"></div>
               
-              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-                <span class="font-mono-geist text-xs font-semibold px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md">
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 text-white">
+                <span class="font-mono-geist text-xs font-semibold px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md whitespace-nowrap">
                   HOST PRINCIPAL
                 </span>
-                <span class="font-mono-geist text-xs text-slate-200">
+                <span class="font-mono-geist text-xs text-slate-200 whitespace-nowrap">
                   DESDE 2018
                 </span>
               </div>
             </div>
 
             <!-- Host Fast-Facts / Micro-Metadata -->
-            <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mt-6 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 space-y-2.5 font-mono-geist text-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">INSTITUIÇÃO</span>
+            <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mt-6 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 space-y-2.5 text-xs">
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono-geist text-slate-500 shrink-0">INSTITUIÇÃO</span>
                 <span class="text-[#0A192F] font-medium text-right">Silva Lopes Advogados</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">POSIÇÃO</span>
-                <span class="text-[#0A192F] font-medium">Fundador & CEO</span>
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono-geist text-slate-500 shrink-0">POSIÇÃO</span>
+                <span class="text-[#0A192F] font-medium text-right">Fundador & CEO</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">PROGRAMAS</span>
-                <span class="text-blue-600 font-medium">Startup Life & Versão Final (2)</span>
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono-geist text-slate-500 shrink-0">PROGRAMAS</span>
+                <span class="text-blue-600 font-medium text-right">Startup Life & Versão Final (2)</span>
               </div>
             </div>
           </div>
@@ -443,10 +466,10 @@
               
               <!-- Badges & Program Tags -->
               <div class="flex flex-wrap items-center gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-[#0A192F] text-white font-mono-geist text-xs font-medium">
+                <span class="px-3 py-1 rounded-full bg-[#0A192F] text-white text-xs font-medium">
                   Silva Lopes Advogados
                 </span>
-                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono-geist text-xs font-medium">
+                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-medium">
                   Host • Startup Life & Versão Final (2)
                 </span>
               </div>
@@ -490,7 +513,7 @@
             <div class="pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-3">
                 <a 
-                  href="/#feed-section" 
+                  href="index.html#feed-section" 
                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A192F] text-white text-xs lg:text-sm font-medium hover:bg-[#173A5E] transition-all"
                 >
                   <span>▶</span>
@@ -513,7 +536,7 @@
                 
               </div>
 
-              <span class="font-mono-geist text-xs text-slate-400">
+              <span class="text-xs text-slate-500">
                 Porto Alegre & São Paulo • Brasil
               </span>
             </div>
@@ -536,29 +559,29 @@
               <img src="assets/lucas.jpg?v=2" alt="Lucas Euzébio" width="96" height="96" loading="lazy" decoding="async" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0F2942]/60 via-transparent to-transparent pointer-events-none"></div>
               
-              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-                <span class="font-mono-geist text-xs font-semibold px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md">
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 text-white">
+                <span class="font-mono-geist text-xs font-semibold px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md whitespace-nowrap">
                   SÓCIO & HOST
                 </span>
-                <span class="font-mono-geist text-xs text-slate-200">
+                <span class="font-mono-geist text-xs text-slate-200 whitespace-nowrap">
                   SILVA LOPES
                 </span>
               </div>
             </div>
 
             <!-- Host Fast-Facts / Micro-Metadata -->
-            <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mt-6 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 space-y-2.5 font-mono-geist text-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">INSTITUIÇÃO</span>
+            <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mt-6 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 space-y-2.5 text-xs">
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono-geist text-slate-500 shrink-0">INSTITUIÇÃO</span>
                 <span class="text-[#0A192F] font-medium text-right">Silva Lopes Advogados</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">POSIÇÃO</span>
-                <span class="text-[#0A192F] font-medium">Sócio & Diretor Comercial</span>
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono-geist text-slate-500 shrink-0">POSIÇÃO</span>
+                <span class="text-[#0A192F] font-medium text-right">Sócio & Diretor Comercial</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">PROGRAMAS</span>
-                <span class="text-blue-600 font-medium">Startup Life & Fintech Life</span>
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono-geist text-slate-500 shrink-0">PROGRAMAS</span>
+                <span class="text-blue-600 font-medium text-right">Startup Life & Fintech Life</span>
               </div>
             </div>
           </div>
@@ -569,10 +592,10 @@
               
               <!-- Badges & Program Tags -->
               <div class="flex flex-wrap items-center gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-[#0A192F] text-white font-mono-geist text-xs font-medium">
+                <span class="px-3 py-1 rounded-full bg-[#0A192F] text-white text-xs font-medium">
                   Silva Lopes Advogados
                 </span>
-                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono-geist text-xs font-medium">
+                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-medium">
                   Host • Startup Life & Fintech Life
                 </span>
               </div>
@@ -615,7 +638,7 @@
             <div class="pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-3">
                 <a 
-                  href="/#feed-section" 
+                  href="index.html#feed-section" 
                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A192F] text-white text-xs lg:text-sm font-medium hover:bg-[#173A5E] transition-all"
                 >
                   <span>▶</span>
@@ -638,7 +661,7 @@
                 
               </div>
 
-              <span class="font-mono-geist text-xs text-slate-400">
+              <span class="text-xs text-slate-500">
                 Porto Alegre & São Paulo • Brasil
               </span>
             </div>
@@ -661,29 +684,29 @@
               <img src="assets/matheus.jpg?v=2" alt="Matheus Frozzi" width="96" height="96" loading="lazy" decoding="async" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#173A5E]/60 via-transparent to-transparent pointer-events-none"></div>
               
-              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-                <span class="font-mono-geist text-xs font-semibold px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md">
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 text-white">
+                <span class="font-mono-geist text-xs font-semibold px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md whitespace-nowrap">
                   HOST • VERSÃO FINAL (2)
                 </span>
-                <span class="font-mono-geist text-xs text-slate-200">
+                <span class="font-mono-geist text-xs text-slate-200 whitespace-nowrap">
                   CEO TASKLAW
                 </span>
               </div>
             </div>
 
             <!-- Host Fast-Facts / Micro-Metadata -->
-            <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mt-6 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 space-y-2.5 font-mono-geist text-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">INSTITUIÇÃO</span>
+            <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mt-6 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 space-y-2.5 text-xs">
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono-geist text-slate-500 shrink-0">INSTITUIÇÃO</span>
                 <span class="text-[#0A192F] font-medium text-right">Tasklaw Legaltech</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">POSIÇÃO</span>
-                <span class="text-[#0A192F] font-medium">Cofundador & CEO</span>
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono-geist text-slate-500 shrink-0">POSIÇÃO</span>
+                <span class="text-[#0A192F] font-medium text-right">Cofundador & CEO</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">PROGRAMA</span>
-                <span class="text-blue-600 font-medium">Versão Final (2)</span>
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono-geist text-slate-500 shrink-0">PROGRAMA</span>
+                <span class="text-blue-600 font-medium text-right">Versão Final (2)</span>
               </div>
             </div>
           </div>
@@ -694,10 +717,10 @@
               
               <!-- Badges & Program Tags -->
               <div class="flex flex-wrap items-center gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-[#173A5E] text-white font-mono-geist text-xs font-medium">
+                <span class="px-3 py-1 rounded-full bg-[#173A5E] text-white text-xs font-medium">
                   CEO • Tasklaw
                 </span>
-                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono-geist text-xs font-medium">
+                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-medium">
                   Host • Versão Final (2)
                 </span>
               </div>
@@ -737,7 +760,7 @@
             <div class="pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-3">
                 <a 
-                  href="/#feed-section" 
+                  href="index.html#feed-section" 
                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A192F] text-white text-xs lg:text-sm font-medium hover:bg-[#173A5E] transition-all"
                 >
                   <span>▶</span>
@@ -758,7 +781,7 @@
                 </a>
               </div>
 
-              <span class="font-mono-geist text-xs text-slate-400">
+              <span class="text-xs text-slate-500">
                 Porto Alegre & São Paulo • Brasil
               </span>
             </div>
@@ -795,7 +818,7 @@
                   <h3 class="text-2xl sm:text-3xl font-bold tracking-tight-geist text-[#0A192F] leading-tight">
                     Mateus Zorzi
                   </h3>
-                  <p class="text-xs sm:text-sm text-blue-700 font-medium mt-1 font-mono-geist">
+                  <p class="text-xs sm:text-sm text-blue-700 font-medium mt-1">
                     Diretor de Produção • Startup Life
                   </p>
                 </div>
@@ -834,7 +857,7 @@
                   <h3 class="text-2xl sm:text-3xl font-bold tracking-tight-geist text-[#0A192F] leading-tight">
                     Tiele Pietra
                   </h3>
-                  <p class="text-xs sm:text-sm text-blue-700 font-medium mt-1 font-mono-geist">
+                  <p class="text-xs sm:text-sm text-blue-700 font-medium mt-1">
                     Host oficial do Trends SL e Produtora
                   </p>
                 </div>
@@ -854,7 +877,7 @@
             <!-- Card Footer Link -->
             <div class="pt-5 mt-6 border-t border-slate-100 flex items-center justify-between">
               <a 
-                href="/#feed-section" 
+                href="index.html#feed-section" 
                 class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-blue-600 transition-colors"
               >
                 <span>▶ Ouvir episódios do Trends SL</span>
@@ -890,7 +913,7 @@
             Sugerir pauta por e-mail &nbsp;→
           </a>
           <a 
-            href="/" 
+            href="index.html" 
             class="px-6 py-3.5 rounded-xl bg-white/10 border border-white/15 text-white text-xs sm:text-sm font-medium hover:bg-white/15 transition-colors"
           >
             Explorar todos os episódios
@@ -910,24 +933,24 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-6 border-b border-slate-100">
         
         <div class="space-y-3">
-          <img src="/assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-light h-7 w-auto object-contain" fetchpriority="high" />
-          <img src="/assets/logo.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-dark h-7 w-auto object-contain" fetchpriority="high" />
-          <p class="text-slate-400 max-w-md text-xs sm:text-sm leading-relaxed">
+          <img src="assets/logo-dark.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-light h-7 w-auto object-contain" fetchpriority="high" />
+          <img src="assets/logo.png" alt="Startup Life Podcast Logo" width="160" height="40" class="logo-dark h-7 w-auto object-contain" fetchpriority="high" />
+          <p class="text-slate-500 max-w-md text-xs sm:text-sm leading-relaxed">
             O seu podcast sobre negócios, tecnologia e inovação.<span class="block">Uma iniciativa Silva Lopes Advogados.</span>
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-6 lg:gap-8 font-medium text-slate-600">
-          <a href="/" class="hover:text-[#0A192F] transition-colors">Início</a>
-          <a href="/#feed-section" class="hover:text-[#0A192F] transition-colors">Episódios</a>
-          <a href="/#formatos" class="hover:text-[#0A192F] transition-colors">Programas</a>
-          <a href="/hosts" class="text-[#0A192F] font-semibold">Hosts</a>
+          <a href="index.html" class="hover:text-[#0A192F] transition-colors">Início</a>
+          <a href="index.html#feed-section" class="hover:text-[#0A192F] transition-colors">Episódios</a>
+          <a href="index.html#formatos" class="hover:text-[#0A192F] transition-colors">Programas</a>
+          <a href="hosts.html" class="text-[#0A192F] font-semibold">Hosts</a>
           <a href="https://silvalopes.adv.br" target="_blank" rel="noopener noreferrer" class="hover:text-[#0A192F] transition-colors">Silva Lopes Advogados ↗</a>
         </div>
 
       </div>
 
-      <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-geist text-[11px] text-slate-400">
+      <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-geist text-[11px] text-slate-500">
         <div>
           © 2026 STARTUP LIFE • SILVA LOPES ADVOGADOS. TODOS OS DIREITOS RESERVADOS.
         </div>
@@ -1048,6 +1071,6 @@
     </div>
   </div>
 
-  <script src="/assets/player-core.js?v=5"></script>
+  <script src="assets/player-core.js?v=7"></script>
 </body>
 </html>

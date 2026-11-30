@@ -241,3 +241,24 @@ html.theme-dark a.bg-\[\#F8FAFC\]:hover {
   border-color: #3B82F6 !important;
   color: #FFFFFF !important;
 }
+
+/* Barra fixa do player: escondida enquanto o player principal da home está visível */
+#sticky-mini-player {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+#sticky-mini-player.mini-offscreen {
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Botões escuros (#0A192F) somem sobre o fundo do modo escuro: viram azul de destaque */
+html.theme-dark button.bg-\[\#0A192F\].text-white,
+html.theme-dark a.bg-\[\#0A192F\].text-white {
+  background-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+html.theme-dark button.bg-\[\#0A192F\].text-white:hover,
+html.theme-dark a.bg-\[\#0A192F\].text-white:hover {
+  background-color: #1D4ED8 !important;
+}

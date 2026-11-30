@@ -4,7 +4,8 @@
   "description": "Website Oficial Startup Life — O seu podcast sobre negócios, tecnologia e inovação",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build:css": "npx tailwindcss@3.4.17 -i src/tailwind.css -o assets/tailwind.css --minify"
   },
   "keywords": [
     "startup-life",

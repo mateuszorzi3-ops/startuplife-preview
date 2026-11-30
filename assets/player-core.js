@@ -127,7 +127,7 @@
 
   function updateHeaderNavState(activePath) {
     var isHosts = activePath === '/hosts';
-    var navLinks = document.querySelectorAll('header nav a');
+    var navLinks = document.querySelectorAll('header nav:not(#mobile-menu) a');
     navLinks.forEach(function (link) {
       var href = link.getAttribute('href') || '';
       var norm = normalizeRoute(href);
@@ -176,6 +176,18 @@
 
   window.navigateSeamlessly = function (href, onComplete, isPopState) {
     var route = getNormalizedPathAndHash(href);
+
+    // Aberto direto do disco: não há servidor para o fetch nem rotas /hosts.
+    // Mesma página só rola; outra página vira navegação normal para o arquivo .html.
+    if (window.location.protocol === 'file:') {
+      if (route.path === getCurrentPath()) {
+        if (route.hash) scrollToHash(route.hash); else window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (typeof onComplete === 'function') onComplete();
+        return;
+      }
+      window.location.href = (route.path === '/hosts' ? 'hosts.html' : 'index.html') + route.hash;
+      return;
+    }
     var targetPath = route.path;
     var targetHash = route.hash;
     var currentPath = getCurrentPath();
@@ -244,7 +256,10 @@
     }
 
     // Fetch target HTML
-    var fetchUrl = targetPath === '/hosts' ? '/hosts' : '/';
+    // Caminho relativo do arquivo: funciona no servidor Node (que serve hosts.html e index.html)
+    // e em hospedagem estática, onde /hosts não existe.
+    var fetchUrl = targetPath === '/hosts' ? 'hosts.html' : 'index.html';
+    var fileUrl = fetchUrl + targetHash;
     fetch(fetchUrl)
       .then(function (res) {
         if (!res.ok) throw new Error('Falha ao carregar página: ' + res.status);
@@ -257,7 +272,7 @@
         var fetchedTitle = doc.title || (targetPath === '/hosts' ? 'Equipe e Apresentadores | Startup Life Podcast' : 'Startup Life | O Podcast Oficial de Negócios e Inovação');
 
         if (!fetchedMain) {
-          window.location.href = route.fullUrl;
+          window.location.href = fileUrl;
           return;
         }
 
@@ -287,7 +302,7 @@
       })
       .catch(function (err) {
         console.warn('Seamless transition fallback to hard navigation:', err);
-        window.location.href = route.fullUrl;
+        window.location.href = fileUrl;
       });
   };
 
@@ -298,6 +313,10 @@
 
     var href = a.getAttribute('href');
     if (!href) return;
+
+    // Aberto direto do disco (duplo clique): sem servidor para buscar as páginas,
+    // então deixa o navegador seguir o link relativo normalmente.
+    if (window.location.protocol === 'file:') return;
 
     // Ignore external, tel, mailto, target="_blank", or javascript links
     if (
@@ -333,6 +352,7 @@
 
   // Handle browser Back / Forward buttons without reloading or stopping audio
   window.addEventListener('popstate', function () {
+    if (window.location.protocol === 'file:') return;
     var route = window.location.pathname + window.location.hash;
     window.navigateSeamlessly(route, null, true);
   });
@@ -491,7 +511,8 @@
 
     var episodes = (window.STATIC_FEED_DATA && window.STATIC_FEED_DATA.spotifyEpisodes) ? window.STATIC_FEED_DATA.spotifyEpisodes : [];
     if (!episodes.length) return;
-    var activeEp = episodes[0];
+    // Prefere a entrevista mais recente (os resumos diários do Trends SL têm menos de 15 min)
+    var activeEp = episodes.filter(function (e) { return e.durationSec >= 15 * 60; })[0] || episodes[0];
     var isPlaying = false;
     var currentSec = 0;
     var playbackSpeed = 1.0;
@@ -583,5 +604,59 @@
   } else {
     initStandaloneMiniPlayer();
   }
+
+  // 8. Barra fixa só aparece quando o player principal sai da tela
+  //    (na página de hosts não há player principal, então ela fica sempre visível)
+  function updateStickyVisibility() {
+    var bar = document.getElementById('sticky-mini-player');
+    if (!bar) return;
+    var hero = document.getElementById('player-hero');
+    var hide = false;
+    if (hero) {
+      var r = hero.getBoundingClientRect();
+      var headerEl = document.querySelector('header');
+      var top = headerEl ? headerEl.getBoundingClientRect().bottom : 0;
+      var heroVisible = r.bottom > top + 80 && r.top < window.innerHeight - 40;
+      var scrolledPast = r.bottom <= top + 80;
+      // Na home a barra aparece quando o player principal já ficou para trás,
+      // ou quando algo está tocando e o player não está na tela.
+      hide = heroVisible || (!scrolledPast && !window.slIsPlaying);
+    }
+    bar.classList.toggle('mini-offscreen', hide);
+  }
+  window.updateStickyVisibility = updateStickyVisibility;
+  window.addEventListener('scroll', updateStickyVisibility, { passive: true });
+  window.addEventListener('resize', updateStickyVisibility);
+  function watchMainContent() {
+    updateStickyVisibility();
+    var main = document.getElementById('main-content');
+    if (main && window.MutationObserver) {
+      new MutationObserver(function () { updateStickyVisibility(); }).observe(main, { childList: true });
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', watchMainContent);
+  } else {
+    watchMainContent();
+  }
+
+  // 9. Menu do celular
+  window.toggleMobileMenu = function (forceOpen) {
+    var menu = document.getElementById('mobile-menu');
+    var btn = document.getElementById('mobile-menu-btn');
+    if (!menu) return;
+    var open = typeof forceOpen === 'boolean' ? forceOpen : menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', !open);
+    if (btn) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    }
+  };
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#mobile-menu a')) window.toggleMobileMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') window.toggleMobileMenu(false);
+  });
 
 })();
