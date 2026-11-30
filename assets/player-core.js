@@ -76,9 +76,22 @@
   // 2. Seamless PJAX Page Cache & Router
   var pageCache = {};
 
+  // Preserve subpath deployments (e.g. '/startuplife-preview/' on GitHub Pages vs '/' on Cloud Run / localhost)
+  var BASE_DIR = (function () {
+    var p = window.location.pathname || '/';
+    if (p.endsWith('/hosts') || p.endsWith('/hosts/')) {
+      return p.replace(/\/hosts\/?$/, '/');
+    }
+    var lastSlash = p.lastIndexOf('/');
+    return lastSlash >= 0 ? p.slice(0, lastSlash + 1) : '/';
+  })();
+
   function normalizeRoute(href) {
     if (!href) return '/';
     var url = href.trim();
+    if (BASE_DIR !== '/' && url.indexOf(BASE_DIR) === 0) {
+      url = '/' + url.slice(BASE_DIR.length);
+    }
     // Strip trailing index.html
     url = url.replace(/^index\.html/, '/').replace(/^\/index\.html/, '/');
     url = url.replace(/^hosts\.html/, '/hosts').replace(/^\/hosts\.html/, '/hosts');
@@ -91,9 +104,12 @@
     var parts = norm.split('#');
     var path = parts[0] || '/';
     var hash = parts[1] ? '#' + parts[1] : '';
-    if (path === '' || path === '/index.html') path = '/';
-    if (path === '/hosts.html') path = '/hosts';
-    return { path: path, hash: hash, fullUrl: path + hash };
+    if (path === '' || path === '/index.html' || path === 'index.html') path = '/';
+    if (path === '/hosts.html' || path === 'hosts.html' || path.indexOf('/hosts') === 0) path = '/hosts';
+    var browserUrl = BASE_DIR !== '/'
+      ? BASE_DIR + (path === '/hosts' ? 'hosts.html' : '') + hash
+      : path + hash;
+    return { path: path, hash: hash, fullUrl: browserUrl };
   }
 
   function getCurrentPath() {
@@ -256,9 +272,8 @@
     }
 
     // Fetch target HTML
-    // Caminho relativo do arquivo: funciona no servidor Node (que serve hosts.html e index.html)
-    // e em hospedagem estática, onde /hosts não existe.
-    var fetchUrl = targetPath === '/hosts' ? 'hosts.html' : 'index.html';
+    // Caminho relativo à BASE_DIR: funciona no servidor Node (/) e em subpastas do GitHub Pages (/repo/).
+    var fetchUrl = BASE_DIR + (targetPath === '/hosts' ? 'hosts.html' : 'index.html');
     var fileUrl = fetchUrl + targetHash;
     fetch(fetchUrl)
       .then(function (res) {

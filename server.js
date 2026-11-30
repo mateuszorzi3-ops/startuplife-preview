@@ -198,12 +198,12 @@ function classifyProgram(title, desc, forcedProgram = null) {
   return 'Startup Life';
 }
 
-function parseRssItems(xmlText, channelImage, forcedProgram = null, idBase = 1000) {
+function parseRssItems(xmlText, channelImage, forcedProgram = null, idBase = 1000, maxItems = 150) {
   const items = [];
   const itemRegex = /<item>([\s\S]*?)<\/item>/gi;
   let match;
   let idx = 0;
-  while ((match = itemRegex.exec(xmlText)) !== null && idx < 30) {
+  while ((match = itemRegex.exec(xmlText)) !== null && idx < maxItems) {
     const block = match[1];
     const title = cleanEpisodeTitle(extractTag(block, 'title'));
     const pubDateRaw = extractTag(block, 'pubDate');
